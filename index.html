@@ -1,0 +1,2115 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZS Zone — Crochet Business Tracker</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1e2a45; --navy-light:#2d3f66;
+    --teal:#0d9488; --teal-light:#14b8a6;
+    --amber:#f59e0b; --amber-light:#fbbf24;
+    --rose:#e11d48; --rose-light:#fb7185;
+    --violet:#7c3aed; --violet-light:#a78bfa;
+    --paper:#f1f5f9; --card:#ffffff; --line:#e2e8f0;
+    --ink:#1e2a45; --muted:#64748b;
+  }
+  *{ box-sizing:border-box; }
+  body{ background:var(--paper); color:var(--ink); font-family:'Inter',system-ui,sans-serif; padding-bottom:34px; -webkit-tap-highlight-color:transparent; }
+
+  /* ===== Header ===== */
+  .app-header{ display:flex; align-items:center; justify-content:center; gap:10px; padding:6px 0 4px; margin-bottom:10px; }
+  .app-header .logo-badge{ width:40px; height:40px; border-radius:12px; background:linear-gradient(135deg,var(--teal),var(--violet)); display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.25rem; box-shadow:0 4px 10px rgba(124,58,237,.25); flex-shrink:0; }
+  .app-header .logo-badge-img{ width:42px; height:42px; border-radius:50%; object-fit:cover; box-shadow:0 4px 10px rgba(30,42,69,.25); flex-shrink:0; border:2px solid #fff; }
+  .app-title{ font-family:'Poppins',sans-serif; font-weight:800; letter-spacing:.2px; font-size:1.15rem; color:var(--navy); line-height:1.15; text-align:left; margin:0; }
+  .app-title small{ display:block; font-family:'Inter',sans-serif; font-size:.62rem; font-weight:700; letter-spacing:1.8px; color:var(--teal); text-transform:uppercase; }
+
+  /* ===== Utility action buttons row ===== */
+  .util-row{ display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin-bottom:6px; }
+  .util-row .btn{ border-radius:10px; font-weight:600; font-size:.75rem; }
+
+  /* ===== Net Position Hero ===== */
+  .net-hero{ border-radius:18px; padding:18px; margin-bottom:12px; color:#fff; position:relative; overflow:hidden;
+    background:linear-gradient(135deg,var(--navy),var(--navy-light)); box-shadow:0 10px 24px rgba(30,42,69,.25); }
+  .net-hero::before{ content:''; position:absolute; top:-30px; right:-30px; width:120px; height:120px; border-radius:50%; background:rgba(255,255,255,.06); }
+  .net-hero::after{ content:''; position:absolute; bottom:-40px; left:-20px; width:100px; height:100px; border-radius:50%; background:rgba(255,255,255,.05); }
+  .net-hero .lbl{ font-size:.68rem; text-transform:uppercase; letter-spacing:1.5px; opacity:.8; margin-bottom:3px; display:flex; align-items:center; gap:6px; position:relative; z-index:1;}
+  .net-hero .val{ font-size:2rem; font-weight:800; line-height:1.1; font-family:'Poppins',sans-serif; position:relative; z-index:1;}
+  .net-hero .sub{ font-size:.78rem; opacity:.9; margin-top:5px; position:relative; z-index:1;}
+  .net-hero.pos{ background:linear-gradient(135deg,#0d5c4f,var(--teal)); box-shadow:0 10px 24px rgba(13,148,136,.3); }
+  .net-hero.neg{ background:linear-gradient(135deg,#8a1230,var(--rose)); box-shadow:0 10px 24px rgba(225,29,72,.3); }
+
+  /* ===== Stat cards ===== */
+  .stat-row{ display:flex; gap:8px; margin-bottom:10px; }
+  .stat-box{ flex:1; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 6px; text-align:center; box-shadow:0 2px 6px rgba(30,42,69,.05); transition:transform .15s; }
+  .stat-box .icn{ width:26px; height:26px; border-radius:8px; display:flex; align-items:center; justify-content:center; margin:0 auto 4px; font-size:.85rem; color:#fff; }
+  .stat-box .lbl{ font-size:.6rem; text-transform:uppercase; letter-spacing:.4px; color:var(--muted); font-weight:700; }
+  .stat-box .val{ font-size:.92rem; font-weight:800; font-family:'Poppins',sans-serif; }
+  .stat-box.income .icn{ background:linear-gradient(135deg,var(--teal),var(--teal-light)); }
+  .stat-box.income .val{ color:var(--teal); }
+  .stat-box.expense .icn{ background:linear-gradient(135deg,var(--rose),var(--rose-light)); }
+  .stat-box.expense .val{ color:var(--rose); }
+  .stat-box.ready .icn{ background:linear-gradient(135deg,#2563eb,#60a5fa); }
+  .stat-box.ready .val{ color:#2563eb; }
+  .stat-box.sold .icn{ background:linear-gradient(135deg,var(--amber),var(--amber-light)); }
+  .stat-box.sold .val{ color:#b45309; }
+
+  /* ===== Cards & Nav ===== */
+  .card{ border:1px solid var(--line); border-radius:16px; box-shadow:0 2px 10px rgba(30,42,69,.06); margin-top:10px; }
+  .nav-pills{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:5px; box-shadow:0 2px 8px rgba(30,42,69,.05); }
+  .nav-pills .nav-link{ color:var(--muted); font-weight:700; font-size:.78rem; padding:9px 2px; border-radius:12px; display:flex; flex-direction:column; align-items:center; gap:3px; transition:all .15s;}
+  .nav-pills .nav-link i{ font-size:1.05rem; }
+  .nav-pills .nav-link.active{ background:linear-gradient(135deg,var(--navy),var(--navy-light)); color:#fff; box-shadow:0 4px 10px rgba(30,42,69,.25); }
+
+  .section-title{ font-family:'Poppins',sans-serif; font-weight:700; font-size:1.05rem; color:var(--navy); padding-bottom:8px; margin-bottom:14px; border-bottom:2px solid var(--line); display:flex; align-items:center; gap:8px;}
+  .section-title i{ color:var(--teal); font-size:1.1rem; }
+  label.form-label{ font-size:.78rem; font-weight:700; color:#475569; margin-bottom:3px;}
+  .form-control, .form-select{ border-radius:10px; border:1.5px solid var(--line); font-size:.88rem; }
+  .form-control:focus, .form-select:focus{ border-color:var(--teal); box-shadow:0 0 0 3px rgba(13,148,136,.12); }
+
+  .btn{ border-radius:10px; font-weight:700; }
+  .btn-primary{ background:linear-gradient(135deg,#2563eb,#3b82f6); border:none; box-shadow:0 3px 8px rgba(37,99,235,.25);}
+  .btn-success{ background:linear-gradient(135deg,var(--teal),var(--teal-light)); border:none; box-shadow:0 3px 8px rgba(13,148,136,.25);}
+  .btn-warning{ background:linear-gradient(135deg,var(--amber),var(--amber-light)); border:none; color:#fff; box-shadow:0 3px 8px rgba(245,158,11,.25);}
+  .btn-warning:hover{ color:#fff; }
+  .btn-danger{ background:linear-gradient(135deg,var(--rose),var(--rose-light)); border:none; box-shadow:0 3px 8px rgba(225,29,72,.25);}
+  .btn-dark{ background:linear-gradient(135deg,var(--navy),var(--navy-light)); border:none; }
+  .btn-outline-secondary, .btn-outline-danger, .btn-outline-primary, .btn-outline-dark{ border-width:1.5px; }
+
+  /* ===== Collapsible headers ===== */
+  .collapsible-header{ font-size:.9rem; font-weight:700; color:var(--navy); background:#eef2f8; border:none; border-radius:12px;
+    padding:10px 14px; width:100%; text-align:left; display:flex; justify-content:space-between; align-items:center; cursor:pointer; margin-top:8px; transition:background .15s;}
+  .collapsible-header i.chev{ font-size:.7rem; transition:transform .2s; color:var(--muted);}
+  .collapsible-header:not(.collapsed) i.chev{ transform:rotate(180deg);}
+  .collapsible-header .ch-icon{ margin-right:8px; }
+  .collapsible-header.accent-blue{ border-left:4px solid #2563eb; }
+  .collapsible-header.accent-blue .ch-icon{ color:#2563eb; }
+  .collapsible-header.accent-green{ border-left:4px solid var(--teal); }
+  .collapsible-header.accent-green .ch-icon{ color:var(--teal); }
+  .collapsible-header.accent-gold{ border-left:4px solid var(--amber); }
+  .collapsible-header.accent-gold .ch-icon{ color:#b45309; }
+  .collapsible-header.accent-red{ border-left:4px solid var(--rose); }
+  .collapsible-header.accent-red .ch-icon{ color:var(--rose); }
+  .khata-header{ background:linear-gradient(135deg,var(--navy),var(--navy-light)); color:#fff; font-size:1rem; }
+  .khata-header i.chev{ color:#fff; }
+
+  .inner-body{ padding:12px 6px 4px 12px; border-left:3px solid var(--line); margin-bottom:10px;}
+  .table-responsive{ margin-top:8px; max-height:260px; overflow-y:auto; border-radius:10px;}
+  table{ font-size:.78rem;}
+  thead tr{ font-family:'Inter',sans-serif; letter-spacing:.2px; }
+  .total-row{ font-weight:800; background:#eef2f8 !important; }
+  .badge-chip{ background:#e0f2fe; color:#075985; border:1px solid #bae6fd; border-radius:8px; padding:3px 9px; margin:2px; display:inline-block; font-size:.72rem; font-weight:700;}
+  .badge-balance{ background:#fef3c7; color:#92400e; border:1px solid #fde68a; border-radius:8px; padding:3px 9px; margin:2px; display:inline-block; font-size:.72rem; font-weight:700;}
+  .badge-mismatch{ background:#fee2e2; color:#991b1b; border:1px solid #fecaca; border-radius:8px; padding:3px 9px; margin:2px; display:inline-block; font-size:.72rem; font-weight:700;}
+  .route-daily-card{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:8px; box-shadow:0 2px 6px rgba(30,42,69,.05);}
+  .route-daily-card .rd-title{ font-weight:800; color:#2563eb; font-size:.85rem;}
+  .route-daily-card .rd-net.pos{ color:var(--teal); font-weight:800;}
+  .route-daily-card .rd-net.neg{ color:var(--rose); font-weight:800;}
+  .storage-note{ font-size:.68rem; color:var(--muted); text-align:center; margin-top:16px; padding:0 10px;}
+  .empty-msg{ color:var(--muted); text-align:center; padding:16px; font-size:.85rem;}
+  .empty-msg i{ display:block; font-size:1.6rem; margin-bottom:6px; opacity:.4; }
+</style>
+</head>
+<body>
+
+<div class="container-fluid py-3" style="max-width:520px;">
+
+  <div class="app-header">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAYAAACLz2ctAACVRklEQVR42uz9d7Rl133nB3723uecm16unBOAQs4ZIBFIAiQBEiSYJYqkQqslt2wvW7ZnennZM2vsGU+3xz32tNTqbkmUKOacAAYAJAASOedCVaFyrno53HTO3nv+2OGc+wB1qyVSUrdVXMVCVb26795zfue3f+EbBP/w49/548zkCSuRWCwWEAgQYK0Fa8CCVNL9HoEEhBRobRBCIgRMrFgj/uFKvvWPf7gwwOTkCeuiSoC0SAHWWCwCawUCsFikdF9vrHWBJ30MWotSEiEFRa5RUmEFYC1CCKSUaKOxxiAQyES519GGFSvXin8IwP+T/Th9+qi1BqRSLnsZizEW6TMWWIy1SKkw1iClAGNdRpNgjMYaH1zCZzsEMpForZEyQUiJNQUWkMJnUGvBWmQiAYnRBgEIpZBCoXXBxMQq8Q8B+J/aMXrmuLXGoJTCGIvBYC0oqdwFEMIdsFYghfu91hZwASKl9FnPIn0atNZisCjhf28MUkqfNa27uEJgrEYg4nFshcWlWHxQCxAS4U5whARb2HjUj/0nHpD/yX6406eOWaUUCIExGqM1QkqkcFnKIsjSxB2NPlisMUghEEphrQuSJJEImWCMxZoi/re2Bm0NVrvjWpscKSRKSaRUpGmKKxNzJAKhJNYad2YLd/y6bCt8YCsXnBaEi3WEkoABK7DCMjG+WvxDAP69ruVOWmsNRrubLIRw2Ue6YxZhkQhyrQFIE4X12ckC1gi00RTa0ul16XR6zM8tMDUzz8LiIjPzc3R6Ob2ioN8v6BcFWlu01mhdIKUgTRNqaUar0aBZy0gTwcjQEGPjI4wMDTE6PMTQUJNalpAmCYlSYIwrBTAURYGS7sGRQoJ0jU+oIROVYK1lfOI/jWD8T+JDnDl90kopUEKQF7k7LoWrvRC4Y1FrhJIomQAuU+VFQbvTY35+kROnzzA1M8epM1OcPDPF8dNTzM0v0u32Wep0yXVOv8jJCwNCuexmXSdihQte1wFbhLGAJVUJSkItVWS1jCxNabWarJoYYf2qFaxft4q1K1cxOtJi5cQ4E+OjpIlC+qwthUD5418bDQISlbgMbixJkjA6tlL8QwD+Hf04dfqYdVnOtaPuxvmG1hpXmyGQSrksZ6HTK5iemefYiVMcOnaMY8dOcOLUJMfPTLLY6WMMFMZSaA1CopKMJEld4+C/l5D+sllXq7kRjTuyhbCx4XDvy2KsRhuDLnK01iTCoiSoRFLPElYMN1m/ehUbNmxg/do1bN24jrWrJxgdGiJNJMYYjHUBiBCuXjTWfV7/KScm/uMc9Yj/ODPecWt9lsPXbsIX9lYbhHQFv5AKKxSLS11On55kz76DvLb3APsPHmHfkRMs9nrUazVqWR2rlKsRZUIiFCh8bSiRCN8zuObCSlen4UeBQoDBB74pGxAlhAsYAUjhu2kB1sSgxBoUFqMNed7DGM36leOctXUjZ2/fwo7NG9i8YT0jIy3SNEEI62pEX2aA697Dj//Yjub/qN7s6dO+m/VzNOuzndYuDyilsNZlo26/YHJ6jl279/H8y69x+PgpzkzPMrfYQ6mUeq0OSmKF9XWg+2kRrqmwBmNMvEwC3xzgul8rXH8grHBHsA8G/2ru+AwZy9UDSOkaFCl8VpbEUY7Pl1hjKPI+eb9Lpixjwy02rlrJ9k3ruejC89i2aT1DjTpJqlACtNaIUG74Ibg1hrH/SIbf4j+mjBeynhACpRS60O6GS4lAAYKTZyY5cOQEL766h8efe5mZuUUKbbAyIckyUpVhrEFYNw4xgDaavN8jzwu0MaRSkSaSNEvJsoyxoSbDrSZjo8MMt1rU63XSLENJSZambjQjBEVR0C/67td+wdJSm6V2m7nFJWYXF2n3cnShKfKCQhtEoshqNWppikpSFzy+CxbCYrRG5wUm74Lp06rXOGfrJi4/fyfn7dzBmpUrGBpquAyrXTcvlQRcY6SShLGxv99jnL/Xb+7MmeNW+DUY1vr6zsYhsAWkTLAoDh05zjMvvspzL7/CG4dPMLfUByFJsxppmgAu2NwYzlIUBb1+jpSCZpagMkVSqzMxPsbZG9eyYc0a1q5ZxcT4GM16jVpNUcsy0jQhUYnrVOOmwx//1mVA1zRYisKQa02eFyx1O8wtLDI1M8+ho8c5dPwUk3Pz5N0ueb9PN9fkvrHIkjTWr0K4UYzROUW/T9HrUhOWjWtWcN7Z27ji0ovYsW0TI80mUlp/Q40vAyTWGCyWiRV/Pzcuf28D8PTJI1ZK5dZbxpRFt8+ESZLSyzUHDh3nsadf5GdPPseRE6exSUZWryOkQikV52pgMKag3+9jjGH9ynE2rFvD5g1rOWvLJtauW8PqVSsZGxmiXksR1mIKg1T4m+iOOmwYWocGw9Wfwhp3VAs3QJYy8YNo60dBAiEVUiqQkr42zC8tMT09y4mTkxw6fpyjJ89w9MQpTpyapF9Y0ixDqsQFobBxAE6h6Xfb6H6H0aEaF+w8i5uvvpKzt29hYmwEKY1vjVwYK6kAyejYhPiHAPz3dbYnj1qsm9dZWe5RjdYI35VqI3jj0FEeefwpnnjmRQ4dn0RbSb3VAqV8ZnSD37yfI4xBCEO9lnHxzh1csHMnO3dsYcO6VQwPN6nX3HFqjfWdrcUYQz93s75ur0e702FhqUMvL+j2e+T9wnWnWrvaz1iUFAhlybKMRrNFo9agnibU0oRmo06WZWQqRaauhFBJgvIBluuCpV6f05Mz7D98gldef4OXd7/BzMISWIEG0jRz10NrhDVYa+h22+hej4lmk7O3rOft113JJRftZHS46bY61vjRk/ArRM3Eyr8/9eHfqwA8c+q4dbtXiUBQmCKU/0iVYKzi+MkzPPT4U3z+uz+m3W5Tz+okKkMohRGgEoXVhqV2G4Fm3coVXLhzG5dccB7btmxi8/p1DDVqSOHWcQHJkheabqfH1PQsZ6ZnOHHqDKenZjlx6jQnTp5ian6eqYUOS4Wh8COeBEmCW58ZhAMn4FZvUimaaY1WLWG81WD1inFWTkywesVKVq8aY/XKMVavnGB0ZIRmo07qgxEpkSqhXxScmJpj38FDvPL6G+zad4jjp6Zo9wpq9TrCByLWIqxF9/v0e0ugcy47/yzec8uNXHz+TkZadVyLEzYsBiP+/nTL4u9L1pPSI0SsdkcVUBQFQkiSrM70XJtHn3iGHz/4CLsPHiY3glqtDqEWQ2KsoZ93qSeSDevXcskF5/L2qy9l44Z1DDcbJMIdS9Z3m51un5OnJzly7AQHDh/j2KlJJqdnmJyeZWpugVyDlIokcRnLta0S4ffBrj5zYxaLHVitufrQr9K0xmDdtkRAq5YxNtxk5fgoa1atYOO6NWzZuIEN69cwPjpMs9F0IxcpsELR7uVMTs/ywmt7eOKF1zhw8Bgz7TYqSZDhAUWA1fT7HfqdJVaNNLnq4vO5+fqr2HnWdmqpQgow2g3qhXL14cqV68T/qQPw5KmjVgqBSyq+ubAWayHJavRzy3MvvcqXvvMjXt9zgL621JoNFwh+YV/0c/r9Lq16xmUXnMNVl13ElZdeyJqVE1ijEcKBCPLCMDO7wMnTk7z02m6e3/UGpyan6HU7dHoFfS1IUkWW1UiSBITyGdj4eZ6r6WRAzHgIl/CduS+53FjEd8ZxiCPAShecVmtMUVAUPbfRkNCo1RgZarFl3UouvWAn27dsZO2qlQwPD5EkrnaUScp8p8dLr+/jqedf5pmXdnF6apa0ViNRGVYYpJv40G23yTtLrBxtctvbr+X2m29k7aoJMIV/k37OKQUTY3932fDvNABPnjxiBX6koj1eTrqthVApx05N8f0f/YQHH3mCU1OL1JpDqDSh0JpESYwuKPpdtJBcet4O7rj1bVx8/k5GR1pI617PCslSu8f+Q0d5Zc8b7N57wA2h2136hUElCVmt5qFZCmu1K+Ct8lsH90CIgFQhzn9jgLn5mwel+gB0WTJkQdc8OHCB+xFWhxbXZOlCU/S6UPTJ0oQVIy3O2b6JHdu3cO6OLWxat4ZalpJkGUnaYKmXs/vAYe57+HGeeWUX7XYPoRS1Wh1jXH0ogaX5WaTuceWFO7n95hu5/KLzaNZTLNrVycZgrWXF31GX/HfyTU+fPhbnekZrlEqwfqiaJnUKI3jq+Vf4yje/z8u7D1BvNknSFEPIKoZuZ5FWLeGKi8/n5huu49KLz2e4XsPoAoBca05PzvDCq3t46rmX2L3vIHPdnCTJ3LGaJXF4G+BT/jTz6zVByF9YUKKs9cqrF8CqxO3H8ovrBtyuIRLSQb4QEiv8qASFi3WJ8t9LFxqtc/q9DkZ3WTM2wgVnb+eyC3ey86wdTIyOUaunqCwjR7Fn/xEefuwpnnl5F6emZqnVakjlRjnCWIzOWZyfoZVI3nvLDdx+69vYsHYFiXCrHCGkH6TDxN9ybfi3HoCnTh211pbgT601xliEFKiswdx8l2/dcx/f+sEDdDp9as0W+KFCoiT9fo/phQUuOmcbH7nzXVx75aWMtpoYq5Eiodc37D90mMefeZ7nX93DoaOnWOrnNBstVOqQJFK5GaI7WQWIMFe08Uh1XyAQyo1eQjBZK+I56ycuGP/lUvgj1v+3qG5C/MW21mKFABm+hf/+AZEd2i7p34/R9Dpd+p1Fxlp1dmxaz5UXnc8Vl13AqhUTpFlGVmvQ0/D6/oPc+5Of8cTzL6OtJE1rbuxjBcIW9NpL5N0lrrzgbD5y522cd/Z2aomvB/FYR2MZG//bG17/rQbgyRNHrZRhIOw+cKE1Aklab/Lcy7v5V3/xdfa+cQApU7JaDWNBSUGhc9qdJbatW83bb7yWd7ztWjauXQnWkCQJi+0ebxw8yvfu+xkvvraXvOiTa0G9Vkcmyu1dfeC46+yDDeEyU/ihfVQJG5uNGCdCOgi+KC+eDEcvrsYTfiAtwz5aVC6zBR2D1zq4f8yaHvhv8TPDcPRLH9iGfrdL0e2ibMGqiRFuuf4KrrnsEtatWkWz2UBmNdp5wdOvvMaPf/oIu/YdQSPJ0hrGWpQAazS9xTmGM8UHb7+Zd918PSMjdaSARCpPRbCM/y1hD8Xf3rF7whaF6wJdXWTRxqDSjF4fHn70Cb78nR/yxqETDLWGUTJBW40Qgn6/g8Rwzrln8esffj/nnb2NVLn+T1vYve8QP/n54zz30h5OTc+T1GqktcxB4Y3xxbZHqAi3gw2NjiBsMnz28jUc/vV9z1zuin30eQ6SC45qlC47joUQ/vu5lzJ+bBOCzReQ7tj3LyrCzATiQ2CMQbl0TNHv0+8skVKwY9M6brz6cq6+7GJWrRgnzdzRfGp6gZ88/jQ/ePBRZueWqDWaER8psbQXZkltzu1vv4b33XYra1eN4jET7j1YydjECvGfRACeOnnUWvDoD+uGvtaSpg3muzlf+sb3+NY991FYSVavYw1I63a0ne4iW9av5gPvvY23X38VQ82aW9pLxaEjJ/jefQ/z3EuvMTm3QJo1SbIURIDQGx8IJkLvw8Iev80IpKN4JUI5KEXkh8S/DABXj1B+099VA9D/n2tc/Pc1PgCVQFjrY97GcU41E4qA0Q/vU1Ie5QIkAlPkdDuLZBi2blzLrTdcxTWXX8zo0DBpWsMkCa/s2c89DzzMC7vewMoUmaQO6a0E/W6bfGmeC8/awqc+/D7O2rYR5XA9KOne0/j4Lxdv+EsPwFOnj1n39DpcmzUWaw31xhDHT8/xua9+i5/87Am0SsnSFG0KByzt5yz1Orz9ykv42Afey86ztyGsJslqzM4u8tBjT3H/w4+z++AxarUG9WYDYyv1nC0/oYhRZQGJ8sebsS6YHFqlDCcRvlyJGGTWj1IcUKDSfPi6zwEiyoYkXlxV+b115YeU4f2ZGKUx8/r06mLSkaEIzZKHXln/UEmPusnzPovzcwxnkusuv5DbbnobZ2/bRJoqao0hpuaX+OFDj3Lvg4/R7mtq9aaru4XF5D0Wpie5cNsGPvHB93LxedtJpOPLaGuQKMYnfnlBKH7ZwefAmW4dZLTBFJqs3mL/oRP8s3/zF7z42m7Gh8cwArAaiaXX6zA+1OCO227hjnfdwlCj5m6tTHhx136+dc99vPTaHpCKrNHACouD4UmkKrtY/LEmZZlNRKBTCoUxLhMJ4eiYjpTkgQWed1lmTn8UWxGzXQw2Wzmiq1lU+PoyBlZos63HD4r4egM3xUNihFQuUwYgRaxFRUQGWTzMSwj63Q79dptV40PccfO1vP3ay1kxNkaSZViV8fRLu/jqPfdx+OQ0Kq27htwalLXMT02yaqTBp+5+D9decRH1WgLCksgEgWBk7JdzHP/SAvDkicNWSrc1KIwGKzCFpdEa4sDhE/yvf/CnPPfaHkZGxzHWQT6lNMzPzbBp7Ur+8ac/zpWXXoD0y/R2X/PAQ4/x5e/cz9T8AkNDLT/O8KjkULvIckNhfeHldvnLjkih4pFrCYAC6b/G+hse0lKlQfD4verlsyHchRg4f0XohONXulrTSr+REeFYDZQ4/7ImvG/pA9DxRQIjrwQahC7eZ1bhsIbdpUWUbnPtxefy/tvfwTk7tqL8w/r6wWN8+Ts/4ulX95LWmyhfJ0trmZ0+zYpWwq9+4D3ccsPV1FKJrJQuv4z13S8lAE+dOmIDMjhJUgpdkGtDVhti38Fj/K9/9Gfs3XuQoaER8pCBrKbXWeSS83bwKx/6ABeeu4Mi75JkNfYdOsaffu1eXt+9D20lWS3DRDC6/xAyQOId6gS/iA9/NpDI4myuMsML2c5WsqUogykc6dKxhCqB5UGtFcpm9cgVMSOX9V0INlvpkk3M2YO0zsCK86hTPwa1lVGQ8AN3EVl/Skp03idvL7B2YoS7bruZm667knqakNQanJ5b4ps//Ck/f/oFeoVFpZnDD1rD4tw0rQR+7QPv4abrrqDVzNx9VAlgGPsFd8e/8AA8efyIO3Y9TF4qRV4UNFujvL7vMP+fP/hTdr1xmJGhUYwFq0AazeTsFG+7+lJ+79OfYM2aFZi8wAjBE8++xNfuuY9X3zjCyMgYSZJitMbKELgDU1/P65UDR6GMCSvgjv1IJc5T3GxOxlldOWQOazSDV0Ng8Agu178+AH1zEZoVoShnjFTfr8WG2k5U6k4hYv51s0ETA1Z4klWYJ8Yz2YMjhJIusxs3HlJSMD8zTSuFO2+5jnffcgOrV0wgZUrbwA8ffJRv/OBButqSZjV0UYDWLM3PMJ5JPnLnu7jlbVfTatYc0scaEPIXmgl/oQF4/NhhK6UbGeDnWcYYas1hDh45xf/zf/83vLJ7P+OjY75hEBibo3ttbr7uKj798Q8yMTaEsYJ+brjn/gf55j33s9Q31OsNfxThO8RyGyZEpdOU5fFX/Xgl8VtWut0Sv2erX+1rwbBaQ4agcE2M9B2iqC5/fRcR13ZCxm3KwFglrFukrXyeSioP9afvdG1Y5/mbL6ste3hawgtI4cZMVviK1ZJKRd5pk3fmueqSc/n0h97HulUryep1tEr58c+e5Bv33M98xwF4TaHdLnl+jtTmfOaj7+Pt113upg+yHKn/ovRufmEBePzEISsqWwIpBHmhqdVbHDp6hn/2L/8tL7z2BqMjo2hrkdKNEdrdRe5+zzv41Ec+4BAbiWJ6rs0Xv/5dHnr8WYSqQSLd1kKpMmNEqSCLL1T834XGImQHGT+qkA7rZ4UkEDniBMSKyjYuzPxMJK17yLNHw6gSNLHs6LR+NijCe6Ec67iQk24IHR+aELxghau5bOiCfTAK91S77xuD3gevLzOIxCcn+2Gtjcd+IiU67zE7eZqrz9vOr374/ew8a6vbkmR1fv70S/zhX3yNXl+TJBnGaJS1LMxOMdFK+NSH7uRt115BvZ46LrW29HXOmtUbxN+bADxx4rA12uuo+AczyeocPzXL/+2f/yEvvraHlRPj5MYFX9HvU5OW99/xDu5+37tpZY7TcfzMDH/+lW/z5IuvUa+1QChHSbTWB6Ao0QCh7rPlSouB7YPAM7vdLlaEfyLKAAxHtgz/vDIX9DcxjlgqtVk4gj21JLQsPsgYGMuIOCN0jYyUnsgEcbUn/T42tjWi7NrjqEfIynxQxC42pHQhJYhy7mMicMKVK8oalmZn2LJmnE9/9P1cfN45JKlCZE0efOJFvvKdezkz10YlCqM1UliW5qaZaGb8409+jGuvuIhUuTluoQtWrVr/N44f+QvZcpx0+13tjwlrLSpJWexq/uQLX+WV1/cwNjZG3zgok8675L0l3nf7O/jVD91FI0tIsxpHTk7yR3/2RZ588VXq9SEM7ggPiLfQcVpfs4VCLwRCeZ7JGBAI448x4bOUqGwEiHWftAK57HLY5f8t3jwyodqRxppQVMYug0+7DHBBE0hWbg8emiY/oHmLVBEi1r3XwcRvB8rL0EBV13zGWrRUNMcn2H98ij/5/Nd54tkX6Pd6FO0Fbr7mUn7l7veRpYJur4dKErQVNIfHOT3X5ovfvofdbxyk0G6hoFTC7Myk/TsPwOPHD1l892WtpdA5Qihyo/jsX3yVn/7sCYaHh2Nm0UUfih4fed+7+Ohd70ZiyLI6ew8e59/8+Vd4afcBarUm2ribYYSNSgduiFfZeolwdNk4gI6VWWX2FuouYwPKxQWSFe7PBkPJxtATEXBgI8i0nN2UWD8xMBiphGalXgtiRgZb+XchPkz572MtaPzoKNSPpsRLhro3kO9DCRHfYoVdFzYnEShhGZ5YweHpRT77le/w6NMv0Ovn9Bbnuf6yC/jY+9/NSD3DaC8DgmBkfCWHT07x2a99h0MnTgOe/motk2dO2b+zADxx/LCtLjqFH9QmWZP7fvpzvvOjn6DSuss1xqCsZvLkaW5927V8/MPvI8sktVqdfYeO8S//7ed4Ydd+avWW70KDUI/120tRGWOUu1xM2Ykaz0gLygTW10ouSZgIsrL+WIpZyM8Cww0tO5sSoTJwroUxTYjFCpxLVDNhGF7Hxskuy4jCZTNTzd7lA1LOKV09GY5tEx8WX0bYch4ZBv/lz8hkxoNr0AiGxlZwcq7LF751L8+88ArWaGxviffdfB0fvuOdmLyPNgaZJpAkNEbHeWn3Ab73w58yM79EwAEJYZme+usH4d8oAK3WCOsgVQFi1Rga5fGnX+aPP/91hExJ08z3JYb5hVneecs1fOzuO8mUIEkzDhw5wb/58y/x2v7DNJstjK6OK2zML7GLrB5r1lbYYn4rIMJNCeoFpgyQKJkRsqmNwAAZMmU4z42J07tANi+LNFtmLMFbLeDKZFnpuN1JKcsxjKe5D3yegdcJ30W6fyfDOzLVP403UYSHLca+8XNE/4upHNJCMLpiJadmu3z2q9/h+Vd2kRd9TG+R2952DbfddC0m7/myQaKSlJGJlTz4xLP86KGf0+7l7qoogf27yIAnjh22jiLpkLVGG+r1ISan5/ncF7/B5OlZGnWHzhXCMjs3y7lnb+U3P/kRVo4Nk9UanJic4V999gu8+NobtFpDFFZTxB1tGTDhqTbGDECh4kjDt7KS8ihyDYb0GcoMNBBxvOIblzD2KMs7MbgW8xAl/w1CtHsWHTFwjS3r0Xj/w/EbYDA+8OPXVMK3TLbWr+P8btua2O2GejUS9eMwvZJ3TXg2/XW0bi5rTVANc6dVoS2N4TFOznX5/De+zyt79lEUBTWp+egd7+KGKy4i73Vjc5PWGpDW+Na9P+GZF19z9WBhUAimp87Yv7UAPHniiA1KTcI3CirN6OeWL3/1O+w7fJjxlRMU2pAkgrzXYfO6FfzWxz/E+lUrkSplfrHHn37+Gzz5wmvUG804/FXSY+XiU23iHC+I8gjjgsLdK+n0VvwdNKZUUHBjERs3H+7mlDe/ugoJ2i5lZnLUTEsVkGpjwR8nxyzrjMsXjwFtKtWDsGVdOgBsEMvaFTGYQSNC25adtY3jnJBgw8NhKmibMOT0gU/5/sAiEsnYxEoOnJzi81//PgePHkcXfcZaKb9y9x3s2LKBvNt1sidC0BqZYKFvuOe+hzh6/DTWeuEADDMzU/ZvJQDdE21il+XQLcPc99DjfO9HD6GSGsZKlFL0uj3qKXzqI3dx4blnkyiFkClf+ub3eeTJF9xGRIQ+148uKjc+zMmivK0tg1HEGrF8X8KagTpMvGXnSqloEKNk2RFVmSVGvWdLZf438E18sgrcEV8KCDt4vBqXCcNDIBAIU+lcbaVBCo2NDRsQEXsfW1lF20qZENJufN+20lDFeWaZKaWSsXYeHptgz+ETfOve+5mcnsPmPbauXcEnP3AHq8dHKHSOShKMkIyuXMPug8e476FHaXdztL9u1uhffgY8eeJoVKYKKqG1xhAHDh7lc1/9LrmBNEtdZ2cLlhbnufnG67j+mstBWpJ6g298/37uvf9hmo2GX7hXbpIdXFnFhFLZbIgK9k5EwGhIk6Kc8wUAaehYg0yuVyq1VNdZ1gegGFjyiyqcKy4eZFkEBPCCsWVmiv20WHY4UgmKMvtWE6oNR75vsmwFdWPjcFtU/iCsG1Vc/8XVnc9M1s8fbaQgMDBP1dYgkpSxFat56sVdfOOe+1js9NDdDlecfzYffM+t1JTwvBanOqYawzzw2NM8+fxL9HUJ1JiePm1/aQF49MgBq3URn0CjNVIqOp2cL3/j+0xOTtJoNZ2UBpr2whzXXHouH77r3WRpQr3R5PlXXucb9/4YIVNUmg5OvcQyiLotn1y3QRBRvSDcwLIot3HuHJ5qbXV5JFrhds+VuWG1Rhqku1Xub/ziyt8E5XxrKm1q9by0UVM61ot+COjqKTk4QbSDHX41uEXYlFRXb5UuOmIVl72HGMC20gT592wp1bwc6sxhDEWaIesj/OTRZ3jsqefItSaxmttvvIbrLr2QXrsd1VvrrSEWc8O9P/0ZpyZn/IPiPvfs7F99PvgfFIDC110SnPYdgkatxcOPPs2PHvw5aa3mO2Jot9uMj7b46Afex8qJcWr1BsdOzfC5L3+bIjdk9bojSFebCiHehCweSD3VQLCVTBCBA5Wj028RysPMlvvfClbQVvfCA0EwOA+sDE4qUK8KeEaUD03otCOcQVSh/W+1jqrSlvCMOVtplhh4X1XxTeKA3ThcpBjsqEu+8kA0Rth92NgInM5Na3iErDHM9+97iFf3vEGuc1o1xQdvv5WdWzZidEGSJBgEQ6MTHDx2mocefYJer6g8/+IXnwGPHTtokR7q6WvARrPFyelZvvyt79Pp5R58UKCLPktLS9x5261ccuFO0kShreQL37iH5147QJrV45FVwt/9SCFi6Ezl6K2gCQZKKhtXTZFkZHHDrnhjLRZd4gJjrPgGZRBWULkkshzuChmPU6pDbyEGGEph+yAqCJXqRCRkU/EWx3JYA9rKXFEOVnDxf8SlXzmclPGPy72RrAQplYc7ND5B8dUxFIXzNwEawyOcmFnga9/7Iacmp8jzHts3reGu226ipmS52ktSRFrn/p89yWt794NUaGvRpmB25q/WFf+VAzAEhhNu1E6YR0geeOhR9hw4TKvRosgd8HRpYYGrLjyXd7z9BoSAtFbnoUee5OlnXmDl2CjaLlsZVao5Y0uyjgidrLUDnI3yWPTZwFgP3MTvUGU8mqytNjOVX8RgxqsibOyyW01sdN48TK4eydgw8rVvuVWJWcsunxna8rwf2GMLBnE34TNWHojYxotBuWAhB04GIQwyYAttBQArSmS2tH7cBbTGJnhh1xvc/+AjdDpdbNHnmssu5PILzqHX7XjrCqg3W5yeW+DHDz/C5NxinFUK8QvMgEePHLBWuxudSIWxllqzyd79R/jSt3/oMGj+yWq3FxkbafKhu97N+NgwadbgjYMn+bdf/T6d3HFQjS385gEPSRKVUyYI6ci4VgqrJYMufThi9pGuubABmFAefjFYw1NvS2cjP8nx5aMdKLOizvOycTAVJdUYUNXjN9at5dgnAlMp6zkbcGOiPAFKUvzgkby8vIz7b1tug9wz6EPPv5YJK7tQgljKuhQGO3T/tBvf8GhrsSKhPjTOw48/wyuv76Eoclqp5P3vejvrVo7S73edJZl1R/EzL+7iuRdecTQHJFr/1TYkf6UA1IX2vhZ+xygl1iq+8p0fcfjocWq1DG012mgWlha46vILuej8c5xqqJF8/pv3cuzoSbIsdWrvlUFwiSyxJeiSKqYvzGNFhDJFMJYQcUxiRXVH7Leu/qj04tGutgqTF38z4j2VZV0Y6ydPVqLaiQ7UUZ69JpYdkoE9hyzR2aKkd8pKTSesLYfny7bSQQuxui0x1mKNiBnWBM6IZNk+2kaap3tIFR4dGycKFggqxNaPdMLgXxtLrTnM5GKfex74OSenZujnPXZs2sBN11yB8l9rsKikTieXPPDwE5w6M+133qaCBP4bBOCRw/utUDIu0nOdk9VavPjKbh5+7CnqjWb8wEsLc2xcu5I7b7+VWi2j3mjx2DPP8/QzzzPcajlSkqmifW3Z1QY7BX+DpRysk6gcmyKuw0y5Aa2csnZgiVZZ1cUhdUw9LgOHv/M32oTsIkwUJo/7Z0/utfYt6scY8AOgnLIejQ+aWIac8TezUhe7mYn1cEb3d8bP+OLOuno0x1O88gBJhQ0drhBIj2MUlS2m8KCMKsI3osAtJI0hnn5lD4888awTEbAFN193JWtWr2CxveTszICsOcTTr+7h4SeexQRrMm3+vVkw+fdGqFJ+VhT80xL6OTzwsydYmF+g1RryLkIGbQpuv+l6Nm9cjxCSydlFvnfvT1jq9mm2mg6utZxWE0hFpsTxSSW9cI+tLOfLlZc7YmzMklaUIFV3k2XsClUYboe5sFRU21cR5KRCzSnE4DLuLbpyJWWJWhYCG4jlGCcjbEUcEotYd1aKfz8ElvGAFyUJSgbqeOX6VIsqWZl3Br6L9Fxl/+A6jGJohvxrBn1tJ9/q3JsCQ8+64T/LRj7WWpIsI0/rPPLEs1x8/tls37yRNSvHuO6yizl45IRLKoBKUzSKnz/1PDddeyXrVo4j5b8fcfrvDMBjRw9ajHH9qBIYbRlqtnj+1X3c99BjJGnNcT+EYHFxnvN2bOFtN15LlqbU6g2+8f0f8OjjL7Ni7YqykbBVFlkAfSpfuzgZ3n6/R6+fY0XJvxnIGtY4ayvKdVT8e+GPKK/BokJohGOyApWvQrhEBeRZNilELrCsHMOxDpRE7RW8JFut7tVWl+MDvfORsJbCGCeIrnPvAeLekQkrSFHu18K1isHjg8r4VVt4CFU5bEL6TUxsQLxSVwRfexpnqK2lkNTqNUchNWXt6UBMlnpriL1HTvDgo0+wdvUdDCcpt157BS++8jqv7jtImtWw1jIyOsaRYyd45rmXeM+tb0Nl7mmYnDxpV/4lrqDJv2/lJvC+ZtLLqFnF17/5Q6amZxgdHcNoixCG9uw8V116EZs3rCNNUo4eP82PfvIwtVYai/rAULPLAJ+RkIPF6pzVE6MMj42jMRSI2OE61IoLWukvvA7HL1TUroK/GjHLGF/mCSQaUw6gfYfvqXUDA2IZ1nCVWsX6wW3Ugg6ZTUpEopiZmafd6bvRUmXlV+SFE89MJaONOlmt4eRDEoetU8hBwaLqNQrUgQhztrGjDsSscLyHYJUVq7KYqSmzo1Rl1ZobOHHyDIUxCKH8Q2/K8ZKSJI0Wjz7zEpdfciEX7zybFWMtbrz6UvYcOuIbREizjNkFy+PPvshVl17AutUTpVbif2gGPHxon43pWzirq2ZrmD0HjvLAw0/RrDc87VIyMzfPtnO2cf11V5IoiVCKhx99kmOnp6g3G+hgJOODQ0Q4uSuUrN+jGl1gdM6nP3YXN91wLUWRkyqv7GnCFN/GGk9UMlJ536oUxwolhDdvK6roJ1PJ0MthzKbK//EZxpZlGlKBlgk/eeRpvnXvAx7C5LJw3u8jTMHW9WvYuWMLm9avZvOG9axeMUprqEWSpu49C+IsVFT2vhA58xUgwiBoKzA1S9C0O7aNYGDELaqFf+AxJQlPvvQ6f/C5rzlQSSIHh+KABpJ6gxOTp3nkiefYtmkD41nGFRedy8NPPsur+45QS1OMgUZrhOd37eWlXXtYs/oa732imZo8ZVe8hTb1XxqAyo8JjNEoAUYqLIqnnnmOtClJ0szPBQsSZbjtpuvYsnEDSZJx/PQM9zz4hFO2UioaPIdHuIRRiag0L6UDLlx87jYuPn8nrUYKVqBQ8WiOSF8/45LClOTuWDv5AXWo/yqUMzf1txFPFyvMuBoLmwW/QzUeDCvKvBiDw1gK47Y+Ms146PFn+Pr3f8D8Ypd61sBozWJ7kbWrxvnEe9/FFZecx4a1q2g26lGtI4yDXM9YQTGHmrQigGQrNhVlty9LxrFHvBg/wooKX1FzxHiImndq8oCPpb7mtVd30e31kUmGKUyZdCqNjZKKRmuUl1/fz+GjJ2g16qxbOcbll1zAi6/vo1HL0NbRO9vzgmdfepVrr7qU0aEGwljvX/JXzIAnTx6xaEuhC0xhsFKS1mrMzMzz00eexhichC2afqfPto1ruPHqy0mThHqjxXd+fC+7dh9gw7qVFFajhG8FnDvzIPjSI5+tNihruOGaK5gYG6HXbZMIgRFFWXfJcBy5wKr2glY60riNOcA6iV2RgC38kanKyVrQkDGD0Cfr5dCM1W7ALUUFR+gyjTEaY52fnFQ1Hn7ySf7Fv/kckwtthoeHmFucZaSe8an3v5M7b7uZrRvWIsG/pqEwJU/FWOskvkIXb7xsW6VRi9nNVpolP/KOlIDw90KA0BWUtF42krEY6xT+hcp49pXXeejp5ymMIbN+/xRwjrIKB5Ok9RrHTp/hZ489xdaNa2nU69xw6QU89sRz7Dt+mlqWApJGa4gXd73BvoOHuPzCc73UnGFy8oRdrkn9lmGp88KbOlukctp6tazO86/s4sChI9Symss6BqzOufzC89i4cS1ZlnH6zDSvv/oqw81GBT2sIy6vumgPu1glBfOLi6xes4JLLjyPRDrsuLWDgw6jK09/BCmE2VqQxDWVuiOgqUPDUTYEQf1KKp8B/U8ZB92ulCjpICI2BQ76D2mtwatvHOQPPvslpmYWGGoMMT+3wFA947c+8SF+/RN3s2XdKop+h7zfQxcFxugBwlC5ehRRPiSAcStdj6+G/HjKfxbpZUiEp2IG2ZDwgAoPPg186Djw9iT2xW6fB372OFOzC6Rp6sAblQfURrsyN4RTSkGS8OzLr3P81CRFUbB25RhXX3ohiZA+bgVJVmOxm7P/4DGKgtgwibeYC75lAJpwHEk3I0qSlFxbHvjZU0zPLVDLEqzRFHkf09dccdnFtJo10lrKcy+9ysGjJxgbG67SHCpBUzn8REmNbHcWufDC89i+dSPGFH7gbAbmfZF7a2zECFox2DUOgOWCykD4WqvLfbxxH98G2d9YWDkovqx0xQFbp41BW9DGYqXi9MwcX/j6tzh84hSt1hBzc3OMD7f4v/7ub/CBd9+CsoZup4vW5XqPKoMPW1m/LYP2V2D8kQfzpmquDFRbXW9WxtlxFVlxcnLRUOPpF1/jiedeLgHBsS4Wy7YuLiwLA0Mjo+w9foaHn3kJrQsyJbjqkvNZMTaELgqEEqhahhGK515+nenZufhAvNVMRr558LzPCiEcK81ajNFk9RpHjp9k7xt7abUcYw0B3W6b88/bzvatW5BCstTp8cSzL9LtF6U0BRIpVNlhRlSwRzULWFxcYvPaVdx207UoXysEpyEoea/l7OZNzNcKJkBEs5l42wcwqTZSOweg9+Gp90d1+WcKi0QbF4DWY9+0ge/86Cc88cIrjI4M0+12GBmq8V985hPcdO0VmLzrAJpx0KwxgLECrQ2F0RSFpiiMe23/cFhbFVCyFfnBsDXySgnxmla2QpXdNQOD7goRyzqVsanZBR569Ek6uUaqpAIAriB54tC+1NGRMkGlNfa+cYCpmTmEKdi2cS3bN61BWOP4I0KSZQ32HzrGgcNHo/SvtZbpmUG84JsCMCBa8HxcayyJSnlt915OnJ6kUa/5dZBTk7/u6ssZGW6R1ZscOnqKp196nUa9VtlCOHUCO4DiCLWKweoCq3NuvOoyzj1rO1ZrH7CD5HJrZQW2XmbHuI4ykftVooFNZaha7QZlmTUHkCHx+JIljF8IB7wN+1KjyeoNXnptN9/5wQNY4WTnpOnz27/yQW698SpMr+vGM7JsbowR9PuaTrfHUqdLp92n087p9nLyXKML62WEy5+DsK5BSFZc9QlZGQsNkD0rguo2PvnaaDTw9Isv88wrr1eyn7ehrSq7CukgWzGZWDSW8bExjh8/wRv7D6ELw0izxtWXXuTnnG4DU2+2ODO3yEuv7SHvFZ4VIMp78pcFYJQN8+9dJYpeXrB77z56uT/CjKHb7bFxzSrOPWu7M/BL6/zwgUeZnV8iSdOSfTZwKAx+VyEV2uSMjrS45e3X0ahnZcdrqiTZ5YOBEiUTaxaPd4r0Qxv4HVXIqxgk7Xp0QglnD0992SUbXQysvqRK6PZy7n/oEWbnFhhqNpicm+OKKy7mtptv9DsNE0sPx7oU9ArDYqfHUqdHNy8ojG8PBlxAy888AKcXVUR3NRjFwO8D0sZUZpk2cFfxa0UlmZxb4HsP/JylXgF+oB/33bFcsVXaV+W6Q5rWmF7osmvPAfp5gdWa88/ewcqxYU8cE4hEQZKy/9ARZhcXPX7AOCzAXxaARw7t872CRBtDYQpUknJ6apbnX36dLMvQxn24pcVFNqxfy4Z1a8jSGlPTczz52IsoW75tGRg5topQ825DvnHodntcdcn5nLfzLAcYMM5U0NgCYzWFLih07v6syNFF4ZX1jftVa+dEbgpM+L33HNHaUOjw9Q4sYTAYXQqWlyCDZfg9a8lz7eSCoyOmQaUJR/3TX2+06HZ7bFm7ko+9/70MNWpYnZcK9/7hm1/qMLuwSF871p+rp7TDTnoQh+tMnaN6oU1Eu4TPaW34zC6QjC+PtP981gMuDNoZ4YSfpnx9bTTIGo88+Tz7Dx+jVnNKqSYyGMphdeCtVLGO4WFQSUaSNXj+ld2cmZrFGsO6leNcdsE53g3Kvc7w0AjHT53m4LHjsQkRUjI9Xe6Hk+Wbj5Jm6GZIaVbj8NE32HvohIdiGYQpSKVh25aNcZh6YPdecll4VLQZyFohC4mYdVxdZnTB+Ogwd7z7XaxZvZK834tVjRF+AqtFRX3Ki4y/CT3tUS5WVuTTvCaMMFEEPKyorNEUReFrGlVOlCsUy6JwHaAMnBWPpEmUZNeeNzh2aopavU5/aYmbrryMC3Zsx+T9iBQ3PhUttbssLLYRUqLiTE8itcYoSaacV3CaKpQUpQSvcKjzUn/B8teR8gmPgcGQoDh06gwPPfYk/cJQq1dwhdaLNomqJYUt71uliFFKUqvXOXLyDPsPHWbL5vXUs4xzd2zlkadfjuJytazG1OwsBw4e4dLzd5IoJ1BgtHnrOaAbFhq/4iqT5GNPPkvR61FrDSOEpd3vMTTcZOdZW8mShFxbnnz+ZRYXl0hrDYxPs1XNloBCCWoASkj6us/mTWuYnZvh4ccew+igOm8jXlC6AV8UGKpmTylVyeu1lgQVpdpEIHHLEgWSJArb77Fm1Qq2btroFvDSjwd8vW2w9PuFe4iE859TuCBMsoxTUzPc+8DPyS2kxlCrpVx31WUMNTP63TaoxGcMRbvTZ35h0fGchcUWhV+DSWpZncIY5ucW6HY66EIPQsCkcKeJFBXhTPsmcxxbSRzlMqfsXOMGxVqkSnj8uRfZffAoKnO1vPDoBeHR7tY6snlJIS0lULAldD+r1+m353n5td3u84+k7NiykdUrRjgyOUeqEoRS5FZy9NgpOu0eQ60sfq+3DEDhGwbh5TaUknQ7fZ549CWsdjNBrKG71GX9xnVs2rAeYyxLi11e3nOIuU6XVfWGm9hLUUEFE0W53cpVorHIJOHQ8dP8i3/1Z2ijEUL59sLEGsR6RXrhQQzaGqfx4gelEWiJdcFqTdiXxQdIJJJ6mjI/O83OlSP8P/7Hf8rmTRvLLYzxeVdK8n5BP9dR0sNjXFDSdb7f//GDvPbGYUZGRpmfn6MxVGfHti2uA1TCd67O2HBhqU2uDUIlbqvig0AmdfYcPMpTzz7Ly6+9zsnJWYz2ta/fP8vI1XBNkLU6mvvgAwVZosOtl1YKfGExUD4HYUvpRYqSOCcdkBgJi4GBCb8lmiESrGw1SZIgk4y9B45wZnqa4eEh1q9dyYqJMd44eppsKMVIQealV6Zm5hgaWhOdmd4UgMeOHrTGGLfM8quxWr3B8VNzzPTaiMQdfdpYEgE7d2xmeKhFlqbsO3yak8dP0arXKHThn0hZLvnD1TAWKwXGNwxCKXJtsdrN44TX7YvrtaiuZnxcSZQwKA8dskEpwQsUCVuBE3nYkTWgrGRhdhGlEj7zG7/BhRde4C3CpL8pLqv0u316/dyrmAfVUw9zSmvc//Mn+NYPfuIsEAwU/R7bVm9gxdgIxmpH3vbwnV7ep9PvEZVt/DhDJCkPPfIk3/juvZyYmnEWrXgzwgCzEgLhNxhVBJGMymAMIGQsIgqbB3RssLwNZtvW34c0SUl8Q1BF/ETYDxWuTRUVZIO0V3DmFKRZk9n5Jc6cmWLL+vWMDQ2xZs0a8vxVL/DvVNKOnZrk9NQ0Wzevc94vumBq+qRdMbFWJOUy3kQ1znAL06zGydNn0LYgrWVgNEXRR6Yp5527g0SlpFnG6/uPsP/QUVZMjLnJuYPQYGSoySooYlsBkxpXg8lMlU+q9/CVQrrVVYVri1V+KK0RNohVBtqjccEUBDL9t0yUYrHbod6q89/941/jg+9/Dybv+rPLw6akQ313uz3n+4vrhIUQFNowPNziuZdf5Y/+/CvML/ZIaw2KoqAoNOedtZVaLUHn/ahggIBer4/VJh7JALVGnYNHj/OFr3+H2YU2rdaod26SfpMjImoaUQ2EUsXV1bReB9srIIiQzWx1plmlPtlYvrgOQ1cmXCIqRgwCMXzkG0qUjrWxbzXWkGYZ3d4CR46e4OILzqOhBGdv3UCrXqconMmQUimdpZyjx09y9eUX+vcR8IfLa0AhMNqUy3cjOHT4GLYoSFXqZmK6YKhVZ+P6tdRqKcYKdu3dTyd3juZhfuhRow6NYpfNsERV8cDbV1XAqabAAw3KoC3F6r3Gn7QV7zVbgikrS3kJdHsdTNHlP/v0x7n7jndT9Htx1GP8Pthow1KnS144FVJHwHafIq3XeH3vAf71n36J06fnaLWGKawDnuZGs27NaiSS3FQUCoygn+cYA0r5GZp0mfb5518iLzRDwyPOoNF6qE9lHiFsCQOz1sbu1FgTGxIT2HmBgxILQBHnpMLXolXVhHI4XwFeWCpUejnYvggbdRPDwxVoAkmqaC8WHDh6nG6e0ypyztm6mZUrRjkdTRMVhYE3DhwhLzRJkoKX3hscw3jithYB8CTRheHQkRPkfefzYf0gcfOaFYyPjZKlGd2e5tSpk4wMNfwg2HjIVQXmFOZ0fmhsgliQZUBkh4pqwICKnmCAgyE8qtnJYLhgkhU9P1nZDRf9Nr9y1+386t3vI1OOUxL3r15LZqHdpdt3mwqtNdpa8rwgzeqcmpzljz/3VV7be4hGs0lhtLvZuBFHLU1LAkD8qAadm8oc3JG5dF5wZnLK+Qb7NaTyGZDKKsxW9AjL9Vnpei4qDYILeINdLq4Vyelm0LdESGwAqNrCybKZCrH/L8GFDs4IPZ1BSHJrOXbqNO2lRazRrF4xzoqxUYpCR+H2HNh95DhL7U5MGgG7KQPrTXhUrlLOqVumCe1+zrHTkxTGkPgluNGaTevXMjoyTJKmTE3PcerkGeq1WoTGWw+Zd/b1trJT9CNSM/jUESGjlSGorQyJq/Cl8HRH4rYoYUYBUycViRTMzc5y52238Juf+hj1zHkBKymRomSJLba7dDo9L0bkHpAidwPaqdkF/vhzX+bnT71IVmuUM7go8+Z0sLWf1VGVWiNIw5m4OVJCkCauIQlNWjn0XUYmqnA7HF9FRFtVG0lVptwvWbts7B9gZnKQuyIGiU8BVV7SQuybODhmudICDiltjCWt1ZmammV6eg5rLLVMsXXDShKlSnepJGN6scPMzHwcsFtrmZo6aWWVbR9PucKQJindXp+5hQWnOyJcM9DudRkfn6DVaJAoxempKabmFklkgvTwbkR5ceNSPX5C85bcWkuZeYV10KUosGgHZXADOsN1quWiWyBj8C0uzHLdlRfx25/+BKvGRrwRTkC3uC660+nR6fRc5tdu6FtojZCKXl/zZ1/6Cj9+8BFq9brbXJgQUMaLM8H07LyDV4U/t6ZUwqhsFfIiRyrBju1bMUaTFzlKqZK7IQY3NYOyQvjXroxDAn/FloSCinJchRHlM35FHULYkngvAjnLK495laY4D7WULEQ7UFb6YzjLOD09z4nTU45DIhWb1q0liQ6lglqaQT9nenomsgQDRjSYGrgOrmR9o6RkemaWhbl5lz38JckX2kyMjTnug1LMzM2zlBeRaihN4MyogWB8M0nblk5GA+T0EvMsTOVItvbNkh3LmGkCSSIVc3NzXHrBTv77//p32bRuFUWeoxJZYQkqut2c+cUlF3i4OlQbi0GSG8EXvvk9vv6Dn5DVm9EqPWwmjLFx77lr3wG6/bwqA4OUknq9AVJ5jRr3M+/3uPKKS7nqkvMxvTbdzhI6TA0owadBISKUClIKP6SOI0JX4HsolhISJRVKSZJEkSiFlO7fCRvUxkRlSiDKjLoMbkagONiKCOfASRWSlfUELcVip8/pqWm0d7JfvWKVByK7hzFLUqwpmJqdjllXJY4HlLh0akikqkCg3Bs+dXqS6alZklT5o9MgC8346AhpmlFYmJmdg9BgCdd0BG5CaVNQwnyC/UHcBPotRWi1Bo8DUcKwIkcloD/kMq9dRw+Ym59j7dqV/De/95uctWUjedFzhszGOpdKFL1un4XFLrl2e0tl3bFsECS1jO/94Md86/s/oFlrOvJTxRQm3BzjVbhe2r2PubkFJkab/kvcadFs1KmlCT2de1qkpVf0yLI6n/nE3ezYuoUnnn2RU5PT9Hsdt6bL8xgE2uIH2K7hssYN5p3Tpr9DUlXI7hJtNc6WQVHPUrJ6nVRlfjjvd+TVPbMQyzjqEZHg9WmWQajipsw7RPkVq0oT5uYX6Oc5WcMyOjpELU3pFQ47oJTC5obZuQX6eUGqPFJeGx+AgQ5oRaw3pBRMzswz3+4yMjLsuamaZLjB6PgIQghybZieniWVJYPfBZ2q0BrtoKvQAKrDqXZaqZYpPgU1fK+fVyVyC96k4WesQSnBwuIcG9dN8E//83/E+Wdvd6s9VZEcQNDra2bnF+gXhWsGfI2lsTSGhvjGN+7lz7/2DVS9hpKZ3xaU6ypRDuaoZRm9hUWOHDvOqpXnY/K+12gxJEow1GzQmel5VSz36PR6HRr1One88yZuvPpyTk5OsbDUodfrkxf9iBZxkEcvHiRs1EyUSsRCPgmUWe1A1b1+j063y+L8AosL80xOzXH01BS5Nr4jTZYR76v7XzugQrEcWVOtC0t/FP+5VMLU9CzdXs4Q0Go1GGpmzHc6LqEoSb8wzMzOu9MjVVHRIQk3oPALegmkSYaUCScnp+hqzZiHVGutWbFqzBkF4jrFU6dO+w5UhnLV7TtiofxWWiEVRHSATcUBbICmV2ZiA02IvziVsWKSSLrdJUaaKf/k1z/OtVde4uaVHlVjcdP3ft8wNTNLP88jP0R4n7e00eDJ557na9/7Pp3cMDrshs2lUr5fF3tWnBSSeqNO0Vvi5dd2c8mF51dYvu7XVqvOYjtjsdtHiQRjnQCQzg1C91kxNsKGdWtQiUIJQaL8PliKAeVUgXN9FctAan/Zj35esNTucHJyml1vHOCp51/h+Vf30O30SbK6g9wFQSdTmuI4aL+IOE0RjmM5qNwghKW6pc4SRXupTb/nZqHNRoNWvRZF4Z1hpWV+fslB10jdjDTMAa21aC+7FZlQRrA4v0gmlZ81SYyxrF055og1SUK3Z5iZW6DkolW5+tKBCYxBVC6ftWYAXkRl4BKdTf2NNsGwxZazQxv1k6Vf2Cts0We4kfBbn/wYt9x4HUW/5+okr2MjhCTPNTNz8+R5EZ2OhHCdXK3Z5KVdu/nTv/gK7cJ4uqlxEKKKEQOi7BwNTmS93+3y8yee5ZYbr2fzhtUYUyBl4h3OLeNjo+jZefp5DjhJY+VdLYsip71QIKWTO048IV94xyMZ3T9d9EsrEEoNuDlV2YCuLhRkSpKNDjM+OszO7Vu4+fqref7lV/nhg4/x8u4D9AsQSeLh9u5hj6eULVW5qiSsqmKoDEe6H7YqldDpduh0O+gip5alNGuZO01V1NNnqd0l7xfQqrt7rw3y8KF9NklUVKJymwxJkWtmp2dIk9IiodCakZFhGo0aQip3UxfbJb6vIrpjramIdJtSEiNaqYaTwFbcx/1Gxpg4YB3IftbELBQkM4qix5lTU3zig3fxgTtuQ1gdBXlMsInVrltdanewgbtgLFZbarUGR44e508+90WOnpikljZcret1W6Q1rhmypcRZ+X4traEhXt2zj3vvfxAn1y3LMZM1ZDXFiokRWq06SoUGwiKkRQnXNGRp6qWLJVIJlPINh3TNRSKlI9iHwPQNhxTl14kwT5TCNT1ao4sCqwvGWnVuuf4q/i+/91t88oPvZqimaC/Oe8rkW+Ar/UOAKkWTbBxAlpOJCBsRsNhu0+v3EcJQyxSNRi1iNIW3TOv2+25VW5l6yLABSZIkDoiDFdPs3FwU5rZAkRfUsgzli9/CGKaX2g62NAAcFSzH5to4xY/Q6xJubitKoAbeZMYX9fOW6Z+Ygn57gQ++953cdcftCOsuuIj2qu7hmZmbZ7HdBZQLbi9AnqQ1jp48wx999oscPjZJqzVSzhKFv+kse/opNw+um8uoNYf59g8e4LGnnkMkKYXJEX7miNXUUsmKsVFGh1rU0oREigi1klUhy1hDy8qVcvB7qRKUSn2T40lI0hGnXOCqgbKmDCbQRUG/22OkUePuO2/jn/zGJ9i4eoK82x6ozyPQQdhSAs8GTchyYVGdHzo5EEm/X9Dr9l3TISRZkrjTLgSqsPSKnEIXflPr7XxjLeUx+4FV1e8VLLbbCCF9T+x4Illac8NqIdw37esB/b4B3yEbVAf8QNTYAdtRY+wyPk7FNqEqhRsU4b09gZBgipz56Wnufv9t/N4//hTNusIUhTNBNIVzO7eC6dlZZuYXkTIJQlfoQlOvN5lf7PAnX/g6z76yh4nhMXRFj7pqDCOsGFBBdZYNCowz7RseGmFmepI//tyXGB5pcckFO8m7S0gJCgeIkBKGGnV0ljm6q6+BIifZevJ91JxxGMTQhIXgcOSAUJZUwN3++E39GAZjPQ3U7dOVcnQCYTU3XXcF9XrGv/rsVzhyeoZ6oxlPlFJpoRyRlbe3autZorCldADmXBexRk7SpGLkWSmfAsPPf+ZEBkSFNchARhJQaEO724sw7xAI0qNirLVu3eJRJ4ZBxyC31/VBJEINaAaaYPc64WhjQPe5yoewXkAnMDsllunZGa6/5GJ+41MfY7hVwxQ9Z6ockqgVzM7PMzUz51WwDCgHcFVJwlKnx+e/9m1eeuk1RoeG0UaXKlFU9SJlpQuvSPP6FVizkdHt9RgaGWH3oWP8b3/wx/wXv/sbXHr+Tsd3wXiEsHGAVOVYhiYo5ms8IUnHzGXoeQUu3PYFg7VuZ12YgsLrAWpjHALcOmKT1YZaljLcarJibJjhVtMd7cYgcJMCoaHI+1xz6UV0P9Hjf/+TL7HUz8myGrqq3upHYsHkMdhK2KhXUxGYsg44YoJvsXBQvqrCsPQzWhPaXymw2iBDIauiYlLZ7Q3IgHmpMltBioiKSOSAeGPQpJMeEhWRyVFs2rO7yuI3LN2ErR7TEdHvURSua52fneOaKy7i93//t1m7Ypwi70b9Ee1nYtOzi5w4PUVuXFdufF2EEMgk4c+/9m3uuf8h0qxW6l9UwBKidPsd2Ms6STko+n26vS5vu+5qztq+ibn5OYaGRnht7yH+X//rv+RHP32EngGVZf6BCPtcB3lTQqAkqESQKIHydR5es6/QhkJbCmvJNfQLTd9ocgO5NvQLTS/XdHqapV7BQqdgeqnHkdOzvLL3EE++uIuX9x5gZrGLkQkmKnr5QbcpuPX6K/none8kFeWu2el/E5PH4H7ZREVat2YMEjI2ruZCYxOR8CZkU43V7kg2FXF3aUy5SBc4+FJM7yHtWzOAESu3EwZPenV9sH8TYV4WlWBFxa+j4i0StxsVgUeXcKqBGWGlCGHpLC2xZf0qfufTv8LWTevI845TowpNipDML3Q5dWaGfm7QBgrjqY8GCiQ/uP+nPPzIY7SGWl6k0VQI2Y5WZIV0yGBZevtG1yF/dPZ7XdaunuC3fu3jXHDONrrdNqNjo5yaXuCf/+Gf8gd/+gVe2r0fIyQqySIy28kraB+I1o9e3OYilYJUKdIkIU0kmVLUlHTWZkqSKEUtSUiVIksUWZaQJQlpkpBlNWr1Bmm9STuHN46c4pmXXufQyUlyqzBWxS2XtA7X+e5brufinVvRRd93v5Y3LT59YBk7uB4UFTSL8sjzKsAk2mIMdNDe2NKXYzJ0vkFmrcrYT2XmV7elf4cj+lT4Ekp6uwNbdrtBn65CxYwfzQ9YbQWgUN31liQYMSDeqISg6HVYOzHEf/W7v8mF552NzntOTCeKNgqWOn2Onz5DL3fIPm002hSu+5I1fvqzx/ji178bAbBam2XL/OpetcKql+V/y4oyQa+zxLlnb+O//r3f5p03XYfWBpXVSdM6X/zOj/n9//Gf8aef/zovvrabpU5OkjVotIapN1rUak2yrEamMhdEWYLKEtJEkaqERCoSJVwgJgmZVKRKkijpgi/xXyOVO949aFVJSZpmpFmD6cUez7+6h0NHTznZEZUgheN1GK1Zt2Kc99z6NoTQWOtq6Ojn7cEgxk80jPYUWxv2ZaIqGVauOit2aVRsIpxEh6vltXbxkEhVqnaCqyuEtaRZwvBwa/AYtq4TDvcqSxNX9KNLKmJF929gdFqxh7Ki9D0LeNUwZJYDE+sSXtVrL5F3O3zmdz/D1VdcjDX9ir4gWKlY6uYcPzVJp1+gkiTuoQutyZKUZ59/ka99+/t0egWNRkpReFS014Op+mU5NHEw6PX1kPQlgs8Gxl+rvNth4+oV/KNPfYItm7dw730/YXJ2gdWrVpHnOV/93v08+NjTnLV1E+ds38qO7VtYtWIVraEmtazmxTjxdVToPFXJjcHX26bcWWNsNIkUUpJmGTIx5HlOr5ejlGv+ao0aea/HngOHGWrW2bBqPMK3QqNx2QXnsn7VBIdPTFGry5KcBYP/TbmRcTwwv3qN0wEiBEybEk0OLkkZ77lXHoaSpCpZ61DK7nxOE8VQqxFVEDRul9rP+67OsgYpIcskbQGDEomlkmmQ06jgSStdEaUpX4RR2pLZBiRSkeddaqngNz7xCd7zrptRaIzAexQbhJL0CsuxU1MstvvebLkk0NTrDV7dtZfPfuWrTM/NM9QcpiisV1+IeHNPaPfjIm/oZwPSxlaQJF6VyiAYHR1F4UQ1Rxp1PnLn7VxywTn89OeP89NHn6Hf65HUG5ye63DimVd5/LlXSZIEm6SILGEoa1CTLqMhDdpqVJKQyNSNrX3tbDwaueQJSYwpSJQgq9UYGxll5coVbNm0ibXrVkMhEFojbUJST+j1O+zef4iJkRatWuYmEL7pXDE2zM3XXMWfff0edGp8PW0jG9BWUNnGeoCqLftgg6GW1cjSFAEUGrrdXrldQWClU8iSfgNl/QQkcR4V3pVRutmS1gVZIhlqDaFNqcmSKkmn06HX63liimLlcIP5qRnMW0vrxQF0lKgN67mqhMtAZelGIBJIlNsWdLpdfuuTd/PpT3zQtY1ePs7NoBIKYzl+apK5xQ5KpXGGZWxBWq9z5OgJPvulb3D8xBnGR4fdeMKqcr8qQ7YrGyUjypmfHVgJ+vFMkTPSarBy5Uow3rjHFBgsF+88m/PO3s71V17Kd378U/bsO0yv26VLRpJmGK3p9wp0p0eHtgOlBqchtM+uFhH5JBXNZ+Hxyd4gXEgT2O9YqxkbaXHddVfztuuvRUlnJOnUturMLbQ5eWaaHZvWYW0RH3IlBOeds53hZpOuca8ZyqfQFEaBUBlOirKRMEVBmrXIahkISb+f0+52fEMrov9fvVajVqt5IIVLVYkUMjYPQV3JWkuSSIaHh0slBY9qmJ2dp9vpApYsTVgzMcb+g8crN0lUGHaUKvOByVYFO3obUysFQWxNhFUUbp63sLTAh++8nU9/5C5kOOqlxFpX9GojOHF6ktn5NkKpOE7UWpPVakxOTvPnX/gqx4+dYHxkGK0tSRIg/XYA/BAQOaV9hhwQBPJTe6yAXpGzc/t61qxa4Yg2UenKkvc6NBsN3nHDVVxz5SXs3rOf5156hade3MW+gyfIpaRVq5ddt6dGVk3CTGSjMTiwFzIa+9jqFsk6Su3c0gL33vdT1q6c4MILL6LT6URKqi4STkzOsHHdapJlYpzrVq9gw9qV7Dp4nEZajyLtIhr2mIF1qBtCSxJcHV1PU7I0QQhLt9djqd2JpYvwfUS9ljpbMI/NtFikMdpFdSSmlHD6ZqsZOdvgSNmTcwssdbpYY0nTlFUrV0YNlRBkocFAlOrvA1B76Vt6YStkm8qK3fMXlpYWec8t1/OPPvlh0lRhtI6D2yDQeGpymsnZ+QjTl9I9bVmW0u70+fMvf4O9bxxgfHg4zvXCU+n2124GV3U3j3YztiL5YcuRUCIFRhds37qZFROjJdVQONpj2HT0ez0yDJeev5NPf/zD/ONPf4LxiVG6vZ7fv7taqfBqD9Wf1hhH7NK6HHF4AIE2xjdXXmjSlgiakeFRamnCSy+/itEFWZa5QPaev0udLt08r9A7XTk1NDzE2NiIG1WF8YuVUWJWBI6PDyZhS/Nwow3NRoN6LUMIwVK7zdxSJ95xYw1KCFrNppN4q+hNyX6Re6FFN4sSUlBYhzheOTFOqoTHmTmRovmZRWZnFtwSP0tYvXqla1zCYluUHW/JtCsFIcMutSJ9F/m/ZbdpmZ+f5vrLz+ef/PonmRgbwlrtygPjMpVUKaen5jh5ZsZh56IhiyGRCaaAe+79Ea/veoN6velIQ7bUzXPEJT8BsBW3I1HxGo4jIBPYyggJ3U6bkVadKy65iCxLI8AiuG1KlTjwgH/W8l7H8fWMJu93o8TvANTuzQ6JFTstymsrA/bSOMf3AZCH70xlyszsLP1Oh0aWue1IkpAkDlhi8qJiNeHudZamTmDSGqeOa8uOtzrrreC43OTDMyVbrZarbRF0Oh2Wur3Sbcoa0kQxNjTk1c9KXpBUHrWLhBLl5Ta7a1aOMzrU8B8WUBLdz5mfn6fQbv87NjIU23Uhqghm/9yUIlYeehVVLsoFgy2xVYmQ5J1FLjpnG7/xyY+yetW4A2raimWYVEzOLXD01Blya91Yx9joWE4i+enPfs7PH3+aeqPptjdh3hg6Wr/LtULG+jUQpkKzYU3VWdONOKQ1tNuLXHPVZVx24XmYPB8Q2kmkAxhYTz002sQAfW3PPk6cOkWaJE6vxm8PbFXCOIwJTWC+VM1xjB9b+cmoHVR6FxWpkixNadRrZKmklinSVFLPlCdROfkPa0tFfOE7XKrzXlE+BFa4maiUg5rcUliKPGdk2IFQLTC/2KbXL+J918YR+0eGWySqtLiwwiKlkl4pVEWxHgFoXbBm1QQTYyOYwkTEhW3UmJqfo9AF+CzZyJLYWldodgNbjeDRi5epJfI9vBazEaRSMj87Q6vZ4J/8o89w7tnb6ffbsQhHgFQJswttDhw9TifXGJxdVNjS1Gp1nnr2Ob734/uxspQuk0qWQunSRlNpWfXVjQ2SiOAXdxK5oNe5Zn5uhpuvuYyP3/UelBToIifQKYwfMciAmsYBRaVMaHd6vPDaHhbaufs7U3i0TknQ0v4hEsu8SapaltZWxTrLdZiICrEWYQxbN21kxcSEwy2mCY00oZ5mNOp1dwxSsQWxTjqulztSvimdFQf98ZY5b5pAJDOFs2VLE4yBmdl5dGFiw1YUOUpJVq6ccN/bemkVIUgC31QXJm4UtNH0uj0mxkYYHRnm6MkzZLUaUiiajTpzs3P0+znWGlavWMlYq8Fsp+fEZ3wxbw1YaSgXDOJNip7W1zTCOv52p91B9Qp++1Mf5ZKLdlL0/HEVWPwqYbHT4+CxE7S7BUIl3j1OY41mqN7i+Zde5Zvf/QGFdqMkE+0GSnVSYcSAXy4V6R+LK5oNxiuiarTVpFLQKzRvu+YKfu3jH2RsdIR+v+sAptpgpUP7hewXmhikQWUZ+/fu5/XdrzvHKOO3ERUndDz3QwTvuMAHDjzf8GeydD4PQ2OCMIexzM/NMjbc5MYbrqVer2G1RonEeTinCc1GjTRRFQ6n+z6L7UXmFxY9f9mTvmLkV2wiKk2kFAKd9xmuZ6weH0NKSWHh+MnTaF2Qpq7RyvM+aQKjIyNuBmkN4KYVifEyXEVRYJMk2tgbWzAy0mLFxLh/KhVSChpZwpkzZ1hcbLNypWViYpSJ8RFmFk8hkrQ8TqStPGGDD085lHZfoKSg2+1ibc7v/e6vctstN9BtL7nlOTKudTrdnH2HjjGz2EZKh6oVRmIpSLOU/Qf287VvfIuFhQVaTTdCUqGjNKLUicYpnQZFZIyNniKhOVRJSi1NybKM5lCDzRvXcvXll3Lxeecz1Ejp9/s451Lj2IDW0Gg2SZPUv55yDpVCoA08+dxLnDgzQ7M5gjGG+flFCmsiKsT4zjDxIyEx4FPsuCBKeHi+V/VyEKzSy6VRSzlr01re9+53ccE5Z9Prdb1VrkAah8wZH2tSy5STwvPrUykkJ85McujYCbdx0jryqgM9I9JgK1sqpRT9ds761StYv24NUkq6ecHeQ0fp5zlp1gDPCFT1OsPDQ9FWzQlYCZJt23eK/Qd223J95o5jY5wo9drVK0mTJJpLS6U4duIMs/Pz6KJgbHSYDRs38dLeo9TqDSebIf0uMAA5ZZXTYisgBpcJdN5nbm6aX/3wHdzx7luw3k3TGBkvdjc3HDx6kqm5RadKGrYmxkTtPrThznffSlZrUGgblfVNbDI8ANK6IbL2GvLG1z7ROssIammNej1jeKjO2PgoKybGGW42sbqgyPskUlEYi/RFbpbWqGVp5KkIXIeaZBmHjp/k508+S63WdMN7BRdedRFDQ0MopeKcNTDhbNxUiHK1qbxFmLGOz2JNlFFOlKLVbLJpwxouu/B8Nq5fh8kLUo+elga0cNug8ZEhT0MYcJrjjf1HmJlbpNkaLmXZljmMBmm96jYj7/VZtWUNE+OjCKlod7pMzs7HYb2wUPRzhodWsGJ81KGDZDnITqpGerG49GekUoJtW9ZTryUURjvqn0yZnFvk+KlTnHPWdoaHR9iyfStLP3qIFVUsH1Ra+Ah2i9/LeHM4qzVC9/nk3e/m0x//AFkqsEXhtU/cheobycFjJzh2ahKhsghGFcIhSayXv127fh2btmyJp1pUSKhYV7kMX/GPE26mWK6eq0r1FYNqa8l7PbfiQhIlEK0hq9doNR0rzkHy/YxLuK/7+vd/xO79hxkaGmFmdpa7b7+Jf/Spj0cpY1c7l/54kfwtBvVaov22dlYPgSIKONEhJcmLnH6/731ShLevEEgUYyNDNGo18HNLYy1KKaYWlvjhg4+QyBSJKkXNI81iuWOx9GtbjUSzYc1KT9NQHD5+gumpaWpJ6u6z0SQYdqxfw1Cr4aYZjsHtjuCqNnTJASjJzGvXrcYohe4XqFSSJClLi4vs23+YG6+5ml6vy9lb1rN2YsiRfYQs94WRQWYHIDo6WGRZS7fT4a7bbuI3P/kRhloZJs+9c7f14kEJR09OcezUFIUVjkcgy3mhFcLBh4yk6Of0+hopQHl0STSoqQgvukG3LwJkBZPswbgy7KDDv5WlN1yYewWrhKyeMTLcQnozb+H36VZAvdHgkaee58c/e4Kk1qDIC+qNOre/42bWjI/Q7XXK7ZDHDToKsiiF0wJW0ljvgwJGuu491NBaO9OcwgskpZ7yqK0hkW7d1mo2GBlqupmnLXV5lFC89MrrHDx2gqRWq9R6HnomREU9v+IGqgQ6z2mmii0bHRFdyIQDR08wM7fAyMi438PnIAxnbdmAFAqtNWkioruTjCynCHP3DuSA1QXr16zFktDr9b08q6KfG17efYDFxSW6nQ47t29m+/atzC223ZxpYCZYgXFLEWXChLDook+qBDdcfxVjIy2KvJS3tQi0UBw9OcmBo8fpFRZtRAnkjBIR4S2XDLwAYx+wq4/7SxlrGekJ5wEuJjxHOfxeBt5FEASyBlNosA74OTY8xPjoMIlyamDhwSt0gZAJr+zZzx9/8et0ugWJSrBFn9/+6Pu46OytdDtthClHHwQnem2ixC4eZGqKIsp8EEjh4d9qg7CGRDgoXSql45QEnKGwNJs1RodbTt5N6+j/IaTk9Ow89z7wMEqkJGnipp3ClKAsGwx6Kno+vnnLO21ajRpbN29yVh65Zv+xU3QK40AeFmye06rX2LF9i8cNmgF8YYLfBWpjsYVjtkvphIp63S6rVoyxbsUEe2dnfB0nkEmN4ydOc/LkaSbGhhkeanLW5o28/PLuqONX7vBEVTmsVMv3c6h6qpDSYKwuxXOsc1SanJ3njcNH6BW+Tba+U/fbG1kxuw7gV4fnU75z8+tFayJhXFqHw9OmQi80VRngCvkovl+XdbMkoVmv0WrUadZqyIRyrOQfBq2diPfJqTn+8E8/z643DjA0PEZ7bpZbrruc2299WzwCRRDBjM1R6HrNMjMeVTpeRmV/360L445NI2LwiOjH506sZq3m9Do9cd34Xy2SH/zkZzz14i6EqjkEi4fRlWAmW0GBg8bEjrvo9Vi5cSWrV61CCcXCYoepM2eoZ1nJ/C5ytq5dyepVK6IHtEMhVZQRhExQGHSh/czLj2PQDDVSbrnhMt44sD8y91u1GgszM+zdd4Ad2zaTZparLzmf+376GL28IEtVXGNZD8cv6zIZwdxCSJJUkiVuR+jEGt0RmReGpcUlJsZGkCotgd0iFORe7tfzS4QIry2ix5QLwKDvKSMPquoJEkchHhWuKsqkSnqhJgVp6oa4iQdZSpwOTPRx80oGKqtz/NQUf/RnX+CxZ15ifHSMhZlpztm2hU997EOMNOsUeY80ySqae3ZAk6+sx0ufZOs5CdE0UbhEgedPW+nxSEIgrSRLldOekc4iNvjeGutUF5J6g4cfe5YvfuMeDMrbkxksKipQVOzqB/QHXQYtMLpg546tjI0MI5TkxOlTzExN0ajVHLbAGvq9Luedvc01IFYjlcJ64fQYgFZrlLcNDZ1VEMQ0RZ9LLjqftHYPRZG7UYGSzHT7vL7vIG+7/iqyLGXH9q0oY+l3O9RqI04DUeqShF41TnErGESSkGWKJE1QUmIChN9Clki2bFiLFSraG4YBr1DebtTYigKUHbAnLXVnPBYtdKdCOohTIMj4elIyOPxVFcHIaIMahud+lCM9urkwFlCkjRavv7Gff/tnX+TnT7/IUGvIOYluWsvv/dYn2bR+NX0/GnGWXYOYyaqFVxW4UTYmttSM9uw5VZFCdqhtWUGZi1LjxQ8KjLEk9SZPPPcy//rPv8zMQod6sxV3ykbqSl0sBnQBZXAI9cPlJIXzz91Bopy5z4GjxzkxOY2UNb/1KqgnsG3zRpr1mjvlpPDoIZfkEoBNW88WR4+8YfEL8iDHi3F2o9u2bOLSnWfzzIuvUqu5gLBJyr6DR5ianqVRz1izajWXXXQ2Dzz6TLlRwN9sj+Ao55oelh3cLn3xH9RCg3pmMA0UEaHiBrFuLBAgm2VmJEpEO9QyFbPoks5toheuDJCmEAC2slQTmkGgWCmA5CSDRdxaJFmDucU2P/r+9/ny177PycVZGs0mC4sLbN+6kd//3d/kwp070L02UkqPPLL+2ohI2imP4VKMvMRVUnELFeXaU1AhLYRVtq+TRdCpcNQEqTKMkPzkZ0/yh3/+ZY6dmqLRGnLdrKfaxuPX+o0RA5ysOF3I+z3O2riOrZs2IqSk3ct5bc8+OrmmXnOfodvpsHp8mG1bNpIopzdpjIlJacXKdaVEbwDoSb/DdKs5RZEXTIyOc/655/DIky9Sq9UxxjJUr3PkyHH2HTjMujUrERS8573v4uGnX3YkIZV4NlqV4xssFBySxVDJuB6JEyAnNnbOrmaz1nV/TrHeLcGNzwIOWOCG0mUjUsmENgyZA6BTe6UHE1VZo6+H9y7W/iLJoKLqlV+Dyq1UGbVaxmK7w8sv7+IH9z/EDx98jH6voD7UYGlpgSsuPJff/fVPcvG5Z2HynuMJ+8/vEDjem1eoZaghPwNcZvQc6aEVgx4ZdrUls9g3NsKDiZ0wusoyzkzP8YP7H+a7P3yQY1MztIaGfRkhSwuNytrNbUMUVGBrYVuj85xLzt/J2OgIQipOnZnh2Zd3kag07sXn5+a4cOs5rFuzyhs8uvcWk1FVolf4J0spRV4UWOF2s1Y7pYFzz9nO+HDDEX8QZGnGmal5nn7+Ja649EKWFhe54NztXH3F+Tz67MuMtbJoMxoxZaK0Zw1Lb2tcLaaSzBe+Nl5s4/fJgZYYcGRVFSeXkbxqfEXcPAqdR3dOfCBZhEwiBSEy+GLJYwbURPG1llJ4qQ5JLy+YnJ3jld37+PmTz/DsMy8wObtIVmuA7JFYzXtvvYHf+MRH2bh2Jf1uO/Bf/YOlKgADJ2tsK/4pwTnTeqygE41yUDRhfGCICpzILhOX9OoJEkFhLFMLizz1wrP88CcP88wLr5KkNZqNRjQPj4y3qitSuHfhzPVBLhGYXo9148NcdN45ZLUUkpSXdu3hzPQ8ac1tP2xekGC44NxzGB0Zwng9xMKaUnmhGoBVkzwlJbooKJRCJooi73LJhTvZsnUrL7zyOmMjLbSBZj3jqSef5673vouRkRajY6PccO2VPP78q14fsOLBFuowCcvF12bnlzg1NYv2xPKqcHpJGhEVgxo7QBSXIvHZwMuUi4AY9jtT4VdWXpSHsMryQSgDH0yWx7E1RYQg6TxnaWmRqdlZzkxN8fq+Q+zZf4jX9+5ndqnL6PAIraERwHLWts3c/b53cdN1V9OsJeS9LrV6I1aTMlqpBr5LWUjglbDwG5FoFWEtiCSOiJZTxEWpnIZG0M81s1MznDx1mlf37ueZl3bx9MuvsdTpMzIy6hmMJjZkkQDmr3fYPzvqThADcFJriUo4MXWGcy47j7O3b0VKxWK7x9PPveTlQVxdvLS4wLrV41xx8blIJbBF+eAEMfyBANy4dbs4fGCvLVXaZWxEep024yMTXHHphbzw8q7oJZJmNWbmZnnplV1s27IJUxRcd8WlnL/lIfYdOU1r2KnJi2itV7ovuy7TZds/+YuvUku8ZsyAfqDFojwPIfBVbanPEvRQ3MHsRjM4S1VR8YlV3gfYvUAQVkx92Bl/kBmMLaKcRyQBaU2vn5P3c7r9Ptoauv0e2gia9SZrxoco/MB11YpxdmzdzPETp/jzL3yVfq+DwDoBJX+8O0RwABwYpBcRl+5NuXLBa8BEi4QAAq3K6AqvH2hs3Cx1uz0Wez1mZxeZnJ5jfqlDu+sAqGmtxuhIvSK25Dprx60xXtvadRpSOHRSlBEOsspI8n4PYXMuOu8sWs2Gaz4OHeHgsdOIJPGzZI0pulxw1oWsW70Kk2uvWGHikzI+vkq8hVGN65KssCSJg+zoovC4/x7veNuV/PAnDzF5ZpZGs0aS1kjrdZ594RXefsN1NJsNtm/dyKXnX8grr32f4dEWMtQ5kVNfQpXckSg5dOykO+p9U1CKGbnM7BAznm8s4u2KSgZBYSEEZ0iirmNUfgRjo8StqAyXrSeyCw8s8OpBKKEG5H+lcvosQgnSepOaFznKTQluPDM5zY8eeMhZNFiP0okliC09TWIz4wARJSekMhRHVECqlVVhnB2WeKrg8Bk1+4R0KhEqIckymt69ytpBcaGwETFBGrm6tA/cbUpKhRSC+flZztq8jqsvPQ+LobCWp55/lem5RUfyNwX9Xhcl4YpLLnDHrzVYLQYc2N/SKckIfEck4h7PCscFyXsdtm1ez1WXXsiPf/LzuH+sNVrsPXCIV1/fxdo1ExT9Lu957438/LlnmZlbdCQUq2N6jxIXHu4jpaTRHHJtvhHRKUnYsiO0olSID+MGG9AaDicZA7vcZpRWBBHZIWxFwtvXPwEYIUvpkBAAImpQezx0qF+NQAdHNEEkWSMhzTKyrOH2uD5TiUj59g+5oCJGFLr2cvBc/pvBJrzc1YtYPgy4CQbaaKjZwpFqbLz8UUZPisqWtKzJgtVZ3CgFDqZ1kh7KFLztqkuYGB9FJgkHj5/m0WdecLNFnyTyXptNq8Y4e8dWpHSYyMocbsCqSw5ivFwdEoQZo369MWid06in3Hz91RRaemK6otVsMbvQ4f6HHmd+YZGlxQXO2bGF226+DmvyCIESQiyzrg1kdpd1tfYcCa3L9Vo0zXZjBW2t00UJ6GWP0tDWlC67fiDsFBFsdP0stPseRofvFf7eA0F1KS+h/dcU2rjlftHHaCctYcygqWHgukZGn63O5XwGD/ROIVzn7pubkLmEEF7UU2Gt8xMxUWQuDCj87ytcBuOzsIniRuXn0f69Gm3KhiIOscUyn2T5Jou0krboro210O+02bpuJddddRlZLUOohJ89+Tx7Dx2llqXu3hUFi4uLXHvFpWxYtwZjtPfHE1HYveoKMBCAm7ecLdIk8ZrKbs8YkKtSSvJ+h4svOpcNK1bT7+dR9WpibJwXXnyNZ55/xZn8mYJ3vv1aVoy57mfAb7Zq/xSR0w4kWnbkdhkQV5a3VAxa3TsFTt8ZB4K5sBWtFxmPcVt1R7dlZhIVOzG7XKJBVpq0eGR5nRw/DjHBSMt6qHsgbptSHcBloRIAKywDiOMwf7PGpciwsx1Ig/7fG09Ksh4sEB8AG4bl2n2vwJyseiJHbUZPSY0f0HGNyzlk0KX2bDit6bQXuO6qS1m/ZjVJmnHoxCRPPvM8tZqzaMNq2u1FtqxbxbVXXkaaJFElA1tm5zVrN4i/1LAajwOs1kshCHqdDqsnhvjMp9/vaybncVRvNsktPPbkM0zNzNPtdth51lbeceN1zJyeizZUQeVg0IymQkkXVZfdymYj8hNknOdJUYVWyYqdQfnvpQgthS/tqlmFqp0BcUUVb1BkioQMIZaZfZfk+aBvGKD81aNRYn2LVNFONNXsWXG3NJU9L5aqXUicbdpyTmqNoRRsqdp6iTfZotllNXPsqEN5Q6gPS90e64XnhRIsLcyxY8Nqrrv6MmppCmQ89dzLHDx+yvtIu5246Xe56for2b51M8Z672D/WQnz3n+XY3qhi6CQ7c388Npvzl+s213i5huv5KpLL6DdccJAhRWMrZjg+V17ePHl1+j3+uiix13vuY2dZ22h1+2VWDcC8sNETcLqERFDQ5aafO4mluADUVbhfqPgluhKOgCC64sF0gZTG+PGM1UNvNhelmY4sgoMqDqIRyn5CrTbhGCNlp2Vx0AMCqrbgMlzZYewNtrHlBhJGdluVthSKs4OKsSWZA5ZIstNkMywFZk8H3hB067CtCsbHDHwZ2GLUpGKAiz9Xoc00bznnW9jw9rVSJVwamqWnz72TKR8JkIyv7DAyMgw1115KY1GGvfsxugoOj+IhnmLANx21vlCCDx9zrtYhgm+EvS6S6yaGOF9t99MI0vcmMVa0qTGQrvHvfc/yOT0DAsLi2zasoZf+cR7AU3fidrFgjjS/YwYqDtKjRF/BFUUUmNwmsrKypqya46TO1th7psoreaGzCZ6Igep36DkKf3xVsqHLfNYE2IQSWyCnp+IFM8g9BQ4L1SsyKLKa9DR82y7kloZ9c5KbmLpyeVnhIGobSpQt7K7jfvqWBoMBvEytfjY7Am/Ho0PuH/fEktncZ4Ldmzl+qsuc2ipWoP7HnmSfYePUctqnhphmJ+b5dxzz+HsHTuc/7EoBT/Da65dt0n8OwPQAS516QnmL5KSfjdrDN3uEjdccyVnn3UWi+3FKNcw0hrhuVf3cN9Dj9Lp91hcnOP6q6/grB3bWFxYcJvYQOG0y2y9w1FixTKxc2LxXR51PrNZBrcqVRlZ76Dpgs2PJ0zJfitVXUuDFlOhh2ptBzvnsJkIK6WKa1AJgqgMssWAuO+gN4rnXjouSSncJCqok3BsRQK4wfskV5ug8Dlt9PHDDLLnbMVwRgTLXP8Nwr14s12YdywQTv2rlQre/Y4bWbVqnCTLOHDkBD978jmESPyoy9BeXGDL2hV86PabqNcSd528ipqAAQL9vzcAHZOpiNxNGzc8Ttar3V5kbKzJr33kThr1Gv2+azTSNEUIyQ9/+jB79++nvbjAyFCdX/3InchEstTtxII8qniJwZrKVhqUiHRZRlMcFAIWZX0TGgNRefIrR6kIOpR2UKW1GrCV/tXvFWyFWmqrNNwBSVvp14ZxmC69X56oZOOgr8KAfyNBn8et30SsxauZPQSTqWo4hIxoBx3QBv09Kop/IZlqW+FqC6/6X54GeMaMsJp+d4mbrruSqy69GCkkuZH88Kc/4/TkNM1mg6JwANqi1+Y9N1/HeWdtxep+ZZTnVFzFX2Is8ZYBuGXHuUIq5aDzAoeOESUSI1GKpYVZrr7iQt59643ovpN60NowMjLCiZNTfOf7P2FyZoHZ2WmuvPQ8PnH3ex0EaaDIN2WHFhwhw8Y/VEnB6KZST4V6pZrBrNUe40epbSwrmSh4q0XtZ1veiCgRIgb24lS8k62fG4ZazHgVBsfu8i5Gkfzkmo9wY+0yV7yKOnkknpfBbeOxFSVTrHN0Ctow7v174KmthJxXTRAVFYooDmCq15q47hNetV8OqCM6lYylhXnO37GFu+94F416ikrrPPXS6/z4kSeRKnV8DylYXFxk8/rV3HTjtdRqabyGAY+ojSWR8k3H778zAwpfyIuB3rGc4fTzPqmyfPjO2xgbbtFutyNZOqvV+dH9j/DYk8+y2O1S9Lv8yofu4NJztzIzdRqVquhdFsvdsCO0VDT2AyTJlqZ6otx4BHk3W+GdlK3FMtUFTwewy9ZZAds3qE5QaQ7i0NyW0DEq+jdVI+64onbDyrJkqASaKV1DA0ajHH1UVoiygnypALWjpkeopYUfKsuqqkcpJxy0F8vGw1RGVFQaLRsXk0pKet0upuhz5223smXDOrK0xvTcEt+858e0OzmpF0Iv+n2WFue56YZr2bZpA8JqBzkL8HsRSPfmr54BAbZs3yncrjKgEAfFbJSATmeJHTs2ced730GRF9FFMssyVD3hOz+8j337DrG0uMhQs8bHP3gHI0N1ul0HTbLRrmGZm5JlMONVuMTyLUy9Ipk7QJRkFUgqyjrRDg5BoxxJODqrxx22AlauqLUOQAH8TmUg/ksAaDiny0PYVuxYw3sqTRuDtkxgJZYi377TrSpLsDyDllekogVVrjS9rk0IbFGdiVY2ERKJNAWmt8gHb7uJG6+6xH1GkfDDB37O3v1HaTVaHsZl6S7Nc/0l5/Kut1/nVtmmNCKyhUH5bdfqtRvFf1AAxtTvxyXGE2UcdN5j8HRO3u/w0Q++l6svv4h2p+NSbmEZHhph/8HjfPd7P2Z6Zp65mWmuvvJyfvs3Po0p+uS5jj5oVKFT0v2srtJKtVcTn2YZaKoDXra2ouJZ3vwomCTs4NbH2viaEXVTEQSyxg4McCOsuHqzRXB0stFJ3A44TZaHsIm/C6bKNnb+BAcoreOoRlQbL8psGh8QySCGr2ovv8xfz83nPdLFDOp0W2+yKK0jMS0tzHHF+WfxwffcSpYm1FtDPP3iLr7/wMNIVfNzWEm/22G4VeOu976TtasnHElfySi3EliJb+HO+1cLwC07zhNhV2i8Zko0LzYWJRVFr8vYSINf+8QHUVmdTrfnESqS0eFRHnrkKe77yc/p5QXtpQXe9+5beOdN19LrLXl0sqiw0ioo4ErmomJfH+mCXkYuQl6tm8kZY72Cayl2aSsFdrWJGLCVwJSzxWU6fabSeYpSUb38/oJBjNRAwS0jVrEyRx7o1iXesTMs3Kp7xShGZEpEeXgFY6NEWgBTlASiytwzIp1tnPEG1lHs4K1FJZLO0hwjQ3U+eOe7WbligrRW58jJKb7y3R+xsNQnyzKHCTWa7sIi1112MVddfnFs1qyFPPfMO+Huxbr1m8VfKwDLdVQQt1ZObqzfxejCB5BmaWGGKy+9gNtvfhsLc+14+dM0QyYZ3/vhT3jh5dfo9noIcv7L3/kMN193Oe2FBedt6zcFojLAFYHDISn/VoiKbVS4kcqxxkQAlYYxtPIPjpdhq/gQhxYn8QQeMWCuHRokMXCMufWWjl22EQZdXW+JwWzntKTfyqjR+mGzQwYrlvm9+XcnK46jgRIplg2N4zZFe7qlceVEUEUNmxnt9+mV+QJhS2ii66ih115krJnyGx99HxeeuwOlFEu9gq98+x527T1Iw3NHMqVYmp/jnK3r+fD7300zSwDtVWJt9DuuOnP+tQNw8/ZzhKjIRBSejR/U9R0apKDbmeN3Pn03N153FXOLS2SJojCG4ZERZheW+PyXvs0bBw+zML/AcCPln/z2Zzhny1YmT01Hk8SgpmBNaHtEOQsWYIKFQvQUeQt/8RikxnsP+65UVhzbg4eZFYNgkoDGJkD7RSlZWe0gw/G4LGPaqpu4Kb037IC/ZWV+FwwZKxA0a8rhekD7lEaOyzQKKgNjE5odWd3EiIGaOhhIW0pf6GA+aPI+yvb50B23ccPVV7gHNWtw7/0/49GnnqfVarlTTwiPD23w8Q+9h80b1/hBvkNShRo8WGasWb9J/I0CMNAbrachCmTlOZSRx5D32qyeGOa//O1fZcPqlSwuLpEkKYWBoaERXt+7ny995dtMTk4zNzfLpnWr+Kf/3X/Gpm0bmJydJU2qAohhYu8zShgo23KTK5YVFjLe7KqCWAANlFp4cd0kbISJxfmdr4+cx6H7mjIoyx0yViKtRBr86KdkpQVkua3sZIW1y+D/VRkk45s3G/UJjUcylLhBUdloVM5/UbFIi6aApQuBQ7HYikBFaGZsRZRTYIo+prvA+269gXfdfD1ZqkjrLZ547iW+ce8DdHJK+Jvuc3r6FDffeDVvv/Yqx9kR7r0XflyktXmTW+DfKAA3bdnpdPClU8hK0szxO32NJLwo4+LCDBect41f/eBd2Nw1A0mSImTC6Pg4L776Ot/7wX3MzC0wPTXJzrM383//736XtSsnmJ6fd/Ju8aKaAQVzMdCxlVluOeVdxtHJoL6dFW8xj2OgWfVBpKvtS2xQrDfzNpV5mrPrEggtnJXqQNfstUe9pQK6YiJoQ1Hg54myrFXLLUUpQikq9hVxzVcJdhGKfWMr8nehISKqodoKysj4bKuLPp35Wd5549XccdvN1BJFkjV4ec9BPve177LY6TlhdWMRVjMzO83br7yUD952C4m0njBmS6GAYF5uYXUF9fI3CsCqrprVbqdrsA50qVzqdUlLszQ/zYfuvo3f+vWP0W73EFKiVEqa1kmzBt/+0UP84P6HaLc7zExNctkFZ/M//je/w5pVE8wtzEXLrTd9++XhYwd2b2Xi9CqmojSdqxyBFiPBCL/jFmVXEHfNEqSshKCtco3L7218cyCMiIpbYfYX9se2WhqEQDde7lc4OLwNgSoCgkeWQuD+KA6NkEMfGT90Hyw+StxguRYJD6KprEmc65WbU+a9Lqa7yLvedhUf+8CdjI0MU2u0OHJqmn/zF1/jwJFT1LOm83y2hrm5Gc7btp7f+8zHWbt6wuu+eP0c66RBpHBGhUjxVwqrv3IAbtm2U0TMgJ+AWu0lzawDM0oBuuhhiiU+8dE7ecdN17E4v0giJQZJWmuS1Rp8554HeOChR+l2u8zNTHHFxefyP/xXv82K8XFmZ+dJlRwEHlQEsQcjcGDbGrVTQt0Ujq+SyCO84nMJEA1oGhe4AmWrJnxV052SkjjwbUVFxT30sWZwRz1gMxs3PcsEois1pg2ZxG9zAvHNVCtOawcgWjb2yTLOPkPTJWQlKwd1haJPvz3Hzddewq999C6Gh+oolXHk9Cx/9qVvsv/AMZr1FrpwyaW/tEi/1+Ojd93BWds2onU/Hulx2B2kjIV4y63H3ywDUkE2SFWxGXVIXkc1dLvift6lnsLv/5Nf511vu4Zut02aKqwQtFrDFEbwrz/7Ve798cN0un3mZqe48rIL+J/+6X/O1i1rmV2Yc0KN1lbwecuFsgPsvDIwFtUhtYgD/3hUe84JPptoq0shHlsqesnqZLky+qksjyPQM3BdA2gjBqqnCmAqA+gQYIZlYI/gylkWGUYE4pGJ2MzoY1cdK1kzsOuN2tey3HO7+tLpVQsLOu9TdOZ5z03X8Gsf/QAjQw3SWp3J+Q7/7z/8LD99/FlqtTpFUQCabnuBTBb8t7/za9x49SXkvbazA/PO8IV2ZYs25s1jyV9kAG7Zdo4I5sjOgzbxnq/Sa+8ljrxiLd3OIivGG/ze73yKc7ZvYXFhgTR1TUm92cJKxRe//j0eeOgR2u0eM1NnuPDcLfwPv/87bN68gdPTM14RVAxkEwYAmiEOzcCoQ1SQnCIam4m4rxWV7Yb2QpVx+Oyh/sIwEDRuiU8lsEVpWhMJPEGB3Qy+yYgprCrg+5rR2JJUXp15V2ahttopQ5xLRqiYF9cUtvrACN/we9qDNr7b7WB6S9x20zV8/IN3MjbUIqs1mJrr8Cef/yq7X99Nq9EiLwrXXPa7FP02d7/vdt7zjhtRwtlaKE8pMFFz0dvHYlmxep34q8aU4K/x4/DB3VYXJmrtBYqfkNKzr/w+0AqGRlbw2u5D/G//vz/m9f1HqTfqGC8u2esuYTsdPvOrd3PnHe+kVk8ZGZ1g35FT/B9/9Oe88urrpFnDv65x3bgJnhd28CgWNioNDHSM/tgJIpRVgo9dNneUVsbVXCwPg2hlEA9XwmtIB8FzM9jvidLy1njGVNwHi8ELH9+rrCJY1IDOTRDyDNQF699YWBWHiYH1ns9VcrsNw3XrIGnd9iJDqeDu99zKe99xE61mnVqtwbHJef7nP/gzDryxj3qj5V2twOiCvLPIh+64lU9//IPUU+lcPqUHRRjndRwADVbD2o1b/4NiSv51AjDMjlz3I5GJy1RFkceOUxtNIgSLC9NcdMF2/uv//B+xef0qOu1FJ0BpJY16CyMVX/72Pdz7458yP7fE7Mwk2zas4n/4/d/l1huvod1eop/nUVMFsczixwsM2SDeWBGajPthWxkSBw84AlraDooA+WxqqxaynmPi/G8H13xVywlZ7v58k0NF4QrfKVd88cJQ3VZQyIHERckFlqUCDgki8qOFr7uDjq4INIUK+0v44Ou0F6ilkl/78B3cedvNDLVqZLUa+w6f4I/+9Avs2rWbNGuWouimYH5hnne+/Vo+9oH30kgl1hQxWyvl1ca8iLz11NX/0B9/rQwIcGT/bmuMU4d3qqLOY05Q8imUStxMSCqGR1bywit7+Wf/3z/i8NHT1BstclOgJPTai3Q6bT7w3nfwwfffzsTYGKOjo/QNfOeeB/j8N+9lbmHBWW15BHUQ5y53oyV2pSpXQYW4IwIp0dMeA/ZQDE4QXaAIVa333a7XeCqnFBUndcp9rqg0BnL5erYyI/SG31YwsCoLcLIKLrwC0LBxT2LLZfaAaFEpOezys5ICnffodpe4cOdWPnTHbVxy/lkILGmtyev7j/CHn/0Ke/cfZnhoxAkYeTmOot/m5msv57c/8zEmxlqYou+lh4k8Zm392tMvJNat3yr+1gIQ4ODe16xM5IA0RFCwkkq5naDxmnAIRsdW8cIre/nv/6f/g+OnzjA2NuJXerCwuIAuerzrpmu5687b2bZ5I41Gg+bQCA8/8Tz/y7/4E45PnmbV+Jh70myVuxEkfz0GcLlHyTKdK+OlIaKeTPUmiyDwLwd2w6bkcZemMF5s21Zd3r0HHVIM+OaGgItunLKqCSXizlv68ZD16g8y2reWJuKCEr0TkSfhEfPpU+HUqTq9Du++8So+8r7b2bB+hasZVcbTL7zG57/+fd44cIyh1jCFcQFrdM7swhx33XoDv/XJD7FyYij6xIXvF7WqjZc70ZoNG7f9tWLpbxSAh/fvLg8UKaKztpQClSQUWnsVe+k8yIRiZGwVz7+0jz/648/x4q7dNJp19+R5DZaFuUm2bVzBb/76r3PBBefQajYYGhnl4OEzfPMH93HPAw8jCkOrNVSiQoQtHc0DYXwZKrhER8tyyB3g/RU1UKeoGiCEqgQtVUAAVi6/gBUtQUHlFJAV7Rl/JAtTeSo8qkiUmk2SEjQbLURsIEyJAUswJ7jp2Wu+flXK6fr024tsXb+S299xM7defxVDjRSEYKHT574HH+NL3/8x7cUezVoTjdtLd9tdrO5wx2038ZmPfoCJkQbYAuVNIIOylbE+u2oTYXVr1m3+2w9AgIP7XrfWFI7UolxWKYqcJEmQSsZ9caDlIRSjo6vYe+AY/8u/+Fc88fyLTIyNe9SIQRd9luZnWb9+NR+883ZuuekGhlp1RkZGMCgeeOhxvvadH/HavkMMNerU63XvH2eW4dtkhFhFDooNf2Y8xq1clAo/pvE28svKZFGCr42NAUJFdNNWRJQI6g4h01lZSjGJiuWpKBUpZPS7c1nQeqUDY31JIEvATshAwdfXCFDSgRd6nQ5W97nxyku4+453smPbBhQSmaYcPz3FV751Dz97/FnafUOt1nBSfBLaS4v0e30+87G7+PgHb6dVTxAh+CqIbcfxkKSZsxsTwJr1W/7acfQ3DkCAQ/t22VKnxOnSOfWpEkJX6MIpqQtJoQ1DwxMcPHqKP/yTL/Do48+hkgSVpK5DRrOwME+aJdz6tut5/3tuZcumdTTqNRqNIY6cmOQr3/kBjz39PJMz8ww3mo5Mj5cxsyKqfA5q0oi4xC93u6aEWFlRKpAuO7urCJRIlhcV9cgq/4SB/Z6jblbQyNJzmZ0WDREWhR0sFcKcM9adQdos5F2hQPkFYp4jdJ9tG9dx69uu5dYbrqHVyFBKYEl4cdcbfO4b3+Pl13ZTrzcRIoni6EuL86wYavLxD9zB3e+/DaU0VhcI6bYbxs85g6u7FMo/q4LVf83M9wsNQIBD+1+PriBBhSBYf1nrrORVokhUGp+kWnOIxa7hj//483ztm98ha02Q1bPYzHR6HZaW2lx03tl85P3v4vLLLmJoqEmz1gCR8Pwru/nXn/8mu/fso1ZLkUmNTEmv8iSiDESpSe2d3ys32lSuRLXGCVRFR3d0xowyNhEyiguZeAhbj9YpHaJCfSYHGH4BbyOjW4ANQptRfKl006widlx9KeOOR0pJrh0HO0sT3nn95bzvtlvZvHG9W0fKhPmlLg8++gTfvPcBjp2epdVslkNwo5mfn2W01eC//Z1f56brrwDbBxEQT36XL7xkn6uVXAOiC9as3/Y3jp9fWAAe3LfLKuVnQ9o4HWd/KwOBR2vtP5DEWucMnmZ1DCkPPPgIn/3itzl07DQjI0MeZeMYVe12m0amuPnGa/jA+25n84Z11LKEWr3B/GKPx596jh8+8DCv7z9MXhiGmk2n61f620eCUwm7H6RJRvafqIi5IitMtqqNvWfs2UASKEXPTSneEpsbGYSCKnO8oNhVNuyyNGWssPBERataKPdgJFJidUG/32W4WeOqS87j3e+8iR2bN1LPHHbTWsXrbxzgK9/9Ic+/uhtjExKVeQcsQdHv0V6c5/orL+STH72Ls7dvQlqNkl76oyg8yCSNK0SttRcrcA/J2r9G1/tLC0CAwwd2+wcraMq4EU1hiuiHoXwAalN4XJxFqJRGa5Rduw/yz//3f8szzz7HirVrnCKpcbOuXq/L0vwSl1x0DnfcfgtXXXEJo8Mt6rUaaVZncnqOJ559ke/94Kc8/+Ie6kN1hppNVxtJX18G00MYUIK3VGdzJi6ByyakermMg7p6HZgSZFoemZHZISrZNthelad1KdbxFov7Kq1UeK3tMGxeWFigkQpuuPIS3n3rjZy/8yxGmg20LkjSlNPTc9z30KPc9/DjnJiapZY1kSLxdmCWXqdNnre54x1v59c/cRcT4y3ybhelJCpRaG+gjVIkUjmetGcAptKVOus2bvuFxM4vNABdPfi6u3bGIpUgSVPyvE+R5yiVIBPlkeYlwSjXzjSl2RrhzPQCX/ryt/jufQ/R7vYZHm55iJILl27X8U4uu+gc7rz9Vs47ZwdDzbqXRatx+swsP3v0OZ575SVee30fc4sdVJKQZTWkqojv2EHye+hYjfToY2/OaMOYRZRDHBU1gCUV55MKB8Uv25ZbbVVqxMD5sJ6xV2a8wPZzilLWOgRSXvTROmfV2DAXnHcO1115KZdfeA6jw0NxndLu9njs2Zf49v0PcvLEabRVpLUaJoBGdEGnvcCm9au4+/238c4bryFTbt2WZWk0kw5j7kI7cdFEubrd4mrCNX/Duu+XGoAAh/a+Yo11Kviui4Ii16RpilTSUfSsK8YLXbhsoyQ6L2i2RkDVeOiRp/iXf/QFDh07wvDoCGma+mNK0O226bQXWb1ijJtvuIrrr7mCHds3U89SGvUGtXqDqZkFdr9xgB/99BEefuoFdL8HQpGlNbJgpBJhKzKaJ2q/2ggQ/yDeWBXmqqrWQ1XTRlR6cTtgNjMAKwtKCLYUDLI6GEK72s5oQ7/fI8+7CKAxMsRt113JdVdewtnbNjM63KTI3THZ6fR5be9+fv7Eczz23Mss9fsMtYYiQEQK6LYXQefceMUlfPzDd3LeuVsxeZe833O8FCm8l6/zj8Ov4kIFq7VBA5s2bfuFxswvJQDdjPB1a6yNqqe68PVDhEEJv0s0DiljDUWhfSeqGB4dZ8/+I3zpa9/jZ48/y+JSh+Hh4UpmMY67qnusWjnO5ZdfzM3XX832zZtoNtyaKU1TennBgSPHefKp53n5tT2cODnJyTPTGCTNeg2RqIFBchAAMmWxV2oRhDGOFAP+d4GzZoWMBoNSvMWlFWIZjCwEf5gDGgrdZ6nTo5ElrF05wbq1K7n8ovO4+MLz2LBmFVniRlt5oVlqd9nzxiEeevIZXt+9j/l2n6zW8Opm7lTRhSbvLLF1w2re+863866br2e4VcOYHOFptPjaVQVzbyHQpnDoJqkAg9aW9b/g4PulBqDrjHdbpSRFof2A2l28RCWRrOzckazfMwqU8oJHAupNN/t75Iln+cKXvsuzz7zK2IoxskbdEc2txhjN0tISvX6PrRvWcN0VjqW185yznIlgIqnV6mAl8/PzHDh4jOdf3s2zL77CM6/upZsXDDUysiQrjQyFcggzP98zUR5YDKCknaKALBWpKuCMoIhlqAh0CtfWGC+CZI12snAmp98vaLc7bFwzznnnns35Z2/nkvPPYeOGNYwOtZzyaJ6TF5rJ6Xl27dnHE8+8yIuvvcHU/DzDQyOkWeY1El2H2+526OucO99+HR95/7s556zNFP0OusjJkgQhBHnR9xrTpfuSwCWGQrtNTJJK1q7f9kuJlV9qAAIcObjHOg8ySl1iQRStkSrxDkxldiyKgsQf3UIqGq0hzkwu8OP7f879P32EA0dPIhNFo9lAGxfcVhs6nTZG9xkeqnPxeWdz+eWXcsmF57Fu9Uoa9RpZmiCTFG0M0zPz7DvsfE4OHTrMsRMnOXZyiqVuD2M0/bwg9zelnmVkXmbCryQGNZwDK85axxz0YFJpRTQGzE1BURjyvKCWKlKVoJSg1UhZu3qcjevXs2XLZs7ZtolNa1fTbNY9UQryfs7CUocjJ87w/Cu7ePb5Vzh4/BTdXk6SZNSyDAOO0mCh3WlTTwTn7djMbe+8mZuvu5JGQ5H3u66DNjY+bI4X47TAVeqs0hIhMdaSa41E/FIy399aALrjeK+Vvr03RscdqtZFdK2USlFogwpK67ac9OeFIa01qbdaHDp4gvt+8gj3/PhhDh46zvCKURq1NHbURdEn73XpdJboacOl557FFZedz6UXnc/ZO7YyMT5Gmiau41MKXVg6vZzJ2VkmT09xenKKI0eP88bh4xw6NcXCwgJ5u8PiUoe5bh/6jsQkkiSOa2QaFFp982GC2Y0lTRVjrTqtoQa1Rp1ao8GFO7ZwztbNTIyPMjE2wsqV44yNjFCvpwhrKYoCY6HT6XLsxCn27jvMa3v28cKuPRw8cYpGUkNlNVSSRGyiENDudphbXOCcHZv5+B3v4Obrr2b1+ChF3sNSOIV+v9VQifNK0bpwQFJjkYmjyLqmQ1MUmo1bdvxSY+RvJQBdJnQWEL1eH+V3xeAugPFHcbCBshEZ56wVisJQFDlp6gTAVVpn1+5DfPt79/HKntc5cuwUUirSWuaOQGsxRlPkOd1OB4thYnyUFcNjXHTh2Vx+6fls2byRFePjpJki9WtDh+3UaI0zS+z2mJtf4NSZKU6emebo1Byd2TZFJ6evC3r9rms6lG8qlJubZSohVSn1VpPhkSYbV46zdvU446MjjI8O02zUSJPEcyj8DNFKur0+7U6XU2emePnl3Tzx4mscPXmS9sIi8+0uaZa6FSeJt1Bw+9l+r481BZs2ruaySy7hrtvfzvZN61AYin7XjU+yxG2hCoffU0niVSxy51il/YZGiug3/B+K7ft7HYChJsyLgiQJ1g2qYsdgo+WAE7aWsVbMi8A3lU4MUUqaw6MImfz/y7uS3riOI/x1V/ebhbtE0hI3i6Ikx4gRx4ATHZwcklt+b04JcrARZwESCAls2bLISLS8cRMXcZt53dWdQ1X3UPZdEiWeBAEaEfPqdXV99S1Y39jEp3+/hz/++RN8t70LRwbWERrfCLVTWbpn5wOcHh2DfEZ3rI/V5UX88t3bWFpewMrSAuZmr2BirI9OV4qHyAHWyoqQBFIfWeoaCfKJXBM3C7BMVnbilgiNc+qPLGq7xAzmVImjITLOBkPs7R9gZ3cfj598g/WNTXy+/gg7209xcj6E73Qx3u9pbIZ6bqWMwAEhBpy3jFvL1/CH332Ej+5+gDs330bOEbEdAkncDkIIqmZ0aINYzmVj4L2rW40YJRvPklhSLbyA4nvhBQgAjze+zNXdSvULAtWkizFlCg2M/JvL/hW6UeGc4ZxDr9cH4PH9zgHu/ecz/OXjv2Fj8wn2Dg5BtsHUeH80b+qeejAYIIYWMUaQARbmZjB3bQ5zV6/i+rW3sLJ0HW/Nz2Jycgz9sT4cOTgr8aeetMDsyE1Ugv4kjYk1jA9J3PtlPy15yG0bcXJ6it29p9jaO8ST73ewvbWNre1t/LC7j2enZzBJoJym6aDRLQSnpPQtizMlG/T7PSwvvIXf//Yu7n7wC6wszMPYDG5bGGQ4T1VUFTjKC+0IzFHQJ0ugC/hjZbsYg4Xlmy+sLl54AQLAo/X7OSODrNMYKN14aF5vNvLQWIONS8Aykewj2yiKrMY3sEaY0p1eH53uBI5Pz/HFgwf408f/wD//9V9sPvwazUQfExNjwt7WiK4MuXinxIixxWA4wOnZAA4GV2encGVmGuMT45iZlrY5MzWJK9PTGB/rodd4NN0G3Z5AHtbI5zJHRGZwTBi2QwwGLQYh4PT0DE/3D7C7f4TDZ8fY3dnD9v4RjgcBXefR7XaktWoagbVUHVJzSmCOODk7Q3s+xI3Va/jV++/hN3ffx51bq5i/MoXYyuCUcgIZ8fZLiu1V4RQgWw2TNSVUB8Fq/in8vqWVtRdaEy+lAC+25HKypSTTGGlCU2JGZIZ3HpyiRF6pCCoZgSQ8+dG2AgAnoOl01bU948k3W/j0r/dwf30dG48e4/u9A5TIvabToNPpoJpbqk0Fs0yqwxAQQ4S1gHOExjt4bcfWWMl1c04xyVzTz1ndQJN6BEJdQofDFm3MsERyT3ROLUlc9Rwv+cNtaNUsXkDkhblJrKws4c6t2/jwgztYXbqOpiHEOJTpVa8B2WjqEtHIvzoJKSFyFJzPQqLDdNhx5ACTcX3p5kuphZdagIXUWtpxcVWPHGBSgpGISiSOmqAlrY9V1W+L876xsFZ20AIxiCBobGwC3ndwfHaOR5vf4qtHm/j3vc9w7/MNHB0e4vTZCQw59MZ76HSkzVqrcMsFMkFS9g5yknjZojRTpk/KLHSFenWQgiCS4aY4SpRMXgGjLRISOEqrHoSI4dkAjQP642O4Pj+LD997B+/cuYFbN5axuHgN4+M9xHCOOBwixDBi29QsF+ievdj7imaDTOFliruqLUwexS4XllZfWh289AKsJIaU4cgJ/hQDAGnJxlKNKs1ZTqMQQv31C2GywDlFfzFsh7rot3Deo2m6yMbgfBCxv/8Mn91/gE8+uYfvtrdxnofg4TkOj45xMogwltA0hG7TkUmVTF0DVo1Hxf5GoS/5uWVHvlDESlJlKeDIjGGIaJzB9PgYer0uXLeLPvWwtraEj379Pm6v3cDV6Qn0uh5IEZEDhsMhcmLh6GUGWaqgNhm5oiTICyzxYRbeUTUPkg2UbkmMnMbXrt94qTXwShRgLcT/fZUtSZx9ZJb8YitvbVLDG0tWxdoMA9J2kzQhydSNRYix/p0wdIKouVwD6zx63S5gCAdHJ9h9uo/trR08+XYLP+wdYv/gEDu7u9ja2cMP+ycYpIiutehYW6nxMIXYr17Qyhk0yGAVo0u8GNBqCM5kz2Nxdhrz87OYnZ3B/OxVvL24gMVr85ibncH87BWM98cAMEI7AIdWCjdFaZmcR3QxXZ2NwqpLUrowpMuLaFB0u0rl1+/oRd/1LkUBAsC3j9dz4FBdFsoXl5iFtmQAch4c27qFtRq0La1RNyMJQhvXNmmhgdMZCFFWeMZYWOfQ6fRkg2HkRGmHLY7PB3i6f4jtgyM8PTzE8eEzHB8d4/TkBKcnp4g5Y9AOK2ick9gWEzk0jUen06DfG8fE5CSmZ6YwOTmJmakxzF2dwsRYD5MTfXjv4F0DR6KHiTGqLlmo7p6owlLC0RPbkTKwFRnkc1oRI6zllCTcOzOrK4VAWDklLN+4/co891euAJ+Da0qMaZnYrJE0T3KIIcCROLAbk+GVZ5gSgyPLfUvNu0PU00/NMKMaTRpL4BRF5Q9TNSHlrklkZVCwBGMIORlpo8zgss8V4yvV6Mrp65yXF8XoMj8n4fOxZGzGGCoAXxScsn/VIUVp8HU9WdVnUewy9GQvE3j5sXoyBw7KIRSpbAkdWlq++co971e2AEtLljc61wgpo3Su2Lbw3lcfQKfIvjgziCwURrQoRSznjKzf2hjAqaSXy91IxPKaqqbTo5wogsN58nBEde9bTl1HDiGmOihZkmCwNrQ1TJqTuJc6JxALIMVUzZuTgOtFu1xfngtM7AQgJ0YMrQxmWnCNk+1PKdKchHhrLYFTUhYzYfkVabmXqgBHp+H9LLFRMlCIoWPUiU+8X3zTjOIPijhbc8qKoHbksSfYI3NSN08FulVaKinnVr0PRX6InKQl6sOvGRyqlEspq0eNnKSpUPAL+ZUE4yweN5wuJFhmebGySbCp/FnIDc6Ke2xMDGhen/zbUaq6002NsVbgq8QqIk9YXr71Sj/jS1GAoxPxQS7mPOIPA83ElbfcmOIbY1TYVABWcWeQEyLXsJ0isWQdeohIqOg5y7YDgLFOjHqyAuVK2lTVVU0OUGbfyMdGf7fI6p1spTXnlLSN6hCjppICOanHspIGrKWaMBqZ1f7GgGMQ/E43RURyv5M7oQiKFpfXLsWzvVQFWDcpD7/I5GRPbJ2VE4hjlQvmC+4cOSWwAsJWp9hU6EglDTRGJWLaGoBdgBRXBPb6oY5I477U5rcGJ0obtY5qlGop9tJCSYeGNoRqIWJUp5yYBYaC0e0OC46okywj6V1VA2CyFKVrPBw5YUcbYHFl7VI900tZgLU1P/oqk7UgYxHjsN79UnHq+pFdrTUkTBlOIEfSSlkNiqwAxgV9jiGAofR0a8DMEuJihK5krRW8LV+IVszPC8cLuF5ae7EzFjsSVaIozzDGCGb5/4wdGVtWTxlrQUb4e1m9umPUIrXm0hXea1GAIyD7YbZW12BFxmiEeGCMpo8raUBiJlo03UYE86GtuFrTdMVbJokNLscEsgTXeASOYpFh7PPfmm5lCjYYYwQy4DtevP+MwiG6kzWG6lYl57I2Y/koK59v1HOZOepWxat22Fy4Dgiet7z6zqV+hq9FAdZC3HyYs7reF7JoVuGPREuJVrltB6KSs07bLxBCq6o9p6dYRtu2MBCp4sh1y1ZHBbIkjqNZGNmkbJOUpXVnZlgnU2+JO0vlpFTMzjmPNkbxWSEj7hHFg1sBdhkwRLqQdGJeuqQn3mtdgBd/vt74MhdvEKu4WmQWByg9saxOpcgQEU7KIO/kgg9gOBxWfM0RgbxDYrG7HSVZqpAp6SZEwW7WU837RpM5kyaii+CdE4NzQsc3yhQvw5IRlUnOIPI1BsORx8LKzdfueb22BfjjFg0I0yVDco1xIcu2rK1S8dUjUqImSwKAiqWsai7UIlUMJjWI2eomwpCFNSSECiPQCzmnpM9QnSGCUsq8b+pL0HIEOSf+fKGFsRaraz9/rZ/RG1GAP/75ZnM9G2srRpdTWXGJVpecCHdKvEFKDGudFpRRmATVR7kQXU2GTsEyQgurJsH5BqxkAqOMm8RChTLK6EkpIQFYvfmzN+qZvJEF+JOCfCx6FQGhBTROLKejJVOjW+lirp0VGCQzwzgFqwGREajgyquxj6HCvwso9IWiD76x9u4b/Qz+D39mgXX83KqkAAAAAElFTkSuQmCC" class="logo-badge-img" alt="ZS Zone Logo">
+    <h4 class="app-title">
+      <small>ZS Zone &middot; Crochet Supply</small>
+      Business Tracker
+    </h4>
+  </div>
+
+  <div class="text-center mb-2">
+    <button type="button" id="btnBackup" class="btn btn-success btn-sm fw-bold me-1"><i class="bi bi-cloud-arrow-down-fill"></i> Backup Save Karein</button>
+    <button type="button" id="btnRestoreTrigger" class="btn btn-outline-primary btn-sm fw-bold"><i class="bi bi-cloud-arrow-up-fill"></i> Backup Se Restore Karein</button>
+    <input type="file" id="restoreFileInput" accept=".json" style="display:none;">
+  </div>
+  <div class="text-center mb-2">
+    <button type="button" id="btnBackupText" class="btn btn-outline-secondary btn-sm" style="font-size:.72rem;"><i class="bi bi-clipboard-data"></i> Backup File Na Bane To Yahan Se Text Copy Karein</button>
+    <button type="button" id="btnRestoreTextTrigger" class="btn btn-outline-secondary btn-sm" style="font-size:.72rem;"><i class="bi bi-clipboard-plus"></i> Text Se Restore Karein</button>
+  </div>
+  <div class="text-center mb-2" id="backupLastInfo" style="font-size:.7rem; color:#9a8f7f;"></div>
+
+  <!-- Backup Text Fallback Modal -->
+  <div class="modal fade" id="backupTextModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content" style="border-radius:14px;">
+        <div class="modal-header">
+          <h6 class="modal-title fw-bold">Backup Text (Copy Kar Ke Kahin Bhi Save Karein)</h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p style="font-size:.8rem;">Neeche wala poora text select karein (long-press → Select All → Copy), phir WhatsApp/Google Keep/Notes mein paste kar ke save kar lein. Wapas load karne ke liye yehi text kisi text file (.json) mein save kar ke Restore mein use karein.</p>
+          <textarea id="backupTextArea" class="form-control" rows="10" readonly style="font-size:.7rem; font-family:monospace;" onclick="this.select()"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Band Karein</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Restore From Text Modal -->
+  <div class="modal fade" id="restoreTextModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content" style="border-radius:14px;">
+        <div class="modal-header">
+          <h6 class="modal-title fw-bold text-primary">Text Se Restore Karein</h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p style="font-size:.8rem;">Jo backup text aapne save kiya tha (WhatsApp/Notes se), usay yahan paste karein.</p>
+          <textarea id="restoreTextArea" class="form-control mb-2" rows="8" placeholder="Yahan backup text paste karein..." style="font-size:.7rem; font-family:monospace;"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" id="btnLoadRestoreText" class="btn btn-primary btn-sm fw-bold">Load Karein</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center mb-2">
+    <button type="button" id="btnClearStorage" class="btn btn-outline-danger btn-sm fw-bold" data-bs-toggle="modal" data-bs-target="#clearDataModal"><i class="bi bi-trash3"></i> Purana Data Clear Karein</button>
+  </div>
+
+  <!-- Restore Confirmation Modal -->
+  <div class="modal fade" id="restoreDataModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="border-radius:14px;">
+        <div class="modal-header">
+          <h6 class="modal-title fw-bold text-primary">⬆ Backup Se Restore Karein</h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p style="font-size:.85rem;">Yeh backup file load karne se <strong>abhi ka maujooda data replace ho jayega</strong>. Agar abhi kuch important data hai jo backup mein nahi hai, wo delete ho jayega.</p>
+          <p style="font-size:.85rem;" id="restorePreviewText"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" id="btnConfirmRestore" class="btn btn-primary btn-sm fw-bold">Haan, Restore Karein</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clear Data Confirmation Modal -->
+  <div class="modal fade" id="clearDataModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="border-radius:14px;">
+        <div class="modal-header">
+          <h6 class="modal-title fw-bold text-danger">⚠️ Sara Data Delete Hoga</h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p style="font-size:.85rem;">Yeh action <strong>permanent</strong> hai — stock, workers, sales, expenses, sab kuch delete ho jayega. Wapas nahi aayega.</p>
+          <p style="font-size:.85rem;">Behtar hai pehle <strong>"Backup Save Karein"</strong> dabakar file save kar lein.</p>
+          <p style="font-size:.85rem;">Confirm karne ke liye neeche box mein <strong>DELETE</strong> likhein:</p>
+          <input type="text" id="clearConfirmInput" class="form-control" placeholder="Yahan DELETE likhein">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" id="btnConfirmClear" class="btn btn-danger btn-sm fw-bold" disabled>Haan, Sab Delete Karein</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generic Edit Entry Modal -->
+  <div class="modal fade" id="editEntryModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="border-radius:14px;">
+        <div class="modal-header">
+          <h6 class="modal-title fw-bold" id="editEntryTitle">Entry Edit Karein</h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="editEntryFields"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-danger btn-sm fw-bold me-auto" id="btnDeleteEntry">🗑 Delete Karein</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary btn-sm fw-bold" id="btnSaveEditEntry">Save Karein</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NET POSITION HERO -->
+  <div class="net-hero" id="netHero">
+    <div class="lbl"><i class="bi bi-graph-up-arrow"></i> Net Position (Sale − Total Kharcha)</div>
+    <div class="val" id="netVal">Rs 0</div>
+    <div class="sub" id="netSub">Abhi tak koi activity nahi</div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-box income"><div class="icn"><i class="bi bi-cash-stack"></i></div><div class="lbl">Total Sale</div><div class="val" id="dashIncome">Rs 0</div></div>
+    <div class="stat-box expense"><div class="icn"><i class="bi bi-wallet2"></i></div><div class="lbl">Total Kharcha</div><div class="val" id="dashExpense">Rs 0</div></div>
+  </div>
+  <div class="stat-row">
+    <div class="stat-box ready"><div class="icn"><i class="bi bi-box-seam"></i></div><div class="lbl">Ready Packets</div><div class="val" id="dashReadyPkt">0</div></div>
+    <div class="stat-box ready"><div class="icn"><i class="bi bi-boxes"></i></div><div class="lbl">Loose Pieces</div><div class="val" id="dashReadyLoose">0</div></div>
+    <div class="stat-box sold"><div class="icn"><i class="bi bi-truck"></i></div><div class="lbl">Sold Packets</div><div class="val" id="dashSold">0</div></div>
+  </div>
+
+  <ul class="nav nav-pills nav-justified mb-2" id="mainTabs" role="tablist">
+    <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#inv" type="button"><i class="bi bi-box2-heart"></i>Saman</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#labor" type="button"><i class="bi bi-people-fill"></i>Labor</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#stock" type="button"><i class="bi bi-archive-fill"></i>Ready</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#sales" type="button"><i class="bi bi-shop"></i>Sale</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#exp" type="button"><i class="bi bi-fuel-pump-fill"></i>Kharche</button></li>
+  </ul>
+
+  <div class="tab-content">
+
+    <!-- ============ 1. SAMAN / RAW MATERIAL ============ -->
+    <div class="tab-pane fade show active" id="inv">
+      <div class="card p-3">
+        <div class="section-title"><i class="bi bi-box2-heart"></i>Saman Purchase (Stock)</div>
+
+        <label class="form-label">Saman ka Naam</label>
+        <select id="invName" class="form-select mb-1">
+          <option value="Ring">Ring</option>
+          <option value="Sheesha">Sheesha (Gol Shishy)</option>
+          <option value="Dhaga">Dhaga</option>
+          <option value="Sui">Sui</option>
+          <option value="Croshia">Croshia</option>
+        </select>
+        <div class="input-group input-group-sm mb-2">
+          <input type="text" id="invNameNew" class="form-control" placeholder="Naya item ka naam (e.g. Button, Lace)">
+          <button type="button" id="btnAddInvItem" class="btn btn-outline-dark">+ Naya Item Add Karein</button>
+        </div>
+
+        <div id="sizeContainer" class="mb-2">
+          <label class="form-label">Size</label>
+          <select id="invSize" class="form-select">
+            <option value="Small">2 Number</option><option value="Medium">3 Number</option><option value="Large">4 Number</option>
+          </select>
+        </div>
+        <div id="colorContainer" class="mb-2" style="display:none;">
+          <label class="form-label">Dhaga Color</label>
+          <select id="invColor" class="form-select mb-1">
+            <option value="">-- Color Chunein --</option>
+          </select>
+          <div class="input-group input-group-sm">
+            <input type="text" id="invColorNew" class="form-control" placeholder="Naya color likhein">
+            <button type="button" id="btnAddInvColor" class="btn btn-outline-dark">+ Add</button>
+          </div>
+        </div>
+        <div class="mb-2">
+          <label class="form-label" id="invQtyLabel">Quantity (Pieces)</label>
+          <input type="number" id="invQty" class="form-control" placeholder="Tadaad">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Total Keemat (Rs)</label>
+          <input type="number" id="invCost" class="form-control" placeholder="Rs">
+        </div>
+        <button type="button" id="btnSaveInv" class="btn btn-primary w-100 fw-bold"><i class="bi bi-check-circle-fill"></i> Save</button>
+
+        <button class="collapsible-header khata-header mt-4" type="button" data-bs-toggle="collapse" data-bs-target="#collAvailableStock"><span><i class="bi bi-boxes ch-icon" style="color:#fff;"></i>Baqi Available Stock (Purchase − Workers Ko Diya)</span><i class="bi bi-chevron-down chev"></i></button>
+        <div class="collapse show" id="collAvailableStock"><div id="availableStockContainer" class="inner-body mt-2"></div></div>
+
+        <button class="collapsible-header khata-header collapsed mt-4" type="button" data-bs-toggle="collapse" data-bs-target="#collStockDetails"><span><i class="bi bi-clipboard-data ch-icon"></i>Stock Details (Purchase History)</span><i class="bi bi-chevron-down chev"></i></button>
+        <div class="collapse" id="collStockDetails">
+          <div class="inner-body">
+            <button class="collapsible-header accent-blue collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collRing"><span><i class="bi bi-record-circle ch-icon"></i>Ring Stock</span><i class="bi bi-chevron-down chev"></i></button>
+            <div class="collapse" id="collRing"><div class="inner-body"><div id="ringSummary" class="mb-1"></div>
+              <div class="table-responsive"><table class="table table-sm table-bordered text-center m-0"><thead><tr class="table-light"><th>Date</th><th>Size</th><th>Qty</th><th>Rs</th><th></th></tr></thead><tbody id="ringTable"></tbody><tfoot id="ringFoot"></tfoot></table></div>
+            </div></div>
+
+            <button class="collapsible-header accent-green collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collSheesha"><span><i class="bi bi-gem ch-icon"></i>Sheesha Stock</span><i class="bi bi-chevron-down chev"></i></button>
+            <div class="collapse" id="collSheesha"><div class="inner-body"><div id="sheeshaSummary" class="mb-1"></div>
+              <div class="table-responsive"><table class="table table-sm table-bordered text-center m-0"><thead><tr class="table-light"><th>Date</th><th>Size</th><th>Qty</th><th>Rs</th><th></th></tr></thead><tbody id="sheeshaTable"></tbody><tfoot id="sheeshaFoot"></tfoot></table></div>
+            </div></div>
+
+            <button class="collapsible-header accent-red collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collDhaga"><span><i class="bi bi-bezier2 ch-icon"></i>Dhaga Stock</span><i class="bi bi-chevron-down chev"></i></button>
+            <div class="collapse" id="collDhaga"><div class="inner-body"><div id="dhagaSummary" class="mb-1"></div>
+              <div class="table-responsive"><table class="table table-sm table-bordered text-center m-0"><thead><tr class="table-light"><th>Date</th><th>Color</th><th>Gole</th><th>Rs</th><th></th></tr></thead><tbody id="dhagaTable"></tbody><tfoot id="dhagaFoot"></tfoot></table></div>
+            </div></div>
+
+            <button class="collapsible-header accent-gold collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collSui"><span><i class="bi bi-tools ch-icon"></i>Sui / Croshia / Baqi Items Stock</span><i class="bi bi-chevron-down chev"></i></button>
+            <div class="collapse" id="collSui"><div class="inner-body">
+              <div class="table-responsive"><table class="table table-sm table-bordered text-center m-0"><thead><tr class="table-light"><th>Date</th><th>Item</th><th>Qty</th><th>Rs</th><th></th></tr></thead><tbody id="suiTable"></tbody><tfoot id="suiFoot"></tfoot></table></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 2. LABOR ============ -->
+    <div class="tab-pane fade" id="labor">
+      <div class="card p-3">
+
+        <button class="collapsible-header" type="button" data-bs-toggle="collapse" data-bs-target="#collLowStockAlert" style="background:#fff7ed; border-left:4px solid #ea580c;">
+          <span><i class="bi bi-exclamation-triangle-fill ch-icon" style="color:#ea580c;"></i>Low Stock Alert (Worker Wise) <span id="lowStockCountBadge" class="badge rounded-pill" style="background:#ea580c; display:none; margin-left:4px;"></span></span><i class="bi bi-chevron-down chev"></i>
+        </button>
+        <div class="collapse show" id="collLowStockAlert"><div id="lowStockAlertContainer" class="inner-body mt-2"></div></div>
+
+        <button class="collapsible-header collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collNewWorker"><span><i class="bi bi-person-plus-fill ch-icon" style="color:var(--teal);"></i>Naya Worker</span><i class="bi bi-chevron-down chev"></i></button>
+        <div class="collapse" id="collNewWorker"><div class="inner-body">
+          <label class="form-label">Worker ka Naam</label>
+          <input type="text" id="wName" class="form-control mb-2" placeholder="e.g. Asma Baji">
+          <label class="form-label">Mobile Number</label>
+          <input type="text" id="wPhone" class="form-control mb-2" placeholder="03001234567">
+          <label class="form-label">Address</label>
+          <input type="text" id="wAddress" class="form-control mb-2" placeholder="Gali No 2...">
+          <button type="button" id="btnSaveWorker" class="btn btn-dark w-100 fw-bold"><i class="bi bi-person-check-fill"></i> Save Worker</button>
+        </div></div>
+
+        <button class="collapsible-header accent-blue collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collGive"><span><i class="bi bi-box-arrow-up ch-icon"></i>Worker ko Maal Dena</span><i class="bi bi-chevron-down chev"></i></button>
+        <div class="collapse" id="collGive"><div class="inner-body">
+          <label class="form-label">Worker</label>
+          <select id="giveWorker" class="form-select mb-2 worker-dd"></select>
+
+          <label class="form-label">Saman</label>
+          <select id="giveItem" class="form-select mb-2">
+            <option value="Ring">Ring</option><option value="Sheesha">Sheesha</option><option value="Dhaga">Dhaga</option>
+            <option value="Sui">Sui</option><option value="Croshia">Croshia</option>
+          </select>
+          <div id="giveSizeBox" class="mb-2">
+            <label class="form-label">Size</label>
+            <select id="giveSize" class="form-select"><option value="Small">2 Number</option><option value="Medium">3 Number</option><option value="Large">4 Number</option></select>
+          </div>
+          <div id="giveColorBox" class="mb-2" style="display:none;">
+            <label class="form-label">Dhaga Color</label>
+            <select id="giveColor" class="form-select">
+              <option value="">-- Color Chunein --</option>
+            </select>
+          </div>
+          <label class="form-label" id="giveQtyLabel">Quantity</label>
+          <input type="number" id="giveQty" class="form-control mb-2">
+          <button type="button" id="btnSaveGive" class="btn btn-primary w-100 fw-bold"><i class="bi bi-box-arrow-up"></i> Maal Diya — Save</button>
+        </div></div>
+
+        <button class="collapsible-header accent-green collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collReturn"><span><i class="bi bi-box-arrow-in-down ch-icon"></i>Worker se Ready Maal Wapas Lena</span><i class="bi bi-chevron-down chev"></i></button>
+        <div class="collapse" id="collReturn"><div class="inner-body">
+          <label class="form-label">Worker</label>
+          <select id="retWorker" class="form-select mb-2 worker-dd" onchange="window.__refreshReturnColors && window.__refreshReturnColors()"></select>
+
+          <label class="form-label">Size (Ring+Sheesha jo match kiye)</label>
+          <select id="retSize" class="form-select mb-2"><option value="Small">2 Number</option><option value="Medium">3 Number</option><option value="Large">4 Number</option></select>
+
+          <label class="form-label">Dhaga Color Istemal Hua</label>
+          <select id="retColor" class="form-select mb-2">
+            <option value="">-- Pehle Worker Chunein --</option>
+          </select>
+
+          <label class="form-label">Kitne Ready Pieces Banaye?</label>
+          <input type="number" id="retPieces" class="form-control mb-2" placeholder="Piece Count">
+          <div class="form-text mb-2" style="font-size:.72rem;">Har piece = 1 Ring + 1 Sheesha (isi size) + 1 feet Dhaga (auto minus hoga worker balance se)</div>
+
+          <label class="form-label">Mazdoori Di (Rs)</label>
+          <input type="number" id="retPay" class="form-control mb-3" value="0">
+
+          <button type="button" id="btnSaveReturn" class="btn btn-success w-100 fw-bold"><i class="bi bi-box-arrow-in-down"></i> Ready Maal Liya — Save</button>
+        </div></div>
+
+        <button class="collapsible-header accent-red collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collRawReturn"><span><i class="bi bi-arrow-return-left ch-icon"></i>Bacha Hua (Kaccha) Maal Wapas Lena</span><i class="bi bi-chevron-down chev"></i></button>
+        <div class="collapse" id="collRawReturn"><div class="inner-body">
+          <div class="mb-2" style="font-size:.72rem; color:var(--muted);"><i class="bi bi-info-circle"></i> Jab worker kaam chhod de ya bacha hua bina-bunaa Ring/Sheesha/Dhaga/Sui/Croshia wapas kare — ye yahan se lein. Ye maal wapas humare Available Stock mein jama ho jayega.</div>
+          <label class="form-label">Worker</label>
+          <select id="rawRetWorker" class="form-select mb-2 worker-dd" onchange="window.__refreshRawReturnOptions && window.__refreshRawReturnOptions()"></select>
+
+          <label class="form-label">Kaunsa Saman Wapas Aaya?</label>
+          <select id="rawRetItem" class="form-select mb-2">
+            <option value="Ring">Ring</option><option value="Sheesha">Sheesha</option><option value="Dhaga">Dhaga</option>
+            <option value="Sui">Sui</option><option value="Croshia">Croshia</option>
+          </select>
+          <div id="rawRetSizeBox" class="mb-2">
+            <label class="form-label">Size</label>
+            <select id="rawRetSize" class="form-select"><option value="Small">2 Number</option><option value="Medium">3 Number</option><option value="Large">4 Number</option></select>
+          </div>
+          <div id="rawRetColorBox" class="mb-2" style="display:none;">
+            <label class="form-label">Dhaga Color</label>
+            <select id="rawRetColor" class="form-select">
+              <option value="">-- Pehle Worker Chunein --</option>
+            </select>
+          </div>
+          <label class="form-label" id="rawRetQtyLabel">Quantity</label>
+          <input type="number" id="rawRetQty" class="form-control mb-2" placeholder="Kitna wapas aaya">
+          <button type="button" id="btnSaveRawReturn" class="btn btn-danger w-100 fw-bold"><i class="bi bi-arrow-return-left"></i> Kaccha Maal Wapas Liya — Save</button>
+        </div></div>
+
+        <button class="collapsible-header khata-header" type="button" data-bs-toggle="collapse" data-bs-target="#collIssuedSummary"><span><i class="bi bi-bar-chart-fill ch-icon" style="color:#fff;"></i>Total Maal Issue Summary (Sab Workers)</span><i class="bi bi-chevron-down chev"></i></button>
+        <div class="collapse show" id="collIssuedSummary"><div id="issuedSummaryContainer" class="inner-body mt-2"></div></div>
+
+        <button class="collapsible-header khata-header collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collWorkerKhata"><span><i class="bi bi-journal-text ch-icon" style="color:#fff;"></i>Khata — Har Worker Ki Detail</span><i class="bi bi-chevron-down chev"></i></button>
+        <div class="collapse" id="collWorkerKhata"><div id="workersContainer" class="mt-2"></div></div>
+      </div>
+    </div>
+
+    <!-- ============ 3. READY STOCK ============ -->
+    <div class="tab-pane fade" id="stock">
+      <div class="card p-3">
+        <div class="section-title"><i class="bi bi-archive-fill"></i>Ready Stock (Size &amp; Color Wise)</div>
+        <p class="text-muted" style="font-size:.78rem;">Yeh workers se wapas liye gaye ready pieces ka hisaab hai — 100 pieces = 1 Packet.</p>
+        <div id="readyStockContainer"></div>
+      </div>
+    </div>
+
+    <!-- ============ 4. SALE ============ -->
+    <div class="tab-pane fade" id="sales">
+      <div class="card p-3">
+        <div class="section-title"><i class="bi bi-shop"></i>Market Supply (Sale)</div>
+
+        <button class="collapsible-header collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collNewRoute"><span><i class="bi bi-signpost-2-fill ch-icon" style="color:var(--amber);"></i>Naya Route / Market</span><i class="bi bi-chevron-down chev"></i></button>
+        <div class="collapse" id="collNewRoute"><div class="inner-body">
+          <label class="form-label">Route ka Naam</label>
+          <input type="text" id="routeName" class="form-control mb-2" placeholder="e.g. Sadar Route">
+          <button type="button" id="btnSaveRoute" class="btn btn-dark w-100 fw-bold"><i class="bi bi-signpost-2-fill"></i> Save Route</button>
+        </div></div>
+
+        <label class="form-label mt-2">Route Select Karein</label>
+        <select id="saleRouteDD" class="form-select mb-2"><option value="">-- Route Chunein --</option></select>
+
+        <label class="form-label">Shop Name</label>
+        <select id="saleShopDD" class="form-select mb-1" disabled>
+          <option value="">-- Pehle Route Chunein --</option>
+        </select>
+        <div class="input-group input-group-sm">
+          <input type="text" id="saleShopNew" class="form-control" placeholder="Nayi Shop ka naam" disabled>
+          <button type="button" id="btnAddShop" class="btn btn-outline-dark" disabled>+ Add</button>
+        </div>
+
+        <label class="form-label">Size</label>
+        <select id="saleSize" class="form-select mb-2"><option value="Small">2 Number</option><option value="Medium">3 Number</option><option value="Large">4 Number</option></select>
+
+        <label class="form-label">Dhaga Color</label>
+        <select id="saleColor" class="form-select mb-2">
+          <option value="">-- Color Chunein --</option>
+        </select>
+
+        <label class="form-label">Packets</label>
+        <input type="number" id="salePackets" class="form-control mb-2" placeholder="Kitne Packet">
+
+        <label class="form-label">Sell Price (Rs)</label>
+        <input type="number" id="salePrice" class="form-control mb-3" placeholder="Total Rs">
+
+        <button type="button" id="btnSaveSale" class="btn btn-warning w-100 fw-bold"><i class="bi bi-cash-coin"></i> Sale Save Karein</button>
+
+        <button class="collapsible-header collapsed mt-3" type="button" data-bs-toggle="collapse" data-bs-target="#collShopDemand"><span><i class="bi bi-chat-left-text-fill ch-icon" style="color:var(--violet);"></i>Shop Demand Note Karein</span><i class="bi bi-chevron-down chev"></i></button>
+        <div class="collapse" id="collShopDemand"><div class="inner-body">
+          <label class="form-label">Route</label>
+          <select id="demandRouteDD" class="form-select mb-2" onchange="window.__refreshDemandShops && window.__refreshDemandShops()"><option value="">-- Route Chunein --</option></select>
+          <label class="form-label">Shop</label>
+          <select id="demandShopDD" class="form-select mb-2">
+            <option value="">-- Pehle Route Chunein --</option>
+          </select>
+          <label class="form-label">Demand (kya chahiye)</label>
+          <input type="text" id="demandNote" class="form-control mb-2" placeholder="e.g. Blue color chahiye, 4 Number nahi hai">
+          <button type="button" id="btnSaveDemand" class="btn btn-dark w-100 fw-bold"><i class="bi bi-chat-left-text-fill"></i> Demand Save Karein</button>
+        </div></div>
+
+        <button class="collapsible-header khata-header collapsed mt-3" type="button" data-bs-toggle="collapse" data-bs-target="#collShopKhata"><span><i class="bi bi-journal-text ch-icon" style="color:#fff;"></i>Khata — Routes &amp; Shops</span><i class="bi bi-chevron-down chev"></i></button>
+        <div class="collapse" id="collShopKhata"><div id="shopsContainer" class="mt-2"></div></div>
+      </div>
+    </div>
+
+    <!-- ============ 5. EXPENSES ============ -->
+    <div class="tab-pane fade" id="exp">
+      <div class="card p-3">
+        <div class="section-title"><i class="bi bi-fuel-pump-fill"></i>Route Kharche (Petrol / Khana)</div>
+
+        <label class="form-label">Route</label>
+        <select id="expRouteDD" class="form-select mb-2"><option value="">-- General / Koi Route Nahi --</option></select>
+
+        <label class="form-label">Kharche ki Type</label>
+        <select id="expType" class="form-select mb-2">
+          <option value="Petrol">Petrol</option>
+          <option value="Khana / Extra">Khana / Extra</option>
+        </select>
+
+        <label class="form-label">Raqam (Rs)</label>
+        <input type="number" id="expAmount" class="form-control mb-2">
+
+        <label class="form-label">Tafseel</label>
+        <input type="text" id="expDesc" class="form-control mb-3" placeholder="Detail...">
+
+        <button type="button" id="btnSaveExpense" class="btn btn-danger w-100 fw-bold"><i class="bi bi-fuel-pump-fill"></i> Kharcha Save Karein</button>
+
+        <div class="section-title mt-4">Route-Wise Daily Profit/Loss</div>
+        <p class="text-muted" style="font-size:.78rem;">Har route ke against uss din ki sale minus uss din ka expense (petrol+khana). Labor/stock cost is mein shamil nahi (wo monthly total mein aata hai).</p>
+        <div id="routeDailyContainer"></div>
+
+        <button class="collapsible-header khata-header collapsed mt-3" type="button" data-bs-toggle="collapse" data-bs-target="#collExpenseLog"><span><i class="bi bi-receipt ch-icon" style="color:#fff;"></i>Poori Expense List</span><i class="bi bi-chevron-down chev"></i></button>
+        <div class="collapse" id="collExpenseLog"><div class="inner-body">
+          <div class="table-responsive"><table class="table table-sm table-bordered text-center m-0"><thead><tr class="table-light"><th>Date</th><th>Route</th><th>Type</th><th>Rs</th><th>Detail</th><th></th></tr></thead><tbody id="expenseTable"></tbody></table></div>
+        </div></div>
+
+        <div class="mt-4 p-3" style="background:#f3ede3; border-radius:12px;">
+          <div class="section-title" style="border-bottom:none; margin-bottom:6px;"><i class="bi bi-calculator-fill"></i>Monthly A-to-Z Calculation</div>
+          <div id="monthlyBreakdown" style="font-size:.85rem;"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="storage-note">Data sirf is browser mein save hota hai (offline). Agar phone/browser badlein to data copy nahi hoga.</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const FEET_PER_GOLA = 160;   // 1 gola dhaga = 160 feet
+  const FEET_PER_PIECE = 1;    // 1 ready piece consumes 1 feet dhaga
+  const PIECES_PER_PACKET = 100;
+
+  // Internal values stay Small/Medium/Large (for data consistency); display as Number labels
+  const SIZE_LABELS = { Small: "2 Number", Medium: "3 Number", Large: "4 Number" };
+  function sizeLabel(val) { return SIZE_LABELS[val] || val; }
+
+  const todayStr = () => new Date().toLocaleDateString();
+
+  // ---------- storage helpers ----------
+  function getData(key) { return JSON.parse(localStorage.getItem(key)) || []; }
+  function setData(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+  function genId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function pushData(key, item) {
+    let d = getData(key);
+    item._id = genId();
+    d.push(item);
+    setData(key, d);
+    return item._id;
+  }
+  function updateEntryById(key, id, updatedFields) {
+    let d = getData(key);
+    const idx = d.findIndex(x => x._id === id);
+    if (idx === -1) return false;
+    d[idx] = { ...d[idx], ...updatedFields };
+    setData(key, d);
+    return true;
+  }
+  function deleteEntryById(key, id) {
+    let d = getData(key);
+    d = d.filter(x => x._id !== id);
+    setData(key, d);
+  }
+  function getEntryById(key, id) {
+    return getData(key).find(x => x._id === id) || null;
+  }
+
+  // ================= GENERIC EDIT/DELETE ENGINE =================
+  let editContext = null; // { key, id, fieldDefs }
+
+  function openEditEntry(key, id, title, fieldDefs) {
+    const entry = getEntryById(key, id);
+    if (!entry) { alert("Entry nahi mili — shayad pehle hi delete ho chuki hai."); return; }
+    editContext = { key, id, fieldDefs };
+
+    document.getElementById("editEntryTitle").innerText = title;
+    const container = document.getElementById("editEntryFields");
+    container.innerHTML = "";
+
+    fieldDefs.forEach(f => {
+      const val = entry[f.name] !== undefined ? entry[f.name] : "";
+      let inputHtml = "";
+      if (f.type === "select") {
+        inputHtml = `<select class="form-select mb-2" id="editField_${f.name}">`;
+        f.options.forEach(opt => {
+          const optVal = typeof opt === "object" ? opt.value : opt;
+          const optLabel = typeof opt === "object" ? opt.label : opt;
+          inputHtml += `<option value="${optVal}" ${optVal === val ? "selected" : ""}>${optLabel}</option>`;
+        });
+        inputHtml += `</select>`;
+      } else if (f.type === "number") {
+        inputHtml = `<input type="number" class="form-control mb-2" id="editField_${f.name}" value="${val}">`;
+      } else {
+        inputHtml = `<input type="text" class="form-control mb-2" id="editField_${f.name}" value="${val}">`;
+      }
+      container.innerHTML += `<label class="form-label">${f.label}</label>${inputHtml}`;
+    });
+
+    new bootstrap.Modal(document.getElementById("editEntryModal")).show();
+  }
+
+  document.getElementById("btnSaveEditEntry").addEventListener("click", function () {
+    if (!editContext) return;
+    const updated = {};
+    editContext.fieldDefs.forEach(f => {
+      const el = document.getElementById(`editField_${f.name}`);
+      updated[f.name] = f.type === "number" ? parseFloat(el.value || 0) : el.value.trim();
+    });
+    // Special case: labor RETURN entries auto-derive dhagaFeetUsed from pieces
+    if (editContext.key === "labor_ledger" && updated.pieces !== undefined) {
+      updated.dhagaFeetUsed = updated.pieces * FEET_PER_PIECE;
+    }
+    // Special case: sale entries auto-derive pieces from packets
+    if (editContext.key === "sales_v2" && updated.packets !== undefined) {
+      updated.pieces = updated.packets * PIECES_PER_PACKET;
+    }
+    updateEntryById(editContext.key, editContext.id, updated);
+    bootstrap.Modal.getInstance(document.getElementById("editEntryModal")).hide();
+    editContext = null;
+    updateAll();
+  });
+
+  document.getElementById("btnDeleteEntry").addEventListener("click", function () {
+    if (!editContext) return;
+    if (!confirm("⚠️ Yeh entry delete karein? Yeh wapas nahi aayegi.")) return;
+    deleteEntryById(editContext.key, editContext.id);
+    bootstrap.Modal.getInstance(document.getElementById("editEntryModal")).hide();
+    editContext = null;
+    updateAll();
+  });
+
+  const SIZE_OPTIONS = [
+    { value: "Small", label: "2 Number" },
+    { value: "Medium", label: "3 Number" },
+    { value: "Large", label: "4 Number" }
+  ];
+
+  // ---------- custom saman items registry ----------
+  const FIXED_ITEMS = ["Ring", "Sheesha", "Dhaga", "Sui", "Croshia"];
+  function getCustomItems() { return getData("custom_items"); }
+  function refreshInvNameOptions() {
+    const sel = document.getElementById("invName");
+    const cur = sel.value;
+    sel.innerHTML = `
+      <option value="Ring">Ring</option>
+      <option value="Sheesha">Sheesha (Gol Shishy)</option>
+      <option value="Dhaga">Dhaga</option>
+      <option value="Sui">Sui</option>
+      <option value="Croshia">Croshia</option>`;
+    getCustomItems().forEach(name => sel.innerHTML += `<option value="${name}">${name}</option>`);
+    if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+  }
+  document.getElementById("btnAddInvItem").addEventListener("click", function () {
+    const nameInput = document.getElementById("invNameNew");
+    const name = nameInput.value.trim();
+    if (!name) { alert("Item ka naam likhein!"); return; }
+    if (FIXED_ITEMS.some(f => f.toUpperCase() === name.toUpperCase())) { alert("Yeh item pehle se list mein hai!"); return; }
+    let items = getCustomItems();
+    if (items.some(i => i.toUpperCase() === name.toUpperCase())) { alert("Yeh item pehle se add ho chuka hai!"); return; }
+    items.push(name);
+    setData("custom_items", items);
+    nameInput.value = "";
+    refreshInvNameOptions();
+    document.getElementById("invName").value = name;
+    document.getElementById("invName").dispatchEvent(new Event("change"));
+    alert(`"${name}" add ho gaya! Ab isay list se select kar ke qty/cost bharein.`);
+  });
+  function refreshGiveItemOptions() {
+    const sel = document.getElementById("giveItem");
+    const cur = sel.value;
+    sel.innerHTML = `
+      <option value="Ring">Ring</option>
+      <option value="Sheesha">Sheesha</option>
+      <option value="Dhaga">Dhaga</option>
+      <option value="Sui">Sui</option>
+      <option value="Croshia">Croshia</option>`;
+    getCustomItems().forEach(name => sel.innerHTML += `<option value="${name}">${name}</option>`);
+    if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+  }
+
+  function refreshRawReturnItemOptions() {
+    const sel = document.getElementById("rawRetItem");
+    if (!sel) return;
+    const cur = sel.value;
+    sel.innerHTML = `
+      <option value="Ring">Ring</option>
+      <option value="Sheesha">Sheesha</option>
+      <option value="Dhaga">Dhaga</option>
+      <option value="Sui">Sui</option>
+      <option value="Croshia">Croshia</option>`;
+    getCustomItems().forEach(name => sel.innerHTML += `<option value="${name}">${name}</option>`);
+    if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+  }
+
+  function getColors() { return getData("dhaga_colors"); }
+  function addColorIfNew(rawColor) {
+    const clean = (rawColor || "").trim().toUpperCase();
+    if (!clean) return "";
+    let colors = getColors();
+    if (!colors.includes(clean)) { colors.push(clean); setData("dhaga_colors", colors); }
+    return clean;
+  }
+  function fillColorSelect(selectEl, colors, keepValue) {
+    const cur = keepValue !== undefined ? keepValue : selectEl.value;
+    selectEl.innerHTML = '<option value="">-- Color Chunein --</option>';
+    colors.forEach(c => selectEl.innerHTML += `<option value="${c}">${c}</option>`);
+    if (colors.includes(cur)) selectEl.value = cur;
+  }
+
+  // ================= FIELD TOGGLES =================
+  function wireItemToggle(selectId, sizeBoxId, colorBoxId, qtyLabelId, colorSelectId) {
+    const sel = document.getElementById(selectId);
+    sel.addEventListener("change", function () {
+      const sizeBox = document.getElementById(sizeBoxId);
+      const colorBox = colorBoxId ? document.getElementById(colorBoxId) : null;
+      const qtyLabel = qtyLabelId ? document.getElementById(qtyLabelId) : null;
+      if (this.value === "Dhaga") {
+        sizeBox.style.display = "none";
+        if (colorBox) colorBox.style.display = "block";
+        if (qtyLabel) qtyLabel.innerText = "Quantity (Gole — har gola = 160 feet)";
+        if (colorSelectId) fillColorSelect(document.getElementById(colorSelectId), getColors(), "");
+      } else if (this.value === "Ring" || this.value === "Sheesha") {
+        sizeBox.style.display = "block";
+        if (colorBox) colorBox.style.display = "none";
+        if (qtyLabel) qtyLabel.innerText = "Quantity (Pieces)";
+      } else {
+        // Sui, Croshia, ya koi bhi naya custom item — simple qty only
+        sizeBox.style.display = "none";
+        if (colorBox) colorBox.style.display = "none";
+        if (qtyLabel) qtyLabel.innerText = "Quantity (Pieces)";
+      }
+    });
+  }
+  wireItemToggle("invName", "sizeContainer", "colorContainer", "invQtyLabel", "invColor");
+  wireItemToggle("giveItem", "giveSizeBox", "giveColorBox", "giveQtyLabel", "giveColor");
+
+  // Raw-return form: item toggle (qty label in feet for Dhaga, since partial spools are common)
+  document.getElementById("rawRetItem").addEventListener("change", function () {
+    refreshRawReturnOptions();
+  });
+
+  // Refreshes size/color visibility + qty label + color options (limited to what worker actually has)
+  function refreshRawReturnOptions() {
+    const itemSel = document.getElementById("rawRetItem");
+    const workerSel = document.getElementById("rawRetWorker");
+    if (!itemSel || !workerSel) return;
+    const item = itemSel.value;
+    const worker = workerSel.value;
+    const sizeBox = document.getElementById("rawRetSizeBox");
+    const colorBox = document.getElementById("rawRetColorBox");
+    const qtyLabel = document.getElementById("rawRetQtyLabel");
+    const colorSel = document.getElementById("rawRetColor");
+
+    if (item === "Dhaga") {
+      sizeBox.style.display = "none";
+      colorBox.style.display = "block";
+      qtyLabel.innerText = "Quantity (Feet)";
+      if (!worker) {
+        colorSel.innerHTML = '<option value="">-- Pehle Worker Chunein --</option>';
+      } else {
+        const bal = getWorkerBalance(worker);
+        const availColors = Object.keys(bal.dhagaFeet).filter(c => bal.dhagaFeet[c] > 0);
+        if (!availColors.length) {
+          colorSel.innerHTML = '<option value="">-- Is worker ke paas dhaga baqi nahi --</option>';
+        } else {
+          colorSel.innerHTML = '<option value="">-- Color Chunein --</option>';
+          availColors.forEach(c => { colorSel.innerHTML += `<option value="${c}">${c} (${bal.dhagaFeet[c]} ft baqi)</option>`; });
+        }
+      }
+    } else if (item === "Ring" || item === "Sheesha") {
+      sizeBox.style.display = "block";
+      colorBox.style.display = "none";
+      qtyLabel.innerText = "Quantity (Pieces)";
+    } else {
+      sizeBox.style.display = "none";
+      colorBox.style.display = "none";
+      qtyLabel.innerText = "Quantity (Pieces)";
+    }
+  }
+  window.__refreshRawReturnOptions = refreshRawReturnOptions;
+
+  // Add-new-color buttons
+  document.getElementById("btnAddInvColor").addEventListener("click", function () {
+    const newColorInput = document.getElementById("invColorNew");
+    const clean = addColorIfNew(newColorInput.value);
+    if (!clean) { alert("Color ka naam likhein!"); return; }
+    fillColorSelect(document.getElementById("invColor"), getColors(), clean);
+    newColorInput.value = "";
+    refreshAllColorDropdowns();
+  });
+
+  // ================= LISTENERS =================
+  document.getElementById("btnSaveInv").addEventListener("click", saveInventory);
+  document.getElementById("btnSaveWorker").addEventListener("click", saveWorker);
+  document.getElementById("btnSaveGive").addEventListener("click", saveGive);
+  document.getElementById("btnSaveReturn").addEventListener("click", saveReturn);
+  document.getElementById("btnSaveRawReturn").addEventListener("click", saveRawReturn);
+  document.getElementById("btnSaveRoute").addEventListener("click", saveRoute);
+  document.getElementById("btnSaveSale").addEventListener("click", saveSale);
+  document.getElementById("btnSaveDemand").addEventListener("click", saveDemand);
+  document.getElementById("btnSaveExpense").addEventListener("click", saveExpense);
+  document.getElementById("saleRouteDD").addEventListener("change", refreshShopDropdown);
+  const clearInput = document.getElementById("clearConfirmInput");
+  const clearBtn = document.getElementById("btnConfirmClear");
+  clearInput.addEventListener("input", function () {
+    clearBtn.disabled = this.value.trim().toUpperCase() !== "DELETE";
+  });
+  clearBtn.addEventListener("click", function () {
+    localStorage.clear();
+    location.reload();
+  });
+  document.getElementById("clearDataModal").addEventListener("hidden.bs.modal", function () {
+    clearInput.value = "";
+    clearBtn.disabled = true;
+  });
+
+  // ============ BACKUP / RESTORE ============
+  const ALL_KEYS = [
+    "inventory", "worker_profiles", "labor_ledger", "sales_v2", "expenses",
+    "routes", "route_shop_map_obj_v2", "shop_demands", "dhaga_colors", "custom_items",
+    "last_backup_time"
+  ];
+
+  function showBackupInfo() {
+    const t = localStorage.getItem("last_backup_time");
+    const el = document.getElementById("backupLastInfo");
+    el.innerText = t ? `Aakhri backup: ${t}` : "Abhi tak koi backup nahi lia gaya — pehli fursat mein le lein.";
+  }
+
+  // last_backup_time is stored as a plain string (not JSON) — parse everything else as JSON, this one as-is
+  function safeReadForBackup(key) {
+    const raw = localStorage.getItem(key);
+    if (raw === null) return undefined;
+    if (key === "last_backup_time") return raw;
+    try { return JSON.parse(raw); } catch (e) { return raw; }
+  }
+  function safeWriteFromBackup(key, value) {
+    if (key === "last_backup_time") { localStorage.setItem(key, value); return; }
+    localStorage.setItem(key, JSON.stringify(value));
+  }
+
+  document.getElementById("btnBackupText").addEventListener("click", function () {
+    try {
+      const backup = { _app: "Crochet Business Tracker", _exportedAt: new Date().toISOString(), data: {} };
+      ALL_KEYS.forEach(k => {
+        const val = safeReadForBackup(k);
+        if (val !== undefined) backup.data[k] = val;
+      });
+      const jsonStr = JSON.stringify(backup);
+      document.getElementById("backupTextArea").value = jsonStr;
+      new bootstrap.Modal(document.getElementById("backupTextModal")).show();
+      const now = new Date().toLocaleString();
+      localStorage.setItem("last_backup_time", now);
+      showBackupInfo();
+    } catch (err) {
+      alert("Masla hua: " + err.message);
+    }
+  });
+
+  document.getElementById("btnBackup").addEventListener("click", function () {
+    try {
+      const backup = { _app: "Crochet Business Tracker", _exportedAt: new Date().toISOString(), data: {} };
+      ALL_KEYS.forEach(k => {
+        const val = safeReadForBackup(k);
+        if (val !== undefined) backup.data[k] = val;
+      });
+      const jsonStr = JSON.stringify(backup, null, 2);
+      const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-");
+      const filename = `crochet-tracker-backup-${stamp}.json`;
+
+      const blob = new Blob([jsonStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.style.display = "none";
+      a.setAttribute("target", "_blank");
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 1000);
+
+      const now = new Date().toLocaleString();
+      localStorage.setItem("last_backup_time", now);
+      showBackupInfo();
+      alert("✅ Backup file download ho gayi hai (Downloads folder mein dekhein)! Isay Google Drive, WhatsApp (apne aap ko bhej dein), ya Files app mein safe jagah save kar lein.\n\nAgar file na mile, to neeche 'Backup Text Dekhein' se copy-paste bhi kar sakte hain.");
+    } catch (err) {
+      alert("⚠️ Backup download mein masla hua: " + err.message + "\n\nNeeche 'Backup Text Dekhein' button try karein.");
+    }
+  });
+
+  let pendingRestoreData = null;
+
+  function stageRestore(parsed) {
+    if (!parsed || !parsed.data) { alert("Yeh valid backup nahi lag raha."); return; }
+    pendingRestoreData = parsed;
+    const d = parsed.data;
+    const preview =
+      `Backup Date: ${parsed._exportedAt ? new Date(parsed._exportedAt).toLocaleString() : "N/A"}\n` +
+      `Workers: ${(d.worker_profiles || []).length}, Sales: ${(d.sales_v2 || []).length}, ` +
+      `Stock Entries: ${(d.inventory || []).length}, Expenses: ${(d.expenses || []).length}`;
+    document.getElementById("restorePreviewText").innerText = preview;
+    new bootstrap.Modal(document.getElementById("restoreDataModal")).show();
+  }
+
+  document.getElementById("btnRestoreTrigger").addEventListener("click", function () {
+    document.getElementById("restoreFileInput").click();
+  });
+  document.getElementById("restoreFileInput").addEventListener("change", function (e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function (evt) {
+      try {
+        stageRestore(JSON.parse(evt.target.result));
+      } catch (err) {
+        alert("File parhne mein masla hua — sahi backup file (.json) select karein.");
+      }
+      document.getElementById("restoreFileInput").value = "";
+    };
+    reader.readAsText(file);
+  });
+
+  document.getElementById("btnRestoreTextTrigger").addEventListener("click", function () {
+    document.getElementById("restoreTextArea").value = "";
+    new bootstrap.Modal(document.getElementById("restoreTextModal")).show();
+  });
+  document.getElementById("btnLoadRestoreText").addEventListener("click", function () {
+    const raw = document.getElementById("restoreTextArea").value.trim();
+    if (!raw) { alert("Pehle backup text paste karein!"); return; }
+    try {
+      const parsed = JSON.parse(raw);
+      bootstrap.Modal.getInstance(document.getElementById("restoreTextModal")).hide();
+      stageRestore(parsed);
+    } catch (err) {
+      alert("Yeh text valid backup nahi lag raha — poora text sahi se paste hua ho, check karein.");
+    }
+  });
+
+  document.getElementById("btnConfirmRestore").addEventListener("click", function () {
+    if (!pendingRestoreData) return;
+    ALL_KEYS.forEach(k => localStorage.removeItem(k));
+    const d = pendingRestoreData.data;
+    Object.keys(d).forEach(k => safeWriteFromBackup(k, d[k]));
+    pendingRestoreData = null;
+    location.reload();
+  });
+
+  showBackupInfo();
+
+  updateAll();
+
+  function updateAll() {
+    refreshInvNameOptions();
+    refreshGiveItemOptions();
+    refreshRawReturnItemOptions();
+    populateWorkerDropdowns();
+    populateRouteDropdowns();
+    refreshShopDropdown();
+    refreshDemandShopDropdown();
+    refreshAllColorDropdowns();
+    refreshReturnColorDropdown();
+    refreshRawReturnOptions();
+    renderInventory();
+    renderAvailableStock();
+    renderLowStockAlert();
+    renderWorkerKhata();
+    renderIssuedSummary();
+    renderReadyStock();
+    renderShopKhata();
+    renderExpenses();
+    renderRouteDaily();
+    renderDashboard();
+  }
+
+  function refreshAllColorDropdowns() {
+    const colors = getColors();
+    fillColorSelect(document.getElementById("invColor"), colors);
+    fillColorSelect(document.getElementById("giveColor"), colors);
+    fillColorSelect(document.getElementById("saleColor"), colors);
+  }
+
+  // ================= 1. SAMAN / INVENTORY =================
+  function saveInventory() {
+    const name = document.getElementById("invName").value;
+    const qty = parseFloat(document.getElementById("invQty").value);
+    const cost = parseFloat(document.getElementById("invCost").value);
+    const size = document.getElementById("invSize").value;
+    const colorSelectVal = document.getElementById("invColor").value;
+
+    if (!qty || !cost) { alert("Quantity aur Keemat zaroor bharein!"); return; }
+    if (name === "Dhaga" && !colorSelectVal) { alert("Dhaga ka Color chunein ya naya add karein!"); return; }
+
+    const item = {
+      name, qty, cost, date: todayStr(),
+      size: (name === "Ring" || name === "Sheesha") ? size : "N/A",
+      color: (name === "Dhaga") ? colorSelectVal : "N/A"
+    };
+    pushData("inventory", item);
+    document.getElementById("invQty").value = "";
+    document.getElementById("invCost").value = "";
+    updateAll();
+    alert("Saman Save Ho Gaya!");
+  }
+
+  // Aggregate raw-material purchase totals by size/color/name — used by both Saman display and Available Stock
+  function computePurchaseTotals() {
+    const data = getData("inventory");
+    const ringSizes = { Small: 0, Medium: 0, Large: 0 };
+    const sheeshaSizes = { Small: 0, Medium: 0, Large: 0 };
+    const dhagaColors = {};   // color -> gole
+    const otherItems = {};    // name -> qty (Sui, Croshia, custom items)
+    data.forEach(item => {
+      const qty = parseFloat(item.qty || 0);
+      if (item.name === "Ring") { if (ringSizes[item.size] !== undefined) ringSizes[item.size] += qty; }
+      else if (item.name === "Sheesha") { if (sheeshaSizes[item.size] !== undefined) sheeshaSizes[item.size] += qty; }
+      else if (item.name === "Dhaga") { dhagaColors[item.color] = (dhagaColors[item.color] || 0) + qty; }
+      else { otherItems[item.name] = (otherItems[item.name] || 0) + qty; }
+    });
+    return { ringSizes, sheeshaSizes, dhagaColors, otherItems };
+  }
+
+  function renderInventory() {
+    const data = getData("inventory");
+    let ringHtml = "", sheeshaHtml = "", dhagaHtml = "", suiHtml = "";
+    let rQty = 0, rCost = 0, sQty = 0, sCost = 0, dQty = 0, dCost = 0, suiCost = 0;
+    let ringSizes = { Small: 0, Medium: 0, Large: 0 };
+    let sheeshaSizes = { Small: 0, Medium: 0, Large: 0 };
+    let dhagaColors = {};
+
+    data.forEach(item => {
+      const qty = parseFloat(item.qty || 0), cost = parseFloat(item.cost || 0);
+      const editBtn = `<button class="btn btn-sm btn-outline-secondary py-0 px-2" style="font-size:.7rem;" onclick="window.__editInventory('${item._id}')">✎</button>`;
+      if (item.name === "Ring") {
+        ringHtml += `<tr><td>${item.date}</td><td>${sizeLabel(item.size)}</td><td>${qty}</td><td>${cost}</td><td>${editBtn}</td></tr>`;
+        rQty += qty; rCost += cost;
+        if (ringSizes[item.size] !== undefined) ringSizes[item.size] += qty;
+      } else if (item.name === "Sheesha") {
+        sheeshaHtml += `<tr><td>${item.date}</td><td>${sizeLabel(item.size)}</td><td>${qty}</td><td>${cost}</td><td>${editBtn}</td></tr>`;
+        sQty += qty; sCost += cost;
+        if (sheeshaSizes[item.size] !== undefined) sheeshaSizes[item.size] += qty;
+      } else if (item.name === "Dhaga") {
+        dhagaHtml += `<tr><td>${item.date}</td><td>${item.color}</td><td>${qty}</td><td>${cost}</td><td>${editBtn}</td></tr>`;
+        dQty += qty; dCost += cost;
+        dhagaColors[item.color] = (dhagaColors[item.color] || 0) + qty;
+      } else {
+        suiHtml += `<tr><td>${item.date}</td><td>${item.name}</td><td>${qty}</td><td>${cost}</td><td>${editBtn}</td></tr>`;
+        suiCost += cost;
+      }
+    });
+
+    document.getElementById("ringTable").innerHTML = ringHtml;
+    document.getElementById("sheeshaTable").innerHTML = sheeshaHtml;
+    document.getElementById("dhagaTable").innerHTML = dhagaHtml;
+    document.getElementById("suiTable").innerHTML = suiHtml;
+
+    document.getElementById("ringFoot").innerHTML = rQty ? `<tr class="total-row"><td colspan="2">Total</td><td>${rQty}</td><td>Rs ${rCost}</td></tr>` : "";
+    document.getElementById("sheeshaFoot").innerHTML = sQty ? `<tr class="total-row"><td colspan="2">Total</td><td>${sQty}</td><td>Rs ${sCost}</td></tr>` : "";
+    document.getElementById("dhagaFoot").innerHTML = dQty ? `<tr class="total-row"><td colspan="2">Total</td><td>${dQty} Gole</td><td>Rs ${dCost}</td></tr>` : "";
+    document.getElementById("suiFoot").innerHTML = suiCost ? `<tr class="total-row"><td colspan="2">Total</td><td>Rs ${suiCost}</td></tr>` : "";
+
+    document.getElementById("ringSummary").innerHTML =
+      `<span class="badge-chip">2 No: ${ringSizes.Small}</span><span class="badge-chip">3 No: ${ringSizes.Medium}</span><span class="badge-chip">4 No: ${ringSizes.Large}</span>`;
+    document.getElementById("sheeshaSummary").innerHTML =
+      `<span class="badge-chip">2 No: ${sheeshaSizes.Small}</span><span class="badge-chip">3 No: ${sheeshaSizes.Medium}</span><span class="badge-chip">4 No: ${sheeshaSizes.Large}</span>`;
+    let dSum = "";
+    for (let c in dhagaColors) dSum += `<span class="badge-chip">${c}: ${dhagaColors[c]} Gole</span>`;
+    document.getElementById("dhagaSummary").innerHTML = dSum;
+  }
+
+  window.__editInventory = function (id) {
+    const entry = getEntryById("inventory", id);
+    if (!entry) return;
+    let fields;
+    if (entry.name === "Ring" || entry.name === "Sheesha") {
+      fields = [
+        { name: "date", label: "Date", type: "text" },
+        { name: "size", label: "Size", type: "select", options: SIZE_OPTIONS },
+        { name: "qty", label: "Quantity", type: "number" },
+        { name: "cost", label: "Total Keemat (Rs)", type: "number" }
+      ];
+    } else if (entry.name === "Dhaga") {
+      fields = [
+        { name: "date", label: "Date", type: "text" },
+        { name: "color", label: "Color", type: "select", options: getColors() },
+        { name: "qty", label: "Quantity (Gole)", type: "number" },
+        { name: "cost", label: "Total Keemat (Rs)", type: "number" }
+      ];
+    } else {
+      fields = [
+        { name: "date", label: "Date", type: "text" },
+        { name: "qty", label: "Quantity", type: "number" },
+        { name: "cost", label: "Total Keemat (Rs)", type: "number" }
+      ];
+    }
+    openEditEntry("inventory", id, `Edit: ${entry.name} (${entry.date})`, fields);
+  };
+
+  // ================= 2. WORKERS / LABOR =================
+  function saveWorker() {
+    const name = document.getElementById("wName").value.trim();
+    const phone = document.getElementById("wPhone").value.trim();
+    const address = document.getElementById("wAddress").value.trim();
+    if (!name) { alert("Worker ka naam likhein!"); return; }
+    let profiles = getData("worker_profiles");
+    if (profiles.some(p => p.name.toUpperCase() === name.toUpperCase())) { alert("Yeh worker pehle se maujood hai!"); return; }
+    profiles.push({ name, phone: phone || "N/A", address: address || "N/A" });
+    setData("worker_profiles", profiles);
+    document.getElementById("wName").value = "";
+    document.getElementById("wPhone").value = "";
+    document.getElementById("wAddress").value = "";
+    updateAll();
+    alert("Worker Save Ho Gaya!");
+  }
+
+  function populateWorkerDropdowns() {
+    const profiles = getData("worker_profiles");
+    document.querySelectorAll(".worker-dd").forEach(dd => {
+      const cur = dd.value;
+      dd.innerHTML = '<option value="">-- Worker Chunein --</option>';
+      profiles.forEach(p => dd.innerHTML += `<option value="${p.name}">${p.name}</option>`);
+      dd.value = cur;
+    });
+  }
+
+  // GIVE: raw material to worker
+  function saveGive() {
+    const worker = document.getElementById("giveWorker").value;
+    const item = document.getElementById("giveItem").value;
+    const qty = parseFloat(document.getElementById("giveQty").value);
+    const size = document.getElementById("giveSize").value;
+    const color = document.getElementById("giveColor").value;
+    if (!worker || !qty) { alert("Worker aur Quantity zaroor bharein!"); return; }
+    if (item === "Dhaga" && !color) { alert("Dhaga ka Color chunein! Agar list mein nahi hai to pehle Saman tab se add karein."); return; }
+
+    const spec = item === "Dhaga" ? color : (item === "Ring" || item === "Sheesha") ? size : "N/A";
+
+    pushData("labor_ledger", {
+      type: "GIVE", worker, item, qty, spec, date: todayStr()
+    });
+    document.getElementById("giveQty").value = "";
+    updateAll();
+    alert("Maal Diya — Save Ho Gaya!");
+  }
+
+  // Show only the dhaga colors this worker currently has an outstanding balance in
+  function refreshReturnColorDropdown() {
+    const workerSel = document.getElementById("retWorker");
+    const colorSel = document.getElementById("retColor");
+    const worker = workerSel.value;
+    if (!worker) {
+      colorSel.innerHTML = '<option value="">-- Pehle Worker Chunein --</option>';
+      return;
+    }
+    const bal = getWorkerBalance(worker);
+    const availableColors = Object.keys(bal.dhagaFeet).filter(c => bal.dhagaFeet[c] > 0);
+    if (!availableColors.length) {
+      colorSel.innerHTML = '<option value="">-- Is worker ke paas dhaga baqi nahi --</option>';
+      return;
+    }
+    colorSel.innerHTML = '<option value="">-- Color Chunein --</option>';
+    availableColors.forEach(c => {
+      colorSel.innerHTML += `<option value="${c}">${c} (${bal.dhagaFeet[c]} ft baqi)</option>`;
+    });
+  }
+  window.__refreshReturnColors = refreshReturnColorDropdown;
+
+  // RETURN: worker gives back ready pieces (auto-consumes ring+sheesha+dhaga)
+  function saveReturn() {
+    const worker = document.getElementById("retWorker").value;
+    const size = document.getElementById("retSize").value;
+    const color = document.getElementById("retColor").value;
+    const pieces = parseInt(document.getElementById("retPieces").value);
+    const pay = parseFloat(document.getElementById("retPay").value || 0);
+
+    if (!worker || !pieces || pieces <= 0) { alert("Worker aur Ready Pieces ki tadaad zaroor bharein!"); return; }
+    if (!color) { alert("Dhaga Color chunein!"); return; }
+
+    // Check worker's current available balance for this size/color combo before allowing
+    const bal = getWorkerBalance(worker);
+    const availRing = bal.ring[size] || 0;
+    const availSheesha = bal.sheesha[size] || 0;
+    const availDhagaFeet = bal.dhagaFeet[color] || 0;
+    const neededFeet = pieces * FEET_PER_PIECE;
+
+    if (pieces > availRing || pieces > availSheesha || neededFeet > availDhagaFeet) {
+      const msg = `Warning: Worker ke paas is combination (${size} / ${color}) mein itna maal maujood nahi hai.\n` +
+        `Available — Ring: ${availRing}, Sheesha: ${availSheesha}, Dhaga: ${availDhagaFeet} feet.\n` +
+        `Zaroorat — Ring: ${pieces}, Sheesha: ${pieces}, Dhaga: ${neededFeet} feet.\n\n` +
+        `Phir bhi save karein?`;
+      if (!confirm(msg)) return;
+    }
+
+    pushData("labor_ledger", {
+      type: "RETURN", worker, size, color, pieces,
+      dhagaFeetUsed: neededFeet, pay, date: todayStr()
+    });
+    document.getElementById("retPieces").value = "";
+    document.getElementById("retPay").value = "0";
+    updateAll();
+    refreshReturnColorDropdown();
+    alert("Ready Maal Wapas Liya — Save Ho Gaya!");
+  }
+
+  // RETURN_RAW: worker gives back unused raw material (Ring/Sheesha/Dhaga/Sui/Croshia/Others) — goes back to Available Stock
+  function saveRawReturn() {
+    const worker = document.getElementById("rawRetWorker").value;
+    const item = document.getElementById("rawRetItem").value;
+    const size = document.getElementById("rawRetSize").value;
+    const color = document.getElementById("rawRetColor").value;
+    const qty = parseFloat(document.getElementById("rawRetQty").value);
+
+    if (!worker || !qty || qty <= 0) { alert("Worker aur Quantity zaroor bharein!"); return; }
+    if (item === "Dhaga" && !color) { alert("Dhaga ka Color chunein!"); return; }
+
+    const spec = item === "Dhaga" ? color : (item === "Ring" || item === "Sheesha") ? size : "N/A";
+
+    // Check worker's current balance for this item/spec before allowing
+    const bal = getWorkerBalance(worker);
+    let avail = 0;
+    if (item === "Ring") avail = bal.ring[spec] || 0;
+    else if (item === "Sheesha") avail = bal.sheesha[spec] || 0;
+    else if (item === "Dhaga") avail = bal.dhagaFeet[spec] || 0;
+    else if (item === "Sui") avail = bal.sui;
+    else if (item === "Croshia") avail = bal.croshia;
+    else avail = bal.others[item] || 0;
+
+    if (qty > avail) {
+      const unit = item === "Dhaga" ? "feet" : "pcs";
+      if (!confirm(`Warning: Worker ke paas sirf ${avail} ${unit} ${item}${spec !== "N/A" ? " (" + spec + ")" : ""} maujood hai, aap ${qty} wapas le rahe hain.\n\nPhir bhi save karein?`)) return;
+    }
+
+    pushData("labor_ledger", {
+      type: "RETURN_RAW", worker, item, spec, qty, date: todayStr()
+    });
+    document.getElementById("rawRetQty").value = "";
+    updateAll();
+    refreshRawReturnOptions();
+    alert("Kaccha Maal Wapas Liya — Save Ho Gaya! Available Stock mein jama ho gaya.");
+  }
+
+  // Compute a worker's current outstanding raw-material balance
+  function getWorkerBalance(workerName) {
+    const ledger = getData("labor_ledger").filter(l => l.worker === workerName);
+    const bal = { ring: {}, sheesha: {}, dhagaFeet: {}, sui: 0, croshia: 0, others: {} };
+    ledger.forEach(log => {
+      if (log.type === "GIVE") {
+        if (log.item === "Ring") bal.ring[log.spec] = (bal.ring[log.spec] || 0) + log.qty;
+        else if (log.item === "Sheesha") bal.sheesha[log.spec] = (bal.sheesha[log.spec] || 0) + log.qty;
+        else if (log.item === "Dhaga") bal.dhagaFeet[log.spec] = (bal.dhagaFeet[log.spec] || 0) + (log.qty * FEET_PER_GOLA);
+        else if (log.item === "Sui") bal.sui += log.qty;
+        else if (log.item === "Croshia") bal.croshia += log.qty;
+        else bal.others[log.item] = (bal.others[log.item] || 0) + log.qty;
+      } else if (log.type === "RETURN") {
+        bal.ring[log.size] = (bal.ring[log.size] || 0) - log.pieces;
+        bal.sheesha[log.size] = (bal.sheesha[log.size] || 0) - log.pieces;
+        bal.dhagaFeet[log.color] = (bal.dhagaFeet[log.color] || 0) - log.dhagaFeetUsed;
+      } else if (log.type === "RETURN_RAW") {
+        if (log.item === "Ring") bal.ring[log.spec] = (bal.ring[log.spec] || 0) - log.qty;
+        else if (log.item === "Sheesha") bal.sheesha[log.spec] = (bal.sheesha[log.spec] || 0) - log.qty;
+        else if (log.item === "Dhaga") bal.dhagaFeet[log.spec] = (bal.dhagaFeet[log.spec] || 0) - log.qty;
+        else if (log.item === "Sui") bal.sui -= log.qty;
+        else if (log.item === "Croshia") bal.croshia -= log.qty;
+        else bal.others[log.item] = (bal.others[log.item] || 0) - log.qty;
+      }
+    });
+    return bal;
+  }
+
+  // ================= COMBINED "ALL WORKERS" ISSUED/RETURNED SUMMARY =================
+  function computeIssuedSummary() {
+    const ledger = getData("labor_ledger");
+    // rowKey -> { given, returnedFinished, returnedRaw }
+    const ringRows = {};    // by size
+    const sheeshaRows = {}; // by size
+    const dhagaRows = {};   // by color (feet)
+    let suiGiven = 0, suiReturnedRaw = 0, croshiaGiven = 0, croshiaReturnedRaw = 0;
+    const otherRows = {};   // by custom item name (qty)
+
+    ledger.forEach(log => {
+      if (log.type === "GIVE") {
+        if (log.item === "Ring") {
+          ringRows[log.spec] = ringRows[log.spec] || { given: 0, returnedFinished: 0, returnedRaw: 0 };
+          ringRows[log.spec].given += log.qty;
+        } else if (log.item === "Sheesha") {
+          sheeshaRows[log.spec] = sheeshaRows[log.spec] || { given: 0, returnedFinished: 0, returnedRaw: 0 };
+          sheeshaRows[log.spec].given += log.qty;
+        } else if (log.item === "Dhaga") {
+          dhagaRows[log.spec] = dhagaRows[log.spec] || { given: 0, returnedFinished: 0, returnedRaw: 0 };
+          dhagaRows[log.spec].given += (log.qty * FEET_PER_GOLA);
+        } else if (log.item === "Sui") {
+          suiGiven += log.qty;
+        } else if (log.item === "Croshia") {
+          croshiaGiven += log.qty;
+        } else {
+          // custom/"other" item
+          otherRows[log.item] = otherRows[log.item] || { given: 0, returnedFinished: 0, returnedRaw: 0 };
+          otherRows[log.item].given += log.qty;
+        }
+      } else if (log.type === "RETURN") {
+        ringRows[log.size] = ringRows[log.size] || { given: 0, returnedFinished: 0, returnedRaw: 0 };
+        ringRows[log.size].returnedFinished += log.pieces;
+        sheeshaRows[log.size] = sheeshaRows[log.size] || { given: 0, returnedFinished: 0, returnedRaw: 0 };
+        sheeshaRows[log.size].returnedFinished += log.pieces;
+        dhagaRows[log.color] = dhagaRows[log.color] || { given: 0, returnedFinished: 0, returnedRaw: 0 };
+        dhagaRows[log.color].returnedFinished += (log.dhagaFeetUsed || 0);
+      } else if (log.type === "RETURN_RAW") {
+        if (log.item === "Ring") {
+          ringRows[log.spec] = ringRows[log.spec] || { given: 0, returnedFinished: 0, returnedRaw: 0 };
+          ringRows[log.spec].returnedRaw += log.qty;
+        } else if (log.item === "Sheesha") {
+          sheeshaRows[log.spec] = sheeshaRows[log.spec] || { given: 0, returnedFinished: 0, returnedRaw: 0 };
+          sheeshaRows[log.spec].returnedRaw += log.qty;
+        } else if (log.item === "Dhaga") {
+          dhagaRows[log.spec] = dhagaRows[log.spec] || { given: 0, returnedFinished: 0, returnedRaw: 0 };
+          dhagaRows[log.spec].returnedRaw += log.qty;
+        } else if (log.item === "Sui") {
+          suiReturnedRaw += log.qty;
+        } else if (log.item === "Croshia") {
+          croshiaReturnedRaw += log.qty;
+        } else {
+          otherRows[log.item] = otherRows[log.item] || { given: 0, returnedFinished: 0, returnedRaw: 0 };
+          otherRows[log.item].returnedRaw += log.qty;
+        }
+      }
+    });
+
+    return { ringRows, sheeshaRows, dhagaRows, suiGiven, suiReturnedRaw, croshiaGiven, croshiaReturnedRaw, otherRows };
+  }
+
+  // ================= LOW STOCK ALERT — Worker Wise (jab kisi worker ke paas maal khatam hone ke qareeb ho) =================
+  const LOW_STOCK_THRESHOLD = 30; // ring/sheesha = pieces, dhaga = feet
+
+  function computeLowStockAlerts() {
+    const profiles = getData("worker_profiles");
+    const alerts = [];
+    profiles.forEach(p => {
+      const bal = getWorkerBalance(p.name);
+      ["Small", "Medium", "Large"].forEach(sz => {
+        const r = bal.ring[sz] || 0;
+        if (r > 0 && r <= LOW_STOCK_THRESHOLD) {
+          alerts.push({ worker: p.name, item: "Ring", spec: sizeLabel(sz), qty: r, unit: "pcs" });
+        }
+        const s = bal.sheesha[sz] || 0;
+        if (s > 0 && s <= LOW_STOCK_THRESHOLD) {
+          alerts.push({ worker: p.name, item: "Sheesha", spec: sizeLabel(sz), qty: s, unit: "pcs" });
+        }
+      });
+      Object.keys(bal.dhagaFeet).forEach(color => {
+        const f = bal.dhagaFeet[color];
+        if (f > 0 && f <= LOW_STOCK_THRESHOLD) {
+          alerts.push({ worker: p.name, item: "Dhaga", spec: color, qty: f, unit: "feet" });
+        }
+      });
+    });
+    return alerts;
+  }
+
+  function renderLowStockAlert() {
+    const container = document.getElementById("lowStockAlertContainer");
+    const badge = document.getElementById("lowStockCountBadge");
+    if (!container) return;
+    const alerts = computeLowStockAlerts();
+
+    if (badge) {
+      if (alerts.length) { badge.style.display = "inline-block"; badge.innerText = alerts.length; }
+      else { badge.style.display = "none"; }
+    }
+
+    if (!alerts.length) {
+      container.innerHTML = '<div class="empty-msg"><i class="bi bi-check-circle"></i>Filhal koi worker ka maal khatam hone ke qareeb nahi hai.</div>';
+      return;
+    }
+
+    // group alerts by worker
+    const byWorker = {};
+    alerts.forEach(a => {
+      byWorker[a.worker] = byWorker[a.worker] || [];
+      byWorker[a.worker].push(a);
+    });
+
+    let html = `<div class="mb-2" style="font-size:.78rem; color:#92400e;"><i class="bi bi-exclamation-triangle-fill"></i> Neeche jin workers ka naam hai, unke paas ye maal khatam hone ke qareeb hai (${LOW_STOCK_THRESHOLD} ya usse kam bacha hai) — jaldi replenish ya wapas lena zaroori ho sakta hai.</div>`;
+    Object.keys(byWorker).forEach(workerName => {
+      html += `<div class="mb-2 p-2" style="background:#fff7ed; border:1px solid #fed7aa; border-radius:10px;">
+        <div class="fw-bold mb-1" style="color:#9a3412; font-size:.85rem;"><i class="bi bi-person-fill"></i> ${workerName}</div>`;
+      byWorker[workerName].forEach(a => {
+        html += `<span class="badge-mismatch"><i class="bi bi-exclamation-circle"></i> ${a.item}${a.spec ? " (" + a.spec + ")" : ""}: ${a.qty} ${a.unit} baqi</span>`;
+      });
+      html += `</div>`;
+    });
+
+    container.innerHTML = html;
+  }
+
+  function renderIssuedSummary() {
+    const container = document.getElementById("issuedSummaryContainer");
+    if (!container) return;
+    const s = computeIssuedSummary();
+    const hasAny = Object.keys(s.ringRows).length || Object.keys(s.sheeshaRows).length ||
+      Object.keys(s.dhagaRows).length || s.suiGiven > 0 || s.croshiaGiven > 0 || Object.keys(s.otherRows).length;
+
+    if (!hasAny) {
+      container.innerHTML = '<div class="empty-msg"><i class="bi bi-clipboard-x"></i>Abhi tak kisi worker ko maal issue nahi hua.</div>';
+      return;
+    }
+
+    function buildRows(rows, unitLabel, labelFn) {
+      let html = "";
+      Object.keys(rows).forEach(key => {
+        const r = rows[key];
+        const returned = r.returnedFinished + r.returnedRaw;
+        const out = r.given - returned;
+        const cls = out > 0 ? "text-danger" : "text-success";
+        html += `<tr><td>${labelFn(key)}</td><td class="fw-bold text-primary">${r.given}</td><td class="fw-bold text-success">${returned}</td><td class="fw-bold ${cls}">${out} ${unitLabel}</td></tr>`;
+      });
+      return html;
+    }
+
+    let html = "";
+
+    if (Object.keys(s.ringRows).length) {
+      html += `<div class="fw-bold mb-1" style="color:#2563eb; font-size:.85rem;"><i class="bi bi-record-circle"></i> Ring</div>
+        <div class="table-responsive mb-2"><table class="table table-sm table-bordered text-center m-0">
+        <thead><tr class="table-light"><th>Size</th><th>Diya</th><th>Wapas</th><th>Bahar</th></tr></thead>
+        <tbody>${buildRows(s.ringRows, "pcs", sizeLabel)}</tbody></table></div>`;
+    }
+    if (Object.keys(s.sheeshaRows).length) {
+      html += `<div class="fw-bold mb-1" style="color:var(--teal); font-size:.85rem;"><i class="bi bi-gem"></i> Sheesha</div>
+        <div class="table-responsive mb-2"><table class="table table-sm table-bordered text-center m-0">
+        <thead><tr class="table-light"><th>Size</th><th>Diya</th><th>Wapas</th><th>Bahar</th></tr></thead>
+        <tbody>${buildRows(s.sheeshaRows, "pcs", sizeLabel)}</tbody></table></div>`;
+    }
+    if (Object.keys(s.dhagaRows).length) {
+      html += `<div class="fw-bold mb-1" style="color:var(--rose); font-size:.85rem;"><i class="bi bi-bezier2"></i> Dhaga (Feet)</div>
+        <div class="table-responsive mb-2"><table class="table table-sm table-bordered text-center m-0">
+        <thead><tr class="table-light"><th>Color</th><th>Diya</th><th>Wapas</th><th>Bahar</th></tr></thead>
+        <tbody>${buildRows(s.dhagaRows, "ft", (k) => k)}</tbody></table></div>`;
+    }
+    if (s.suiGiven > 0 || s.croshiaGiven > 0) {
+      html += `<div class="fw-bold mb-1" style="color:#b45309; font-size:.85rem;"><i class="bi bi-tools"></i> Sui / Croshia (Tools)</div>
+        <div class="table-responsive mb-2"><table class="table table-sm table-bordered text-center m-0">
+        <thead><tr class="table-light"><th>Item</th><th>Diya</th><th>Wapas</th><th>Bahar</th></tr></thead>
+        <tbody>
+          ${s.suiGiven > 0 ? `<tr><td>Sui</td><td class="fw-bold text-primary">${s.suiGiven}</td><td class="fw-bold text-success">${s.suiReturnedRaw}</td><td class="fw-bold ${(s.suiGiven - s.suiReturnedRaw) > 0 ? 'text-danger' : 'text-success'}">${s.suiGiven - s.suiReturnedRaw}</td></tr>` : ""}
+          ${s.croshiaGiven > 0 ? `<tr><td>Croshia</td><td class="fw-bold text-primary">${s.croshiaGiven}</td><td class="fw-bold text-success">${s.croshiaReturnedRaw}</td><td class="fw-bold ${(s.croshiaGiven - s.croshiaReturnedRaw) > 0 ? 'text-danger' : 'text-success'}">${s.croshiaGiven - s.croshiaReturnedRaw}</td></tr>` : ""}
+        </tbody></table></div>`;
+    }
+    if (Object.keys(s.otherRows).length) {
+      html += `<div class="fw-bold mb-1" style="color:var(--violet); font-size:.85rem;"><i class="bi bi-box-seam"></i> Other Items</div>
+        <div class="table-responsive mb-2"><table class="table table-sm table-bordered text-center m-0">
+        <thead><tr class="table-light"><th>Item</th><th>Diya</th><th>Wapas</th><th>Bahar</th></tr></thead>
+        <tbody>${buildRows(s.otherRows, "", (k) => k)}</tbody></table></div>`;
+    }
+
+    container.innerHTML = html;
+  }
+
+  // ================= AVAILABLE (BAQI) STOCK = PURCHASED − ISSUED TO WORKERS =================
+  function renderAvailableStock() {
+    const container = document.getElementById("availableStockContainer");
+    if (!container) return;
+
+    const purchase = computePurchaseTotals();
+    const issued = computeIssuedSummary();
+
+    let html = "";
+
+    // Ring
+    html += `<div class="fw-bold mb-1" style="color:#2563eb; font-size:.85rem;"><i class="bi bi-record-circle"></i> Ring</div>
+      <div class="table-responsive mb-2"><table class="table table-sm table-bordered text-center m-0">
+      <thead><tr class="table-light"><th>Size</th><th>Purchase</th><th>Workers Ko Diya</th><th>Baqi (Available)</th></tr></thead><tbody>`;
+    ["Small", "Medium", "Large"].forEach(sz => {
+      const purchased = purchase.ringSizes[sz] || 0;
+      const row = issued.ringRows[sz];
+      const netIssued = row ? (row.given - row.returnedRaw) : 0;
+      const avail = purchased - netIssued;
+      const cls = avail < 0 ? "text-danger" : "text-success";
+      html += `<tr><td>${sizeLabel(sz)}</td><td>${purchased}</td><td class="text-primary fw-bold">${netIssued}</td><td class="fw-bold ${cls}">${avail}</td></tr>`;
+    });
+    html += `</tbody></table></div>`;
+
+    // Sheesha
+    html += `<div class="fw-bold mb-1" style="color:var(--teal); font-size:.85rem;"><i class="bi bi-gem"></i> Sheesha</div>
+      <div class="table-responsive mb-2"><table class="table table-sm table-bordered text-center m-0">
+      <thead><tr class="table-light"><th>Size</th><th>Purchase</th><th>Workers Ko Diya</th><th>Baqi (Available)</th></tr></thead><tbody>`;
+    ["Small", "Medium", "Large"].forEach(sz => {
+      const purchased = purchase.sheeshaSizes[sz] || 0;
+      const row = issued.sheeshaRows[sz];
+      const netIssued = row ? (row.given - row.returnedRaw) : 0;
+      const avail = purchased - netIssued;
+      const cls = avail < 0 ? "text-danger" : "text-success";
+      html += `<tr><td>${sizeLabel(sz)}</td><td>${purchased}</td><td class="text-primary fw-bold">${netIssued}</td><td class="fw-bold ${cls}">${avail}</td></tr>`;
+    });
+    html += `</tbody></table></div>`;
+
+    // Dhaga (in Gola — matches how the raw material is actually purchased and counted)
+    const dhagaColorSet = new Set([...Object.keys(purchase.dhagaColors), ...Object.keys(issued.dhagaRows)]);
+    if (dhagaColorSet.size) {
+      html += `<div class="fw-bold mb-1" style="color:var(--rose); font-size:.85rem;"><i class="bi bi-bezier2"></i> Dhaga (Gola)</div>
+        <div class="table-responsive mb-2"><table class="table table-sm table-bordered text-center m-0">
+        <thead><tr class="table-light"><th>Color</th><th>Purchase (Gola)</th><th>Workers Ko Diya (Gola)</th><th>Baqi (Available Gola)</th></tr></thead><tbody>`;
+      dhagaColorSet.forEach(color => {
+        const purchasedGola = purchase.dhagaColors[color] || 0;
+        const row = issued.dhagaRows[color];
+        const netIssuedFeet = row ? (row.given - row.returnedRaw) : 0;
+        const netIssuedGola = netIssuedFeet / FEET_PER_GOLA;
+        const avail = purchasedGola - netIssuedGola;
+        const cls = avail < 0 ? "text-danger" : "text-success";
+        html += `<tr><td>${color}</td><td>${purchasedGola}</td><td class="text-primary fw-bold">${netIssuedGola}</td><td class="fw-bold ${cls}">${avail}</td></tr>`;
+      });
+      html += `</tbody></table></div>`;
+    }
+
+    // Sui / Croshia / Other items (all name-based, qty only)
+    const otherNames = Object.keys(purchase.otherItems);
+    if (otherNames.length) {
+      html += `<div class="fw-bold mb-1" style="color:#b45309; font-size:.85rem;"><i class="bi bi-tools"></i> Sui / Croshia / Others</div>
+        <div class="table-responsive mb-2"><table class="table table-sm table-bordered text-center m-0">
+        <thead><tr class="table-light"><th>Item</th><th>Purchase</th><th>Workers Ko Diya</th><th>Baqi (Available)</th></tr></thead><tbody>`;
+      otherNames.forEach(name => {
+        const purchased = purchase.otherItems[name] || 0;
+        let netIssued = 0;
+        if (name === "Sui") netIssued = issued.suiGiven - issued.suiReturnedRaw;
+        else if (name === "Croshia") netIssued = issued.croshiaGiven - issued.croshiaReturnedRaw;
+        else {
+          const row = issued.otherRows[name];
+          netIssued = row ? (row.given - row.returnedRaw) : 0;
+        }
+        const avail = purchased - netIssued;
+        const cls = avail < 0 ? "text-danger" : "text-success";
+        html += `<tr><td>${name}</td><td>${purchased}</td><td class="text-primary fw-bold">${netIssued}</td><td class="fw-bold ${cls}">${avail}</td></tr>`;
+      });
+      html += `</tbody></table></div>`;
+    }
+
+    if (!html) {
+      container.innerHTML = '<div class="empty-msg"><i class="bi bi-box"></i>Abhi tak koi saman purchase nahi hua.</div>';
+    } else {
+      container.innerHTML = html;
+    }
+  }
+
+  function renderWorkerKhata() {
+    const profiles = getData("worker_profiles");
+    const ledger = getData("labor_ledger");
+    const container = document.getElementById("workersContainer");
+    container.innerHTML = "";
+    if (!profiles.length) { container.innerHTML = '<div class="empty-msg"><i class="bi bi-people"></i>Abhi koi worker nahi hai.</div>'; return; }
+
+    profiles.forEach((p, idx) => {
+      const logs = ledger.filter(l => l.worker === p.name);
+      const bal = getWorkerBalance(p.name);
+
+      let rowsHtml = "";
+      logs.forEach(log => {
+        if (log.type === "GIVE") {
+          rowsHtml += `<tr><td>${log.date}</td><td>GIVE</td><td>${log.item}</td><td>${log.item === "Ring" || log.item === "Sheesha" ? sizeLabel(log.spec) : log.spec}</td><td class="text-primary fw-bold">${log.qty}</td><td>-</td><td><button class="btn btn-sm btn-outline-secondary py-0 px-2" style="font-size:.7rem;" onclick="window.__editLaborGive('${log._id}')">✎</button></td></tr>`;
+        } else if (log.type === "RETURN") {
+          rowsHtml += `<tr><td>${log.date}</td><td>RETURN</td><td>Ready Piece</td><td>${sizeLabel(log.size)}/${log.color}</td><td class="text-success fw-bold">${log.pieces}</td><td class="text-danger fw-bold">Rs ${log.pay}</td><td><button class="btn btn-sm btn-outline-secondary py-0 px-2" style="font-size:.7rem;" onclick="window.__editLaborReturn('${log._id}')">✎</button></td></tr>`;
+        } else if (log.type === "RETURN_RAW") {
+          rowsHtml += `<tr><td>${log.date}</td><td>RAW RETURN</td><td>${log.item}</td><td>${log.item === "Ring" || log.item === "Sheesha" ? sizeLabel(log.spec) : log.spec}</td><td class="text-warning fw-bold" style="color:#b45309 !important;">${log.qty}</td><td>-</td><td><button class="btn btn-sm btn-outline-secondary py-0 px-2" style="font-size:.7rem;" onclick="window.__editLaborRawReturn('${log._id}')">✎</button></td></tr>`;
+        }
+      });
+
+      let balHtml = "";
+      ["Small", "Medium", "Large"].forEach(sz => {
+        const r = bal.ring[sz] || 0, s = bal.sheesha[sz] || 0;
+        if (r > 0 || s > 0) {
+          const cls = (r !== s) ? "badge-mismatch" : "badge-balance";
+          balHtml += `<span class="${cls}">${sizeLabel(sz)} — Ring:${r} Sheesha:${s}</span>`;
+        }
+      });
+      for (let c in bal.dhagaFeet) {
+        if (bal.dhagaFeet[c] > 0) balHtml += `<span class="badge-balance">Dhaga ${c}: ${bal.dhagaFeet[c]} ft</span>`;
+      }
+      if (bal.sui > 0) balHtml += `<span class="badge-balance">Sui: ${bal.sui}</span>`;
+      if (bal.croshia > 0) balHtml += `<span class="badge-balance">Croshia: ${bal.croshia}</span>`;
+      for (let name in bal.others) { if (bal.others[name] > 0) balHtml += `<span class="badge-balance">${name}: ${bal.others[name]}</span>`; }
+      if (!balHtml) balHtml = '<span class="badge-balance">✓ Clear</span>';
+
+      const accId = `wk_${idx}`;
+      container.innerHTML += `
+        <button class="collapsible-header accent-blue collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#${accId}">
+          <span><i class="bi bi-person-circle ch-icon"></i>${p.name} <span style="font-size:.68rem;font-weight:400; color:var(--muted);">(${p.phone})</span></span><i class="bi bi-chevron-down chev"></i>
+        </button>
+        <div class="collapse" id="${accId}"><div class="inner-body">
+          <div class="mb-2" style="font-size:.72rem; color:var(--muted);"><i class="bi bi-geo-alt-fill"></i> ${p.address}
+            <button class="btn btn-sm btn-outline-secondary py-0 px-2 ms-1" style="font-size:.65rem;" onclick="window.__editWorkerProfile('${p.name.replace(/'/g, "\\'")}')"><i class="bi bi-pencil-fill"></i> Profile Edit</button>
+          </div>
+          <div class="mb-2">${balHtml}</div>
+          <div class="table-responsive"><table class="table table-sm table-bordered text-center m-0">
+            <thead><tr class="table-dark"><th>Date</th><th>Type</th><th>Item</th><th>Size/Color</th><th>Qty</th><th>Mazdoori</th><th></th></tr></thead>
+            <tbody>${rowsHtml || '<tr><td colspan="7">No Data</td></tr>'}</tbody>
+          </table></div>
+          <button type="button" class="btn btn-outline-danger btn-sm w-100 mt-2 fw-bold" onclick="window.__deleteWorker('${p.name.replace(/'/g, "\\'")}')"><i class="bi bi-trash3-fill"></i> Yeh Worker Delete Karein</button>
+        </div></div>`;
+    });
+  }
+
+  window.__editWorkerProfile = function (oldName) {
+    const profiles = getData("worker_profiles");
+    const p = profiles.find(x => x.name === oldName);
+    if (!p) return;
+    const newName = prompt("Worker ka naam:", p.name);
+    if (newName === null) return;
+    const newPhone = prompt("Mobile Number:", p.phone);
+    if (newPhone === null) return;
+    const newAddress = prompt("Address:", p.address);
+    if (newAddress === null) return;
+    if (!newName.trim()) { alert("Naam khaali nahi ho sakta!"); return; }
+
+    // update profile
+    p.name = newName.trim();
+    p.phone = newPhone.trim() || "N/A";
+    p.address = newAddress.trim() || "N/A";
+    setData("worker_profiles", profiles);
+
+    // keep labor_ledger worker references in sync if name changed
+    if (newName.trim() !== oldName) {
+      let ledger = getData("labor_ledger");
+      ledger.forEach(l => { if (l.worker === oldName) l.worker = newName.trim(); });
+      setData("labor_ledger", ledger);
+    }
+    updateAll();
+  };
+
+
+  window.__deleteWorker = function (name) {
+    if (!confirm(`⚠️ "${name}" ko delete karein?\nIska poora GIVE/RETURN record bhi delete ho jayega. Yeh wapas nahi aayega.`)) return;
+    setData("worker_profiles", getData("worker_profiles").filter(p => p.name !== name));
+    setData("labor_ledger", getData("labor_ledger").filter(l => l.worker !== name));
+    updateAll();
+  };
+
+  window.__editLaborGive = function (id) {
+    const entry = getEntryById("labor_ledger", id);
+    if (!entry) return;
+    let specField;
+    if (entry.item === "Ring" || entry.item === "Sheesha") {
+      specField = { name: "spec", label: "Size", type: "select", options: SIZE_OPTIONS };
+    } else if (entry.item === "Dhaga") {
+      specField = { name: "spec", label: "Color", type: "select", options: getColors() };
+    } else {
+      specField = { name: "spec", label: "Spec (N/A)", type: "text" };
+    }
+    const fields = [
+      { name: "date", label: "Date", type: "text" },
+      { name: "item", label: "Item", type: "select", options: ["Ring", "Sheesha", "Dhaga", "Sui", "Croshia"] },
+      specField,
+      { name: "qty", label: "Quantity", type: "number" }
+    ];
+    openEditEntry("labor_ledger", id, `Edit: ${entry.worker} — Diya Hua Maal (${entry.date})`, fields);
+  };
+
+  window.__editLaborReturn = function (id) {
+    const entry = getEntryById("labor_ledger", id);
+    if (!entry) return;
+    const fields = [
+      { name: "date", label: "Date", type: "text" },
+      { name: "size", label: "Size", type: "select", options: SIZE_OPTIONS },
+      { name: "color", label: "Dhaga Color", type: "select", options: getColors() },
+      { name: "pieces", label: "Ready Pieces", type: "number" },
+      { name: "pay", label: "Mazdoori (Rs)", type: "number" }
+    ];
+    openEditEntry("labor_ledger", id, `Edit: ${entry.worker} — Wapas Liya Maal (${entry.date})`, fields);
+  };
+
+  window.__editLaborRawReturn = function (id) {
+    const entry = getEntryById("labor_ledger", id);
+    if (!entry) return;
+    let specField;
+    if (entry.item === "Ring" || entry.item === "Sheesha") {
+      specField = { name: "spec", label: "Size", type: "select", options: SIZE_OPTIONS };
+    } else if (entry.item === "Dhaga") {
+      specField = { name: "spec", label: "Color", type: "select", options: getColors() };
+    } else {
+      specField = { name: "spec", label: "Spec (N/A)", type: "text" };
+    }
+    const fields = [
+      { name: "date", label: "Date", type: "text" },
+      { name: "item", label: "Item", type: "select", options: ["Ring", "Sheesha", "Dhaga", "Sui", "Croshia"] },
+      specField,
+      { name: "qty", label: "Quantity", type: "number" }
+    ];
+    openEditEntry("labor_ledger", id, `Edit: ${entry.worker} — Kaccha Maal Wapas (${entry.date})`, fields);
+  };
+
+  // ================= 3. READY STOCK =================
+  function getReadyStockMap() {
+    // size+color -> pieces returned total, minus pieces sold (by size+color)
+    const ledger = getData("labor_ledger").filter(l => l.type === "RETURN");
+    const sales = getData("sales_v2");
+    const map = {}; // key "Size|COLOR" -> {made, sold}
+    ledger.forEach(log => {
+      const key = `${log.size}|${log.color}`;
+      if (!map[key]) map[key] = { size: log.size, color: log.color, made: 0, sold: 0 };
+      map[key].made += log.pieces;
+    });
+    sales.forEach(s => {
+      const key = `${s.size}|${s.color}`;
+      if (!map[key]) map[key] = { size: s.size, color: s.color, made: 0, sold: 0 };
+      map[key].sold += s.pieces;
+    });
+    return map;
+  }
+
+  function renderReadyStock() {
+    const map = getReadyStockMap();
+    const container = document.getElementById("readyStockContainer");
+    container.innerHTML = "";
+    const keys = Object.keys(map);
+    if (!keys.length) { container.innerHTML = '<div class="empty-msg"><i class="bi bi-inbox"></i>Abhi koi ready maal nahi hai.</div>'; return; }
+
+    let html = '<div class="table-responsive"><table class="table table-sm table-bordered text-center"><thead><tr class="table-dark"><th>Size</th><th>Color</th><th>Ready Pieces</th><th>Packets</th><th>Loose</th></tr></thead><tbody>';
+    keys.forEach(k => {
+      const row = map[k];
+      const remaining = Math.max(row.made - row.sold, 0);
+      const packets = Math.floor(remaining / PIECES_PER_PACKET);
+      const loose = remaining % PIECES_PER_PACKET;
+      html += `<tr><td>${sizeLabel(row.size)}</td><td>${row.color}</td><td>${remaining}</td><td class="fw-bold text-primary">${packets}</td><td>${loose}</td></tr>`;
+    });
+    html += '</tbody></table></div>';
+    container.innerHTML = html;
+  }
+
+  // ================= 4. ROUTES / SHOPS / SALES =================
+  function saveRoute() {
+    const name = document.getElementById("routeName").value.trim();
+    if (!name) { alert("Route ka naam likhein!"); return; }
+    let routes = getData("routes");
+    if (routes.some(r => r.toUpperCase() === name.toUpperCase())) { alert("Yeh route pehle se maujood hai!"); return; }
+    routes.push(name);
+    setData("routes", routes);
+    document.getElementById("routeName").value = "";
+    updateAll();
+    alert("Route Save Ho Gaya!");
+  }
+
+  function populateRouteDropdowns() {
+    const routes = getData("routes");
+    const dds = [
+      { id: "saleRouteDD", placeholder: "-- Route Chunein --" },
+      { id: "demandRouteDD", placeholder: "-- Route Chunein --" },
+      { id: "expRouteDD", placeholder: "-- General / Koi Route Nahi --" }
+    ];
+    dds.forEach(cfg => {
+      const dd = document.getElementById(cfg.id);
+      const cur = dd.value;
+      dd.innerHTML = `<option value="">${cfg.placeholder}</option>`;
+      routes.forEach(r => dd.innerHTML += `<option value="${r}">${r}</option>`);
+      dd.value = cur;
+    });
+  }
+
+  function getShopMap() {
+    let arr = JSON.parse(localStorage.getItem("route_shop_map_obj_v2"));
+    if (!arr) { arr = [{}]; localStorage.setItem("route_shop_map_obj_v2", JSON.stringify(arr)); }
+    return arr[0];
+  }
+  function setShopMap(obj) { localStorage.setItem("route_shop_map_obj_v2", JSON.stringify([obj])); }
+
+  function refreshShopDropdown() {
+    const route = document.getElementById("saleRouteDD").value;
+    const dd = document.getElementById("saleShopDD");
+    const newInput = document.getElementById("saleShopNew");
+    const addBtn = document.getElementById("btnAddShop");
+    if (!route) {
+      dd.innerHTML = '<option value="">-- Pehle Route Chunein --</option>';
+      dd.disabled = true; newInput.disabled = true; addBtn.disabled = true;
+      return;
+    }
+    dd.disabled = false; newInput.disabled = false; addBtn.disabled = false;
+    const shops = (getShopMap()[route] || []);
+    dd.innerHTML = '<option value="">-- Shop Chunein --</option>';
+    shops.forEach(s => dd.innerHTML += `<option value="${s}">${s}</option>`);
+  }
+
+  function refreshDemandShopDropdown() {
+    const route = document.getElementById("demandRouteDD").value;
+    const dd = document.getElementById("demandShopDD");
+    if (!route) { dd.innerHTML = '<option value="">-- Pehle Route Chunein --</option>'; return; }
+    const shops = (getShopMap()[route] || []);
+    dd.innerHTML = '<option value="">-- Shop Chunein --</option>';
+    shops.forEach(s => dd.innerHTML += `<option value="${s}">${s}</option>`);
+  }
+  window.__refreshDemandShops = refreshDemandShopDropdown;
+
+  document.getElementById("btnAddShop").addEventListener("click", function () {
+    const route = document.getElementById("saleRouteDD").value;
+    const newShop = document.getElementById("saleShopNew").value.trim();
+    if (!route) { alert("Pehle route select karein!"); return; }
+    if (!newShop) { alert("Shop ka naam likhein!"); return; }
+    const map = getShopMap();
+    if (!map[route]) map[route] = [];
+    if (!map[route].includes(newShop)) { map[route].push(newShop); setShopMap(map); }
+    document.getElementById("saleShopNew").value = "";
+    refreshShopDropdown();
+    document.getElementById("saleShopDD").value = newShop;
+    refreshDemandShopDropdown();
+  });
+
+  function saveSale() {
+    const route = document.getElementById("saleRouteDD").value;
+    const shop = document.getElementById("saleShopDD").value;
+    const size = document.getElementById("saleSize").value;
+    const color = document.getElementById("saleColor").value;
+    const packets = parseInt(document.getElementById("salePackets").value);
+    const price = parseFloat(document.getElementById("salePrice").value);
+
+    if (!route || !shop || !packets || !price) { alert("Saari fields lazmi bharein (Shop bhi chunein ya + Add se banayein)!"); return; }
+    if (!color) { alert("Dhaga Color chunein!"); return; }
+
+    // check available stock for this size/color
+    const map = getReadyStockMap();
+    const key = `${size}|${color}`;
+    const remaining = map[key] ? Math.max(map[key].made - map[key].sold, 0) : 0;
+    const neededPieces = packets * PIECES_PER_PACKET;
+    if (neededPieces > remaining) {
+      if (!confirm(`Warning: Is size/color (${size}/${color}) mein sirf ${remaining} ready pieces hain, aap ${neededPieces} bech rahe hain. Phir bhi save karein?`)) return;
+    }
+
+    const shopMap = getShopMap();
+    if (!shopMap[route]) shopMap[route] = [];
+    if (!shopMap[route].includes(shop)) { shopMap[route].push(shop); setShopMap(shopMap); }
+
+    pushData("sales_v2", {
+      route, shop, size, color, packets, pieces: neededPieces, cash: price, date: todayStr()
+    });
+
+    document.getElementById("salePackets").value = "";
+    document.getElementById("salePrice").value = "";
+    updateAll();
+    alert("Sale Save Ho Gayi!");
+  }
+
+  function saveDemand() {
+    const route = document.getElementById("demandRouteDD").value;
+    const shop = document.getElementById("demandShopDD").value;
+    const note = document.getElementById("demandNote").value.trim();
+    if (!route || !shop || !note) { alert("Saari fields bharein (pehle Sale tab mein shop add karein agar list mein nahi hai)!"); return; }
+    pushData("shop_demands", { route, shop, note, date: todayStr() });
+    document.getElementById("demandNote").value = "";
+    updateAll();
+    alert("Demand Save Ho Gayi!");
+  }
+
+  function renderShopKhata() {
+    const sales = getData("sales_v2");
+    const demands = getData("shop_demands");
+    const container = document.getElementById("shopsContainer");
+    container.innerHTML = "";
+    if (!sales.length && !demands.length) { container.innerHTML = '<div class="empty-msg"><i class="bi bi-shop"></i>Abhi koi sale ya demand nahi hai.</div>'; return; }
+
+    const routeGroup = {};
+    sales.forEach(s => {
+      routeGroup[s.route] = routeGroup[s.route] || {};
+      routeGroup[s.route][s.shop] = routeGroup[s.route][s.shop] || { sales: [], demands: [] };
+      routeGroup[s.route][s.shop].sales.push(s);
+    });
+    demands.forEach(d => {
+      routeGroup[d.route] = routeGroup[d.route] || {};
+      routeGroup[d.route][d.shop] = routeGroup[d.route][d.shop] || { sales: [], demands: [] };
+      routeGroup[d.route][d.shop].demands.push(d);
+    });
+
+    let rIdx = 0;
+    for (let routeName in routeGroup) {
+      const rAcc = `rt_${rIdx}`, shopsWrap = `rtshops_${rIdx}`;
+      container.innerHTML += `<button class="collapsible-header khata-header collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#${rAcc}"><span><i class="bi bi-signpost-split-fill ch-icon" style="color:#fff;"></i>${routeName}</span><i class="bi bi-chevron-down chev"></i></button><div class="collapse" id="${rAcc}"><div id="${shopsWrap}" class="inner-body"></div></div>`;
+      const wrap = document.getElementById(shopsWrap);
+      let sIdx = 0;
+      for (let shopName in routeGroup[routeName]) {
+        const sAcc = `shop_${rIdx}_${sIdx}`;
+        const shopData = routeGroup[routeName][shopName];
+        let rows = "", tPkt = 0, tCash = 0;
+        shopData.sales.forEach(s => {
+          tPkt += s.packets; tCash += s.cash;
+          rows += `<tr><td>${s.date}</td><td>${sizeLabel(s.size)}/${s.color}</td><td class="fw-bold text-primary">${s.packets}</td><td class="fw-bold text-success">Rs ${s.cash}</td><td><button class="btn btn-sm btn-outline-secondary py-0 px-2" style="font-size:.7rem;" onclick="window.__editSale('${s._id}')">✎</button></td></tr>`;
+        });
+        let demandHtml = "";
+        shopData.demands.forEach(d => { demandHtml += `<div class="badge-balance">${d.date}: ${d.note} <button class="btn btn-sm btn-outline-secondary py-0 px-1 ms-1" style="font-size:.65rem;" onclick="window.__editDemand('${d._id}')">✎</button></div>`; });
+
+        wrap.innerHTML += `
+          <button class="collapsible-header accent-gold collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#${sAcc}"><span><i class="bi bi-shop-window ch-icon"></i>${shopName}</span><i class="bi bi-chevron-down chev"></i></button>
+          <div class="collapse" id="${sAcc}"><div class="inner-body">
+            ${demandHtml ? `<div class="mb-2">${demandHtml}</div>` : ""}
+            <div class="table-responsive"><table class="table table-sm table-bordered text-center m-0">
+              <thead><tr class="table-warning"><th>Date</th><th>Size/Color</th><th>Packets</th><th>Rs</th><th></th></tr></thead>
+              <tbody>${rows || '<tr><td colspan="5">Koi sale nahi</td></tr>'}</tbody>
+              ${tPkt ? `<tfoot><tr class="total-row"><td colspan="2">Total</td><td>${tPkt}</td><td>Rs ${tCash}</td></tr></tfoot>` : ""}
+            </table></div>
+            <button type="button" class="btn btn-outline-danger btn-sm w-100 mt-2 fw-bold" onclick="window.__deleteShop('${routeName.replace(/'/g, "\\'")}', '${shopName.replace(/'/g, "\\'")}')"><i class="bi bi-trash3-fill"></i> Yeh Shop Delete Karein</button>
+          </div></div>`;
+        sIdx++;
+      }
+      rIdx++;
+    }
+  }
+
+  window.__deleteShop = function (route, shop) {
+    const wipeAll = confirm(
+      `"${shop}" (${route}) delete karein?\n\n` +
+      `OK dabayein = Shop ka naam aur uski demand list delete hogi, LEKIN pichli sales ka Rs record dashboard mein safe rahega (history ke tor par).\n\n` +
+      `Cancel dabayein = kuch delete nahi hoga.`
+    );
+    if (!wipeAll) return;
+
+    // remove from shop registry (so it no longer appears in dropdowns)
+    const map = getShopMap();
+    if (map[route]) { map[route] = map[route].filter(s => s !== shop); setShopMap(map); }
+    // remove demand notes for this shop
+    setData("shop_demands", getData("shop_demands").filter(d => !(d.route === route && d.shop === shop)));
+
+    const alsoWipeSales = confirm(`Kya is shop ki purani sale entries (Rs ka record) bhi hamesha ke liye delete karni hain?\n\nOK = Haan, sales bhi delete karein\nCancel = Nahi, sirf shop delete, sales history rakhein`);
+    if (alsoWipeSales) {
+      setData("sales_v2", getData("sales_v2").filter(s => !(s.route === route && s.shop === shop)));
+    }
+    updateAll();
+  };
+
+  window.__editSale = function (id) {
+    const entry = getEntryById("sales_v2", id);
+    if (!entry) return;
+    const fields = [
+      { name: "date", label: "Date", type: "text" },
+      { name: "size", label: "Size", type: "select", options: SIZE_OPTIONS },
+      { name: "color", label: "Color", type: "select", options: getColors() },
+      { name: "packets", label: "Packets", type: "number" },
+      { name: "cash", label: "Sell Price (Rs)", type: "number" }
+    ];
+    openEditEntry("sales_v2", id, `Edit: ${entry.shop} — Sale (${entry.date})`, fields);
+  };
+
+  window.__editDemand = function (id) {
+    const entry = getEntryById("shop_demands", id);
+    if (!entry) return;
+    const fields = [
+      { name: "date", label: "Date", type: "text" },
+      { name: "note", label: "Demand Note", type: "text" }
+    ];
+    openEditEntry("shop_demands", id, `Edit: ${entry.shop} — Demand`, fields);
+  };
+
+  // ================= 5. EXPENSES =================
+  function saveExpense() {
+    const route = document.getElementById("expRouteDD").value || "General";
+    const type = document.getElementById("expType").value;
+    const amount = parseFloat(document.getElementById("expAmount").value);
+    const desc = document.getElementById("expDesc").value.trim();
+    if (!amount) { alert("Raqam likhein!"); return; }
+    pushData("expenses", { route, type, amount, desc, date: todayStr() });
+    document.getElementById("expAmount").value = "";
+    document.getElementById("expDesc").value = "";
+    updateAll();
+    alert("Kharcha Save Ho Gaya!");
+  }
+
+  function renderExpenses() {
+    const data = getData("expenses");
+    let html = "";
+    data.slice().reverse().forEach(item => {
+      html += `<tr><td>${item.date}</td><td>${item.route}</td><td>${item.type}</td><td class="text-danger fw-bold">Rs ${item.amount}</td><td>${item.desc || "-"}</td><td><button class="btn btn-sm btn-outline-secondary py-0 px-2" style="font-size:.7rem;" onclick="window.__editExpense('${item._id}')">✎</button></td></tr>`;
+    });
+    document.getElementById("expenseTable").innerHTML = html || '<tr><td colspan="6" class="text-muted">Koi kharcha nahi</td></tr>';
+  }
+
+  window.__editExpense = function (id) {
+    const entry = getEntryById("expenses", id);
+    if (!entry) return;
+    const routes = getData("routes");
+    const routeOptions = [{ value: "General", label: "General / No Route" }, ...routes.map(r => ({ value: r, label: r }))];
+    const fields = [
+      { name: "date", label: "Date", type: "text" },
+      { name: "route", label: "Route", type: "select", options: routeOptions },
+      { name: "type", label: "Type", type: "select", options: ["Petrol", "Khana / Extra"] },
+      { name: "amount", label: "Raqam (Rs)", type: "number" },
+      { name: "desc", label: "Tafseel", type: "text" }
+    ];
+    openEditEntry("expenses", id, `Edit: Kharcha (${entry.date})`, fields);
+  };
+
+  // Route-wise DAILY profit/loss: today's sale on that route minus today's route expense (petrol+khana only)
+  function renderRouteDaily() {
+    const today = todayStr();
+    const sales = getData("sales_v2").filter(s => s.date === today);
+    const expenses = getData("expenses").filter(e => e.date === today);
+    const routes = getData("routes");
+    const container = document.getElementById("routeDailyContainer");
+    container.innerHTML = "";
+
+    if (!routes.length) { container.innerHTML = '<div class="empty-msg"><i class="bi bi-signpost"></i>Koi route nahi bana.</div>'; return; }
+
+    let anyToday = false;
+    routes.forEach(r => {
+      const rSales = sales.filter(s => s.route === r);
+      const rExp = expenses.filter(e => e.route === r);
+      if (!rSales.length && !rExp.length) return;
+      anyToday = true;
+      const saleTotal = rSales.reduce((sum, s) => sum + s.cash, 0);
+      const expTotal = rExp.reduce((sum, e) => sum + e.amount, 0);
+      const net = saleTotal - expTotal;
+      container.innerHTML += `
+        <div class="route-daily-card">
+          <div class="rd-title">📍 ${r} — ${today}</div>
+          <div class="d-flex justify-content-between mt-1" style="font-size:.8rem;">
+            <span>Sale: <strong class="text-success">Rs ${saleTotal}</strong></span>
+            <span>Kharcha: <strong class="text-danger">Rs ${expTotal}</strong></span>
+            <span>Net: <strong class="${net >= 0 ? 'rd-net pos' : 'rd-net neg'}">Rs ${net}</strong></span>
+          </div>
+        </div>`;
+    });
+    if (!anyToday) container.innerHTML = '<div class="empty-msg"><i class="bi bi-calendar-check"></i>Aaj abhi tak kisi route par sale ya kharcha nahi hua.</div>';
+  }
+
+  // ================= DASHBOARD / NET POSITION =================
+  function renderDashboard() {
+    const inventory = getData("inventory");
+    const sales = getData("sales_v2");
+    const expenses = getData("expenses");
+    const ledger = getData("labor_ledger");
+
+    let stockCost = 0;
+    inventory.forEach(i => stockCost += parseFloat(i.cost || 0));
+
+    let laborCost = 0;
+    ledger.forEach(l => { if (l.type === "RETURN") laborCost += parseFloat(l.pay || 0); });
+
+    let routeExpense = 0;
+    expenses.forEach(e => routeExpense += parseFloat(e.amount || 0));
+
+    let totalIncome = 0, totalSoldPackets = 0;
+    sales.forEach(s => { totalIncome += parseFloat(s.cash || 0); totalSoldPackets += parseInt(s.packets || 0); });
+
+    const totalExpenseAll = stockCost + laborCost + routeExpense;
+    const netPosition = totalIncome - totalExpenseAll;
+
+    // ready packets/loose across all sizes/colors
+    const map = getReadyStockMap();
+    let totalReadyPackets = 0, totalReadyLoose = 0;
+    Object.values(map).forEach(row => {
+      const remaining = Math.max(row.made - row.sold, 0);
+      totalReadyPackets += Math.floor(remaining / PIECES_PER_PACKET);
+      totalReadyLoose += remaining % PIECES_PER_PACKET;
+    });
+
+    document.getElementById("dashIncome").innerText = "Rs " + totalIncome;
+    document.getElementById("dashExpense").innerText = "Rs " + totalExpenseAll;
+    document.getElementById("dashReadyPkt").innerText = totalReadyPackets;
+    document.getElementById("dashReadyLoose").innerText = totalReadyLoose;
+    document.getElementById("dashSold").innerText = totalSoldPackets;
+
+    const hero = document.getElementById("netHero");
+    const netVal = document.getElementById("netVal");
+    const netSub = document.getElementById("netSub");
+    hero.classList.remove("pos", "neg");
+    if (totalIncome === 0 && totalExpenseAll === 0) {
+      netVal.innerText = "Rs 0";
+      netSub.innerText = "Abhi tak koi activity nahi";
+    } else if (netPosition < 0) {
+      hero.classList.add("neg");
+      netVal.innerText = "Rs " + netPosition;
+      netSub.innerText = `Investment wapas aana baaki: Rs ${Math.abs(netPosition)}`;
+    } else {
+      hero.classList.add("pos");
+      netVal.innerText = "Rs " + netPosition;
+      netSub.innerText = `Asal Profit: Rs ${netPosition}`;
+    }
+
+    // Monthly A-to-Z breakdown
+    const mb = document.getElementById("monthlyBreakdown");
+    mb.innerHTML = `
+      <div class="d-flex justify-content-between py-1"><span>Stock Purchase</span><strong>Rs ${stockCost}</strong></div>
+      <div class="d-flex justify-content-between py-1"><span>Labor / Mazdoori</span><strong>Rs ${laborCost}</strong></div>
+      <div class="d-flex justify-content-between py-1"><span>Route Kharche (Petrol+Khana)</span><strong>Rs ${routeExpense}</strong></div>
+      <div class="d-flex justify-content-between py-1 border-top mt-1 pt-1"><span>Total Kharcha</span><strong class="text-danger">Rs ${totalExpenseAll}</strong></div>
+      <div class="d-flex justify-content-between py-1"><span>Total Sale (Income)</span><strong class="text-success">Rs ${totalIncome}</strong></div>
+      <div class="d-flex justify-content-between py-1 border-top mt-1 pt-1"><span>Net Position</span><strong class="${netPosition >= 0 ? 'text-success' : 'text-danger'}">Rs ${netPosition}</strong></div>
+    `;
+  }
+
+});
+</script>
+</body>
+</html>
